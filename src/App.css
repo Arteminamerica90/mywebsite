@@ -2262,11 +2262,11 @@
     margin-top: 1rem;
 }
 
-.client-card-game {
+.client-card-game:not([href]) {
     cursor: default;
 }
 
-.client-card-game:hover {
+.client-card-game:not([href]):hover {
     transform: none;
     border-color: var(--glass-border);
 }

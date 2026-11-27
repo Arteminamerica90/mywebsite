@@ -14,8 +14,8 @@ export const cases = [
 // Игры во втором ряду бегущей строки. Кейсов на сайте у них пока нет,
 // поэтому карточки не открывают панель с подробностями.
 export const games = [
-    { id: "hustle-castle", title: "Hustle Castle", category: "Games" },
-    { id: "tacticool", title: "Tacticool", category: "Games" },
+    { id: "hustle-castle", title: "Hustle Castle", category: "Games", img: "/hustle-castle.jpg", hasCase: true },
+    { id: "tacticool", title: "Tacticool", category: "Games", img: "/tacticool.jpg", hasCase: true },
     { id: "war-robots", title: "War Robots", category: "Games" },
     { id: "space-arena", title: "Space Arena", category: "Games" },
 ];

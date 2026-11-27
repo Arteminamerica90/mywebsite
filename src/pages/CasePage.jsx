@@ -10,6 +10,19 @@ import { Reveal } from '../components/Reveal';
 import { CountUp } from '../components/CountUp';
 
 
+// Факты, предоставленные для игровых кейсов. Используем только их,
+// без выдуманных метрик и результатов.
+const gameCreativeSections = [
+    {
+        title: '📊 Тестирование',
+        text: '• Гео: США и Европа\n• Период тестирования: около 3 месяцев\n• CTR при тестировании: 0,5–4%'
+    },
+    {
+        title: '🎬 Креативы',
+        text: '• Создано около 100–150 креативов\n• Основной подход: эмоциональное UGC-видео и playable ads'
+    }
+];
+
 const cases = {
     'betterme': {
         title: 'BetterMe',
@@ -188,6 +201,24 @@ const cases = {
                 text: 'Основной сегмент: Женщины, 21-54 года.\nПроцентное распределение вовлеченности:\n• Мужчины — 92%\n• Женщины — 8%'
             }
         ]
+    },
+    'hustle-castle': {
+        title: 'Hustle Castle',
+        category: 'Games',
+        tag: 'Кейс: User Acquisition',
+        tagline: 'Креативы и тестирование в США и Европе',
+        image: '/hustle-castle.jpg',
+        intro: 'Тестирование креативов для игры: гео США и Европа, период около 3 месяцев.',
+        sections: gameCreativeSections
+    },
+    'tacticool': {
+        title: 'Tacticool',
+        category: 'Games',
+        tag: 'Кейс: User Acquisition',
+        tagline: 'Креативы и тестирование в США и Европе',
+        image: '/tacticool.jpg',
+        intro: 'Тестирование креативов для игры: гео США и Европа, период около 3 месяцев.',
+        sections: gameCreativeSections
     }
 };
 

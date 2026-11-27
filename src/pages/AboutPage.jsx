@@ -144,20 +144,43 @@ function ClientCard({ item, duplicate, onSelect, isActive }) {
     );
 }
 
-function GameCard({ item, duplicate }) {
-    return (
-        <div className="client-card client-card-game" aria-hidden={duplicate ? 'true' : undefined}>
-            <span className="client-card-logo client-card-game-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M7.6 8.5h8.8a4.9 4.9 0 0 1 4.7 6.2l-.6 2.2a2.3 2.3 0 0 1-4.1 1l-1.2-1.5H8.8l-1.2 1.5a2.3 2.3 0 0 1-4.1-1l-.6-2.2a4.9 4.9 0 0 1 4.7-6.2Z" />
-                    <path d="M8.2 11.6v2.8M6.8 13h2.8M15.6 12.6h.01M17.4 14.3h.01" />
-                </svg>
+function GameCard({ item, duplicate, onSelect, isActive }) {
+    const body = (
+        <>
+            <span className={`client-card-logo ${item.img ? '' : 'client-card-game-icon'}`} aria-hidden="true">
+                {item.img ? (
+                    <img src={item.img} alt="" />
+                ) : (
+                    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M7.6 8.5h8.8a4.9 4.9 0 0 1 4.7 6.2l-.6 2.2a2.3 2.3 0 0 1-4.1 1l-1.2-1.5H8.8l-1.2 1.5a2.3 2.3 0 0 1-4.1-1l-.6-2.2a4.9 4.9 0 0 1 4.7-6.2Z" />
+                        <path d="M8.2 11.6v2.8M6.8 13h2.8M15.6 12.6h.01M17.4 14.3h.01" />
+                    </svg>
+                )}
             </span>
             <span className="client-card-body">
                 <span className="client-card-cat">{item.category}</span>
                 <span className="client-card-title">{item.title}</span>
             </span>
-        </div>
+        </>
+    );
+
+    const className = `client-card client-card-game ${isActive ? 'client-card-active' : ''}`;
+
+    if (!onSelect) {
+        return <div className={className} aria-hidden={duplicate ? 'true' : undefined}>{body}</div>;
+    }
+
+    return (
+        <a
+            href={`/cases/${item.id}`}
+            onClick={(e) => { e.preventDefault(); onSelect(item); }}
+            className={className}
+            tabIndex={duplicate ? -1 : 0}
+            aria-hidden={duplicate ? 'true' : undefined}
+            aria-pressed={isActive ? 'true' : 'false'}
+        >
+            {body}
+        </a>
     );
 }
 
@@ -185,8 +208,7 @@ function AboutPage() {
         // иначе после удаления кнопки он падает на body.
         if (closedId) {
             requestAnimationFrame(() => {
-                marqueeRef.current
-                    ?.querySelector(`.client-card[href="/cases/${closedId}"]`)
+                document.querySelector(`.about-verticals .client-card[href="/cases/${closedId}"]`)
                     ?.focus({ preventScroll: true });
             });
         }
@@ -245,7 +267,7 @@ function AboutPage() {
                 <div className="marquee marquee-games" aria-label="Игры">
                     <div className={`marquee-track marquee-track-reverse ${activeCase ? 'marquee-track-paused' : ''}`}>
                         {gamesRow.map((item, i) => (
-                            <GameCard item={item} duplicate={i >= games.length} key={`g-${i}`} />
+                            <GameCard item={item} duplicate={i >= games.length} key={`g-${i}`} onSelect={item.hasCase ? handleSelect : undefined} isActive={activeCase?.id === item.id} />
                         ))}
                     </div>
                 </div>
