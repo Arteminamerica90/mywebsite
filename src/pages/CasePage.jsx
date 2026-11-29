@@ -250,6 +250,24 @@ const cases = {
         image: '/tacticool.jpg',
         intro: 'Тестирование креативов для игры: гео США и Европа, период около 3 месяцев.',
         sections: gameCaseChapters
+    },
+    'war-robots': {
+        title: 'War Robots',
+        category: 'Games',
+        tag: 'Кейс: User Acquisition',
+        tagline: 'Креативы и тестирование в США и Европе',
+        image: '/war-robots.jpg',
+        intro: 'Тестирование креативов для игры: гео США и Европа, период около 3 месяцев.',
+        sections: gameCaseChapters
+    },
+    'space-arena': {
+        title: 'Space Arena',
+        category: 'Games',
+        tag: 'Кейс: User Acquisition',
+        tagline: 'Креативы и тестирование в США и Европе',
+        image: '/space-arena.jpg',
+        intro: 'Тестирование креативов для игры: гео США и Европа, период около 3 месяцев.',
+        sections: gameCaseChapters
     }
 };
 

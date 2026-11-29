@@ -2565,16 +2565,6 @@
     transform: translateY(-2px);
 }
 
-.career-apply-link-telegram {
-    background: #229ED9;
-    border-color: #229ED9;
-}
-
-.career-apply-link-telegram:hover {
-    background: #1c8fc2;
-    border-color: #1c8fc2;
-}
-
 .career-form {
     max-width: 720px;
 }

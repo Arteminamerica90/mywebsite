@@ -184,7 +184,7 @@ function CareerPage() {
                     <div className="service-header" style={{ textAlign: 'center' }}>
                         <h1>Карьера</h1>
                         <p className="lead" style={{ marginTop: '2rem' }}>Открытые вакансии в команде роста.</p>
-                        <p style={{ color: 'var(--muted-text)', marginTop: '1rem' }}>Кликните по вакансии — раскроются обязанности и кого мы ищем. Не нашли свою роль, но опыт близкий? Напишите нам напрямую.</p>
+                        <p style={{ color: 'var(--muted-text)', marginTop: '1rem' }}>Кликните по вакансии — раскроются обязанности и кого мы ищем. Не нашли свою роль, но опыт близкий? Напишите на <a href="mailto:arteminamerica@mail.ru" style={{ color: '#c4b5fd' }}>arteminamerica@mail.ru</a>.</p>
                     </div>
                 </Reveal>
 
@@ -217,13 +217,6 @@ function CareerPage() {
                                             </ul>
                                         </div>
                                     </div>
-                                    <a
-                                        className="vacancy-link"
-                                        href={`mailto:arteminamerica@mail.ru?subject=${encodeURIComponent('Отклик на вакансию: ' + v.title)}`}
-                                        onClick={(e) => e.stopPropagation()}
-                                    >
-                                        Откликнуться →
-                                    </a>
                                 </div>
                             );
                         })}

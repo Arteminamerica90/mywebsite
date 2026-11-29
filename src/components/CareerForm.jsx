@@ -3,7 +3,6 @@ import axios from 'axios';
 import { acceptDataConsent, hasDataConsent } from '../utils/consent';
 
 const MAX_FILE_BYTES = 3 * 1024 * 1024;
-const TELEGRAM_URL = 'https://t.me/arteminamerica';
 const EMAIL = 'arteminamerica@mail.ru';
 
 function readFileAsBase64(file) {
@@ -36,7 +35,7 @@ function CareerForm({ vacancies = [] }) {
   const handleFileChange = (e) => {
     const selected = e.target.files?.[0] || null;
     if (selected && selected.size > MAX_FILE_BYTES) {
-      setFileError('Файл больше 3 МБ. Дайте ссылку на облако или отправьте файл в Telegram.');
+      setFileError(`Файл больше 3 МБ. Дайте ссылку на облако или напишите на ${EMAIL}.`);
       setFile(null);
       if (fileInputRef.current) fileInputRef.current.value = '';
       return;
@@ -86,16 +85,13 @@ function CareerForm({ vacancies = [] }) {
     <div className="career-apply">
       <h2>Отправить резюме или CV</h2>
       <p className="career-apply-intro">
-        Выберите удобный способ. Форма ниже отправляет отклик прямо в Telegram вместе со ссылкой на облако
-        или вложением. Email и чат в Telegram — если удобнее написать напрямую.
+        Отправьте резюме через форму или напишите напрямую на <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+        В форме можно приложить файл до 3 МБ или дать ссылку на резюме в облаке.
       </p>
 
       <div className="career-apply-links">
-        <a className="career-apply-link career-apply-link-telegram" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
-          Написать в Telegram →
-        </a>
         <a className="career-apply-link" href={emailHref}>
-          Отправить на email →
+          Отправить резюме на email →
         </a>
       </div>
 
@@ -112,7 +108,7 @@ function CareerForm({ vacancies = [] }) {
         <div className="form-group">
           <input
             type="text"
-            placeholder="Email, Telegram или телефон"
+            placeholder="Email или телефон для связи"
             required
             value={form.contact}
             onChange={(e) => setField('contact', e.target.value)}
@@ -178,11 +174,11 @@ function CareerForm({ vacancies = [] }) {
         </button>
         {status === 'success' && (
           <p className="success-msg">
-            Отклик отправлен в Telegram{warning ? `, но файл не приложился: ${warning}` : ''}.
+            Отклик отправлен{warning ? `, но файл не приложился: ${warning}` : ''}. По вопросам пишите на {EMAIL}.
           </p>
         )}
         {status === 'error' && (
-          <p className="error-msg">Не удалось отправить отклик. Напишите в Telegram или на {EMAIL}.</p>
+          <p className="error-msg">Не удалось отправить отклик. Напишите на {EMAIL}.</p>
         )}
       </form>
     </div>
