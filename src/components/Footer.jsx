@@ -14,6 +14,7 @@ function Footer() {
                     <a href="/#contact" style={{ color: '#E2E8F0', textDecoration: 'none', transition: 'color 0.3s' }}>Контакты</a>
                     <Link to="/privacy" style={{ color: '#E2E8F0', textDecoration: 'none' }}>Конфиденциальность</Link>
                     <Link to="/terms" style={{ color: '#E2E8F0', textDecoration: 'none' }}>Условия</Link>
+                    <button type="button" onClick={() => window.dispatchEvent(new Event('open-cookie-settings'))} style={{ color: '#E2E8F0', background: 'none', border: 'none', padding: 0, font: 'inherit', cursor: 'pointer' }}>Настройки cookie</button>
                 </div>
 
                 <div className="social-links" style={{ display: 'flex', gap: '1rem' }}>

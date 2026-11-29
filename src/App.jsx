@@ -13,12 +13,14 @@ import CoursePage from './pages/CoursePage';
 import LegalPage from './pages/LegalPage';
 import AboutPage from './pages/AboutPage';
 import Seo from './components/Seo';
+import CookieConsent from './components/CookieConsent';
 import './App.css';
 
 function App() {
   return (
     <Router>
       <Seo />
+      <CookieConsent />
       <Routes>
         <Route path="/" element={<AboutPage />} />
         <Route path="/work" element={<WorkPage />} />
