@@ -1848,7 +1848,7 @@
     gap: 1rem;
     padding-right: 1rem;
     width: max-content;
-    animation: marquee-left 45s linear infinite;
+    animation: marquee-left 90s linear infinite;
     will-change: transform;
     transform: translate3d(0, 0, 0);
     backface-visibility: hidden;

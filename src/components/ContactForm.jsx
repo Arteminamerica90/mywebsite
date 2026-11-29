@@ -75,7 +75,7 @@ function ContactForm() {
             </div>
             <div className="form-group">
                 <textarea
-                    placeholder="Ваше сообщение"
+                    placeholder="Ваш вопрос"
                     required
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
