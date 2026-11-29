@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import ContactSection from '../components/ContactSection';
 import Navbar from '../components/Navbar';
 import { Reveal } from '../components/Reveal';
+import CareerForm from '../components/CareerForm';
 
 const VACANCIES = [
     {
@@ -227,6 +228,10 @@ function CareerPage() {
                             );
                         })}
                     </div>
+                </Reveal>
+
+                <Reveal animation="fade-in-bottom" delay={0.2}>
+                    <CareerForm vacancies={VACANCIES} />
                 </Reveal>
             </div>
 

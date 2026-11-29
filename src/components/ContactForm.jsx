@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { acceptDataConsent, hasDataConsent } from '../utils/consent';
 
 function ContactForm() {
-    const [formData, setFormData] = useState({ name: '', email: '', contact: '', message: '', consent: false });
+    // Если согласие уже дано ранее, больше не показываем отметку.
+    const [consentGiven, setConsentGiven] = useState(hasDataConsent);
+    const [formData, setFormData] = useState({ name: '', email: '', contact: '', message: '', consent: hasDataConsent() });
     const [status, setStatus] = useState('');
 
     const handleSubmit = async (e) => {
@@ -13,7 +16,7 @@ function ContactForm() {
             await axios.post('/api/contact', formData);
 
             setStatus('success');
-            setFormData({ name: '', email: '', contact: '', message: '', consent: false });
+            setFormData({ name: '', email: '', contact: '', message: '', consent: true });
         } catch (error) {
             console.error('Error sending message:', error);
             setStatus('error');
@@ -31,10 +34,24 @@ function ContactForm() {
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 />
             </div>
-            <label className="consent-label">
-                <input type="checkbox" required checked={formData.consent} onChange={(e) => setFormData({ ...formData, consent: e.target.checked })} />
-                <span>Я согласен(на) на обработку моих данных для ответа на заявку согласно <a href="/privacy">политике конфиденциальности</a>.</span>
-            </label>
+            {!consentGiven && (
+                <label className="consent-label">
+                    <input
+                        type="checkbox"
+                        required
+                        checked={formData.consent}
+                        onChange={(e) => {
+                            const checked = e.target.checked;
+                            setFormData({ ...formData, consent: checked });
+                            if (checked) {
+                                acceptDataConsent();
+                                setConsentGiven(true);
+                            }
+                        }}
+                    />
+                    <span>Я согласен(на) на обработку моих данных для ответа на заявку согласно <a href="/privacy">политике конфиденциальности</a>.</span>
+                </label>
+            )}
             <div className="form-group">
                 <input
                     type="email"
