@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import ContactSection from '../components/ContactSection';
 import Navbar from '../components/Navbar';
 import { Reveal } from '../components/Reveal';
-import { CountUp } from '../components/CountUp';
 
 
 function ServiceDev() {
@@ -30,7 +29,7 @@ function ServiceDev() {
                 <div className="service-grid-detailed">
                     <Reveal animation="fade-in-bottom" delay={0.1}>
                         <div className="audit-item clickable-card" onClick={scrollToContact}>
-                            <div className="price-tag">от <CountUp end={1999} /> руб/час</div>
+                            <div className="price-tag">от 3999 руб</div>
                             <h3>Web-разработка</h3>
                             <div>
                                 {`От лендингов с высокой конверсией до сложных корпоративных порталов и e-commerce решений.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
@@ -39,7 +38,7 @@ function ServiceDev() {
                     </Reveal>
                     <Reveal animation="fade-in-bottom" delay={0.2}>
                         <div className="audit-item clickable-card" onClick={scrollToContact}>
-                            <div className="price-tag">от <CountUp end={1999} /> руб/час</div>
+                            <div className="price-tag">от 3999 руб</div>
                             <h3>Mobile Apps</h3>
                             <div>
                                 {`Разработка нативных и кроссплатформенных мобильных приложений (iOS / Android) с продуманным UX.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
@@ -48,7 +47,7 @@ function ServiceDev() {
                     </Reveal>
                     <Reveal animation="fade-in-bottom" delay={0.3}>
                         <div className="audit-item clickable-card" onClick={scrollToContact}>
-                            <div className="price-tag">от <CountUp end={1999} /> руб/час</div>
+                            <div className="price-tag">от 3999 руб</div>
                             <h3>Backend & API</h3>
                             <div>
                                 {`Проектирование надежной серверной части и интеграция с любыми внешними сервисами.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
