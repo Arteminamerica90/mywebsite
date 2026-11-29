@@ -23,7 +23,6 @@ const achievements = [
 const directions = [
     {
         title: 'Стратегия роста',
-        text: 'Позиционирование, выбор рынков и каналов, юнит-экономика. Определяем, что масштабировать, в каком порядке и с каким бюджетом.',
         items: [
             {
                 name: 'Консультация',
@@ -83,7 +82,6 @@ const directions = [
     },
     {
         title: 'User acquisition',
-        text: 'Платные каналы, структура бюджета, работа на стабильный CPI. iOS, Android и веб-источники, Web2App и Web2Web.',
         items: [
             {
                 name: 'Настройка User acquisition — Meta (App Campaign)',
@@ -149,7 +147,6 @@ const directions = [
     },
     {
         title: 'Аналитика',
-        text: 'События и воронки, когортный анализ, A/B-тесты, атрибуция. Отделяем корреляцию от причины и не спорим с цифрами.',
         items: [
             {
                 name: 'Глубокая аналитика',
@@ -191,7 +188,6 @@ const directions = [
     },
     {
         title: 'Креативы и эксперименты',
-        text: 'UGC и визуальные концепции, продуктовые гипотезы. Сначала дешёвый тест, потом масштабирование — не наоборот.',
         items: [
             {
                 name: 'Видеомонтаж одного видео-креатива на 15 секунд',
@@ -245,7 +241,6 @@ const directions = [
     },
     {
         title: 'Публикации и платежи',
-        text: 'Готовим и публикуем приложение в сторах, подключаем приём платежей.',
         items: [
             {
                 name: 'Публикация в App Store',
@@ -281,7 +276,6 @@ const directions = [
     },
     {
         title: 'HR / Поиск талантов',
-        text: 'Подбор специалистов и команд под задачи маркетинга и роста продукта.',
         items: [
             {
                 name: 'Конкурентный анализ',
@@ -584,7 +578,6 @@ function AboutPage() {
                                     <div className="about-direction-index">{String(i + 1).padStart(2, '0')}</div>
                                     <div>
                                         <h3>{d.title}</h3>
-                                        <p>{d.text}</p>
                                         <ul className="about-price-list">
                                             {d.items.map((it) => (
                                                 <PriceItem item={it} key={it.name} />
