@@ -16,6 +16,6 @@ export const cases = [
 export const games = [
     { id: "hustle-castle", title: "Hustle Castle", category: "Games", img: "/hustle-castle.jpg", hasCase: true },
     { id: "tacticool", title: "Tacticool", category: "Games", img: "/tacticool.jpg", hasCase: true },
-    { id: "war-robots", title: "War Robots", category: "Games" },
-    { id: "space-arena", title: "Space Arena", category: "Games" },
+    { id: "war-robots", title: "War Robots", category: "Games", img: "/war-robots.jpg" },
+    { id: "space-arena", title: "Space Arena", category: "Games", img: "/space-arena.jpg" },
 ];
