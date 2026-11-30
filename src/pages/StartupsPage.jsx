@@ -5,12 +5,14 @@ import TinderCards from '../components/TinderCards';
 import ContactSection from '../components/ContactSection';
 import Footer from '../components/Footer';
 import { Reveal } from '../components/Reveal';
+import { GOALS, trackGoal } from '../utils/analytics';
 
 function StartupsPage() {
     const [hasFilledForm, setHasFilledForm] = useState(false);
     const [userData, setUserData] = useState(null);
 
     const handleFormSubmit = (data) => {
+        trackGoal(GOALS.STARTUP_START);
         setUserData(data);
         setHasFilledForm(true);
     };

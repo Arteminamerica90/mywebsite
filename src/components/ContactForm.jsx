@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { acceptDataConsent, hasDataConsent } from '../utils/consent';
+import { GOALS, trackGoal } from '../utils/analytics';
 
 function ContactForm() {
     // Если согласие уже дано ранее, больше не показываем отметку.
@@ -15,6 +16,7 @@ function ContactForm() {
         try {
             await axios.post('/api/contact', formData);
 
+            trackGoal(GOALS.CONTACT_SUBMIT);
             setStatus('success');
             setFormData({ name: '', email: '', contact: '', message: '', consent: true });
         } catch (error) {

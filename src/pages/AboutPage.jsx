@@ -7,6 +7,7 @@ import { Reveal } from '../components/Reveal';
 import { CountUp } from '../components/CountUp';
 import { cases, games } from '../data/content';
 import { CaseDetail } from './CasePage';
+import { GOALS, trackGoal } from '../utils/analytics';
 
 const scrollToContact = (e) => {
     e.preventDefault();
@@ -443,6 +444,7 @@ function AboutPage() {
             panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             return;
         }
+        trackGoal(GOALS.CASE_OPEN, { case: item.id });
         const wasOpen = Boolean(activeCase);
         setActiveCase(item);
         if (wasOpen) {
@@ -511,7 +513,7 @@ function AboutPage() {
                                         </button>
                                         <span className="about-case-close-label">Закрыть кейс</span>
                                     </div>
-                                    <CaseDetail id={activeCase.id} />
+                                    <CaseDetail id={activeCase.id} compact />
                                 </div>
                             </div>
                         </div>
@@ -557,8 +559,8 @@ function AboutPage() {
                 <div className="container">
                     <Reveal animation="fade-in-bottom">
                         <div className="about-geo">
-                            <h3>География</h3>
-                            <p>Работал с продуктами на разных рынках — СНГ, Европа, Северная и Южная Америка: от первых покупок в новых гео до масштабирования на больших объёмах.</p>
+                            <h2 className="about-block-title">География</h2>
+                            <p>Работаю с продуктами на разных рынках мира онлайн — СНГ, Европа, Северная и Южная Америка: от первых покупок в новых гео до масштабирования на больших объёмах.</p>
                         </div>
                     </Reveal>
                 </div>

@@ -201,17 +201,17 @@ function CareerPage() {
                                     tabIndex={0}
                                     onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpanded(isOpen ? null : v.title); } }}
                                 >
-                                    <h3>{v.title}{isOpen ? ' ▲' : ' ▼'}</h3>
+                                    <h2>{v.title}{isOpen ? ' ▲' : ' ▼'}</h2>
                                     <p className="vacancy-desc">{v.short}</p>
                                     <div className={`vacancy-expand ${isOpen ? 'vacancy-expand-open' : ''}`}>
                                         <div className="vacancy-block">
-                                            <h4>Что делать</h4>
+                                            <h3>Что делать</h3>
                                             <ul>
                                                 {v.duties.map((d, j) => <li key={j}>{d}</li>)}
                                             </ul>
                                         </div>
                                         <div className="vacancy-block">
-                                            <h4>Кого ищем</h4>
+                                            <h3>Кого ищем</h3>
                                             <ul>
                                                 {v.profile.map((d, j) => <li key={j}>{d}</li>)}
                                             </ul>

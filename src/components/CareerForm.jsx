@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import axios from 'axios';
 import { acceptDataConsent, hasDataConsent } from '../utils/consent';
+import { GOALS, trackGoal } from '../utils/analytics';
 
 const MAX_FILE_BYTES = 3 * 1024 * 1024;
 const EMAIL = 'arteminamerica@mail.ru';
@@ -60,6 +61,7 @@ function CareerForm({ vacancies = [] }) {
       }
 
       const response = await axios.post('/api/career', payload);
+      trackGoal(GOALS.CAREER_SUBMIT);
       setWarning(response.data?.details || '');
       setStatus('success');
       setForm({ name: '', contact: '', vacancy: '', message: '', cloudLink: '', consent: true });

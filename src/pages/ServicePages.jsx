@@ -2,6 +2,7 @@ import React from 'react';
 import Navbar from '../components/Navbar';
 import ContactSection from '../components/ContactSection';
 import { Reveal } from '../components/Reveal';
+import RelatedCases from '../components/RelatedCases';
 
 
 const servicePages = {
@@ -51,6 +52,13 @@ const servicePages = {
     }
 };
 
+const relatedCaseIds = {
+    'appstore': ['fitness30', 'hfwl'],
+    'app-sales': ['hfwl', 'betterme', 'fitness30'],
+    'web-sales': ['joom', 'hfwl'],
+    'hr': [],
+};
+
 function GeneralServicePage({ serviceId }) {
     const service = servicePages[serviceId];
 
@@ -74,7 +82,7 @@ function GeneralServicePage({ serviceId }) {
                                 const el = document.getElementById('contact');
                                 if (el) el.scrollIntoView({ behavior: 'smooth' });
                             }}>
-                                <h3>{section.title}</h3>
+                                <h2>{section.title}</h2>
                                 <div>
                                     {section.text.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((sentence, j) => (
                                         <p key={j} style={{ marginBottom: '1rem' }}>{sentence.trim()}</p>
@@ -84,6 +92,8 @@ function GeneralServicePage({ serviceId }) {
                         </Reveal>
                     ))}
                 </div>
+
+                <RelatedCases ids={relatedCaseIds[serviceId] || []} />
             </div>
 
             <ContactSection />

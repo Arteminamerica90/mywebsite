@@ -387,6 +387,7 @@
   align-self: flex-start;
 }
 
+.portfolio-card h2,
 .portfolio-card h3 {
   font-size: 1.8rem;
   margin-bottom: 0.8rem;
@@ -413,6 +414,7 @@
   transform: scale(1.08);
 }
 
+.portfolio-card:hover h2,
 .portfolio-card:hover h3 {
   color: var(--accent-color);
 }
@@ -759,6 +761,7 @@
   transform: scale(1.02);
 }
 
+.audit-item h2,
 .audit-item h3 {
   font-size: 1.8rem;
   margin-bottom: 1rem;
@@ -988,6 +991,7 @@
     font-size: 0.85rem;
   }
 
+  .portfolio-card h2,
   .portfolio-card h3,
   .service-card h3 {
     font-size: 1.2rem;
@@ -2140,6 +2144,7 @@
     border-radius: 14px !important;
 }
 
+.about-marquee-panel-box .audit-item h2,
 .about-marquee-panel-box .audit-item h3 {
     font-size: 1rem !important;
     margin-bottom: 0.5rem !important;
@@ -2731,4 +2736,92 @@
     .career-apply-link {
         flex: 1 1 100%;
     }
+}
+
+/* Внутренние ссылки: услуги ↔ кейсы */
+.case-related,
+.service-related {
+    margin: 4rem 0 0;
+    padding: 2rem 0 0;
+    border-top: 1px solid var(--glass-border);
+}
+
+.case-related h2,
+.service-related h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    margin: 0 0 1.5rem;
+}
+
+.case-related-list,
+.service-related-list {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.case-related-list a,
+.service-related-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    background: var(--glass-bg);
+    color: #fff;
+    text-decoration: none;
+    transition: border-color .2s, background .2s;
+}
+
+.case-related-list a:hover,
+.service-related-list a:hover {
+    border-color: var(--accent-color);
+    background: rgba(139, 92, 246, .08);
+}
+
+.service-related-list a {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.service-related-list strong {
+    font-size: 1rem;
+}
+
+.service-related-list a > span:not(.service-related-arrow) {
+    flex: 1 1 100%;
+    color: var(--muted-text);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.service-related-arrow {
+    margin-left: auto;
+    color: var(--accent-color);
+}
+
+.case-related-all,
+.service-related-all {
+    display: inline-block;
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.case-related-all:hover,
+.service-related-all:hover {
+    text-decoration: underline;
+}
+
+.create-card h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.create-card h3 a:hover {
+    color: var(--accent-color);
 }

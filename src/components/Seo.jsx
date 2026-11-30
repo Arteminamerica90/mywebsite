@@ -12,6 +12,10 @@ const pages = {
   '/requisites': ['Реквизиты', 'ИП Меньшиков Артём Геннадьевич: ИНН, ОГРНИП и контакты для связи.'],
 };
 
+const SITE_URL = 'https://adcarium.com';
+// Эти адреса перенаправляют на другие страницы — им не нужен собственный canonical.
+const redirectPaths = new Set(['/login', '/admin', '/course', '/course/login', '/course/dashboard']);
+
 export default function Seo() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -20,6 +24,19 @@ export default function Seo() {
     const descriptionTag = document.querySelector('meta[name="description"]');
     if (descriptionTag) descriptionTag.setAttribute('content', description);
     document.documentElement.lang = 'ru';
+
+    // /about — дубль главной, поэтому canonical ведёт на /.
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (redirectPaths.has(pathname)) {
+      canonical?.remove();
+    } else {
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        document.head.appendChild(canonical);
+      }
+      canonical.href = `${SITE_URL}${pathname === '/about' ? '/' : pathname}`;
+    }
   }, [pathname]);
   return null;
 }

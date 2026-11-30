@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import ContactSection from '../components/ContactSection';
 import Navbar from '../components/Navbar';
 import { Reveal } from '../components/Reveal';
+import RelatedCases from '../components/RelatedCases';
 
 
 function ServiceDev() {
@@ -30,7 +31,7 @@ function ServiceDev() {
                     <Reveal animation="fade-in-bottom" delay={0.1}>
                         <div className="audit-item clickable-card" onClick={scrollToContact}>
                             <div className="price-tag">от 3999 руб</div>
-                            <h3>Web-разработка</h3>
+                            <h2>Web-разработка</h2>
                             <div>
                                 {`От лендингов с высокой конверсией до сложных корпоративных порталов и e-commerce решений.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
                             </div>
@@ -39,7 +40,7 @@ function ServiceDev() {
                     <Reveal animation="fade-in-bottom" delay={0.2}>
                         <div className="audit-item clickable-card" onClick={scrollToContact}>
                             <div className="price-tag">от 3999 руб</div>
-                            <h3>Mobile Apps</h3>
+                            <h2>Mobile Apps</h2>
                             <div>
                                 {`Разработка нативных и кроссплатформенных мобильных приложений (iOS / Android) с продуманным UX.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
                             </div>
@@ -48,7 +49,7 @@ function ServiceDev() {
                     <Reveal animation="fade-in-bottom" delay={0.3}>
                         <div className="audit-item clickable-card" onClick={scrollToContact}>
                             <div className="price-tag">от 3999 руб</div>
-                            <h3>Backend & API</h3>
+                            <h2>Backend & API</h2>
                             <div>
                                 {`Проектирование надежной серверной части и интеграция с любыми внешними сервисами.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
                             </div>
@@ -56,7 +57,7 @@ function ServiceDev() {
                     </Reveal>
                     <Reveal animation="fade-in-bottom" delay={0.4}>
                         <div className="audit-item clickable-card" onClick={scrollToContact}>
-                            <h3>Поддержка</h3>
+                            <h2>Поддержка</h2>
                             <div>
                                 {`Не просто сдаем проект, а сопровождаем его, внедряем обновления и следим за стабильностью.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
                             </div>
@@ -64,8 +65,9 @@ function ServiceDev() {
                     </Reveal>
                 </div>
 
+                <RelatedCases ids={['joom', 'delivery']} />
             </div>
-            
+
             <ContactSection />
         </div>
     );

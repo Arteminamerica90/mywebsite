@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import ContactSection from '../components/ContactSection';
 import Navbar from '../components/Navbar';
 import { Reveal } from '../components/Reveal';
+import RelatedCases from '../components/RelatedCases';
 
 
 function ServiceAnalysis() {
@@ -29,7 +30,7 @@ function ServiceAnalysis() {
                 <div className="service-grid-detailed">
                     <Reveal animation="fade-in-bottom" delay={0.1}>
                         <div className="audit-item clickable-card" onClick={scrollToContact}>
-                            <h3>Шпионаж за креативами</h3>
+                            <h2>Шпионаж за креативами</h2>
                             <div>
                                 {`Покажем, какие рекламные объявления крутят ваши конкуренты в Facebook, TikTok и Google прямо сейчас.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
                             </div>
@@ -37,7 +38,7 @@ function ServiceAnalysis() {
                     </Reveal>
                     <Reveal animation="fade-in-bottom" delay={0.2}>
                         <div className="audit-item clickable-card" onClick={scrollToContact}>
-                            <h3>Анализ воронок</h3>
+                            <h2>Анализ воронок</h2>
                             <div>
                                 {`Разберем путь пользователя конкурента: от рекламного клика до финальной покупки или подписки.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
                             </div>
@@ -45,7 +46,7 @@ function ServiceAnalysis() {
                     </Reveal>
                     <Reveal animation="fade-in-bottom" delay={0.3}>
                         <div className="audit-item clickable-card" onClick={scrollToContact}>
-                            <h3>Источники трафика</h3>
+                            <h2>Источники трафика</h2>
                             <div>
                                 {`Выявим, из каких стран и каналов конкуренты получают самый качественный трафик.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
                             </div>
@@ -53,7 +54,7 @@ function ServiceAnalysis() {
                     </Reveal>
                     <Reveal animation="fade-in-bottom" delay={0.4}>
                         <div className="audit-item clickable-card" onClick={scrollToContact}>
-                            <h3>Стратегия обгона</h3>
+                            <h2>Стратегия обгона</h2>
                             <div>
                                 {`На основе данных составим план, как перехватить аудиторию и предложить ей более выгодные условия.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
                             </div>
@@ -61,6 +62,7 @@ function ServiceAnalysis() {
                     </Reveal>
                 </div>
 
+                <RelatedCases ids={['betterme', 'joom', 'fitness30']} />
             </div>
 
             <ContactSection />

@@ -271,10 +271,80 @@ const cases = {
     }
 };
 
-export function CaseDetail({ id }) {
+// Услуги, которые логично порекомендовать после прочтения каждого кейса.
+const caseServices = {
+    'hfwl': [
+        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
+        { title: 'Усиление через веб-сайт', href: '/services/web-sales' },
+        { title: 'Аудит приложения', href: '/services/audit' },
+    ],
+    'fiton': [
+        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
+        { title: 'Публикация в AppStore', href: '/services/appstore' },
+        { title: 'Аудит приложения', href: '/services/audit' },
+    ],
+    'betterme': [
+        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
+        { title: 'Конкурентный анализ', href: '/services/analysis' },
+        { title: 'Аудит приложения', href: '/services/audit' },
+    ],
+    'fitness30': [
+        { title: 'Публикация в AppStore', href: '/services/appstore' },
+        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
+        { title: 'Конкурентный анализ', href: '/services/analysis' },
+    ],
+    'joom': [
+        { title: 'Усиление через веб-сайт', href: '/services/web-sales' },
+        { title: 'Конкурентный анализ', href: '/services/analysis' },
+        { title: 'Разработка сайтов и приложений', href: '/services/dev' },
+    ],
+    'calm': [
+        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
+        { title: 'Усиление через веб-сайт', href: '/services/web-sales' },
+        { title: 'Аудит приложения', href: '/services/audit' },
+    ],
+    'delivery': [
+        { title: 'Разработка сайтов и приложений', href: '/services/dev' },
+        { title: 'Усиление через веб-сайт', href: '/services/web-sales' },
+        { title: 'Конкурентный анализ', href: '/services/analysis' },
+    ],
+    'hustle-castle': [
+        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
+        { title: 'Публикация в AppStore', href: '/services/appstore' },
+        { title: 'Конкурентный анализ', href: '/services/analysis' },
+    ],
+    'tacticool': [
+        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
+        { title: 'Публикация в AppStore', href: '/services/appstore' },
+        { title: 'Конкурентный анализ', href: '/services/analysis' },
+    ],
+    'war-robots': [
+        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
+        { title: 'Публикация в AppStore', href: '/services/appstore' },
+        { title: 'Конкурентный анализ', href: '/services/analysis' },
+    ],
+    'space-arena': [
+        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
+        { title: 'Публикация в AppStore', href: '/services/appstore' },
+        { title: 'Конкурентный анализ', href: '/services/analysis' },
+    ],
+};
+
+const defaultCaseServices = [
+    { title: 'Аудит приложения', href: '/services/audit' },
+    { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
+    { title: 'Конкурентный анализ', href: '/services/analysis' },
+];
+
+export function CaseDetail({ id, compact = false }) {
     const caseData = cases[id];
 
     if (!caseData) return null;
+
+    // В панели на главной кейс встроен в страницу с собственным H1,
+    // поэтому заголовки там сдвинуты на уровень ниже.
+    const Heading = compact ? 'h2' : 'h1';
+    const SectionHeading = compact ? 'h3' : 'h2';
 
     return (
         <>
@@ -309,7 +379,7 @@ export function CaseDetail({ id }) {
                         </div>
                     )}
 
-                    <h1>{caseData.title}</h1>
+                    <Heading>{caseData.title}</Heading>
                     <p style={{ fontSize: '1.3rem', color: 'var(--accent-color)', fontWeight: 600, marginTop: '0.5rem' }}>{caseData.tagline}</p>
                 </div>
             </Reveal>
@@ -343,7 +413,7 @@ export function CaseDetail({ id }) {
                     {caseData.sections.map((section, i) => (
                         <div key={i} className="audit-item">
                             <Reveal animation="fade-in-right" delay={i * 0.1}>
-                                <h3>{section.title}</h3>
+                                <SectionHeading>{section.title}</SectionHeading>
                             </Reveal>
                             <div>
                                 {section.content ? (
@@ -373,6 +443,22 @@ export function CaseDetail({ id }) {
                         </div>
                     ))}
                 </div>
+            )}
+
+            {!compact && (
+                <Reveal animation="fade-in-bottom">
+                    <div className="case-related">
+                        <h2>Связанные услуги</h2>
+                        <ul className="case-related-list">
+                            {(caseServices[id] || defaultCaseServices).map((service) => (
+                                <li key={service.href}>
+                                    <Link to={service.href}>{service.title} →</Link>
+                                </li>
+                            ))}
+                        </ul>
+                        <Link to="/work" className="case-related-all">Все кейсы →</Link>
+                    </div>
+                </Reveal>
             )}
         </>
     );

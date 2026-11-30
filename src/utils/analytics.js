@@ -7,8 +7,24 @@ const SCRIPT_ATTR = 'data-adcparium-metrika';
 
 let started = false;
 
+// Имена целей должны совпадать с идентификаторами целей, созданных
+// в интерфейсе Яндекс.Метрики для счётчика 113666055.
+export const GOALS = {
+  CONTACT_SUBMIT: 'CONTACT_SUBMIT',
+  CAREER_SUBMIT: 'CAREER_SUBMIT',
+  STARTUP_START: 'STARTUP_START',
+  CASE_OPEN: 'CASE_OPEN',
+};
+
 export function isAnalyticsStarted() {
   return started || Boolean(window.ym);
+}
+
+// Событие уходит только после согласия: до этого ym не инициализирован.
+export function trackGoal(name, params) {
+  if (!isAnalyticsStarted()) return;
+  if (params) window.ym(COUNTER_ID, 'reachGoal', name, params);
+  else window.ym(COUNTER_ID, 'reachGoal', name);
 }
 
 export function enableAnalytics() {
