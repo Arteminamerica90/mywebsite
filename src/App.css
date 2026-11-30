@@ -26,12 +26,19 @@
   white-space: nowrap;
 }
 
+.nav-header-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  margin-left: 1.5rem;
+}
+
 .nav-contacts {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 0.2rem;
-  margin-left: 1.5rem;
 }
 
 .nav-contacts a {
@@ -42,6 +49,19 @@
 
 .nav-contacts a:hover {
   color: #fff;
+}
+
+.nav-requisites {
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.nav-requisites:hover {
+  color: var(--accent-color);
 }
 
 .nav-links {
@@ -843,16 +863,25 @@
     gap: 0.9rem 1.2rem;
   }
 
-  .nav-contacts {
+  .nav-header-info {
     width: 100%;
     margin-left: 0;
+    align-items: center;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+  }
+
+  .nav-contacts {
     align-items: center;
     flex-direction: row;
     justify-content: center;
     gap: 0.5rem 1.2rem;
   }
 
-  .nav-contacts a {
+  .nav-contacts a,
+  .nav-requisites {
     font-size: 0.8rem;
   }
 

@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
-const operator = 'Артём Меньшиков, контакт: arteminamerica@mail.ru, +7 915 033 1967';
+const operator = 'ИП Меньшиков Артём Геннадьевич, ИНН 211485355495, ОГРНИП 324774600833001, arteminamerica@mail.ru, +7 915 033 1967';
 
 function Privacy() {
   return <>
     <h1>Политика конфиденциальности</h1>
     <p>Дата обновления: 29 ноября 2026 г.</p>
-    <p><strong>Оператор:</strong> {operator}. До публикации сайта оператор обязан дополнить эту страницу своим статусом (самозанятый/ИП/юрлицо), адресом для обращений и, если применимо, ИНН/ОГРНИП. Без этих реквизитов не следует принимать оплату на сайте.</p>
+    <p><strong>Оператор:</strong> {operator}. Полные реквизиты приведены на странице <Link to="/requisites">«Реквизиты»</Link>.</p>
     <h2>Какие данные и зачем</h2>
     <p>При добровольной отправке заявки или отклика на карьерной странице мы получаем имя, email, телефон/Telegram, текст сообщения, ссылку на резюме в облаке и, если вы его приложили, сам файл резюме/CV. Эти данные нужны только чтобы ответить на запрос, рассмотреть отклик и вести преддоговорную коммуникацию. Основание обработки — согласие, выраженное отдельной отметкой перед отправкой формы; для ответа на инициативный запрос также может применяться законный интерес там, где это допускается применимым правом. Если вы уже давали такое согласие, отметка повторно не показывается.</p>
     <h2>Хранение и получатели</h2>
@@ -36,6 +36,20 @@ function Terms() {
   </>;
 }
 
+function Requisites() {
+  return <>
+    <h1>Реквизиты</h1>
+    <p>Дата обновления: 30 ноября 2026 г.</p>
+    <h2>Исполнитель</h2>
+    <p><strong>ИП Меньшиков Артём Геннадьевич</strong></p>
+    <p>ИНН: 211485355495</p>
+    <p>ОГРНИП: 324774600833001</p>
+    <h2>Контакты</h2>
+    <p>Email: <a href="mailto:arteminamerica@mail.ru">arteminamerica@mail.ru</a></p>
+    <p>Телефон: <a href="tel:+79150331967">+7 915 033 1967</a></p>
+  </>;
+}
+
 function Cookies() {
   return <>
     <h1>Файлы cookie и локальное хранение</h1>
@@ -59,6 +73,6 @@ function Cookies() {
 }
 
 export default function LegalPage({ section }) {
-  const content = section === 'terms' ? <Terms /> : section === 'cookies' ? <Cookies /> : <Privacy />;
-  return <div className="service-page"><Navbar /><main className="container legal-page">{content}<p>Связанные документы: <Link to="/privacy">политика конфиденциальности</Link>, <Link to="/cookies">cookie</Link>, <Link to="/terms">условия использования</Link>.</p></main><Footer /></div>;
+  const content = section === 'terms' ? <Terms /> : section === 'cookies' ? <Cookies /> : section === 'requisites' ? <Requisites /> : <Privacy />;
+  return <div className="service-page"><Navbar /><main className="container legal-page">{content}<p>Связанные документы: <Link to="/privacy">политика конфиденциальности</Link>, <Link to="/cookies">cookie</Link>, <Link to="/terms">условия использования</Link>, <Link to="/requisites">реквизиты</Link>.</p></main><Footer /></div>;
 }

@@ -43,6 +43,7 @@ function App() {
         <Route path="/privacy" element={<LegalPage section="privacy" />} />
         <Route path="/terms" element={<LegalPage section="terms" />} />
         <Route path="/cookies" element={<LegalPage section="cookies" />} />
+        <Route path="/requisites" element={<LegalPage section="requisites" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>

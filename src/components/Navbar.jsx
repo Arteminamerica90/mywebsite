@@ -55,14 +55,16 @@ function Navbar() {
                                 <li><Link to="/work">Кейсы</Link></li>
                                 <li><Link to="/career">Карьера</Link></li>
                                 <li><Link to="/startups">Стартапы</Link></li>
-                                <li><a href="/#contact">Контакты</a></li>
                             </ul>
                         )}
                     </li>
                 </ul>
-                <div className="nav-contacts">
-                    <a href="mailto:arteminamerica@mail.ru">arteminamerica@mail.ru</a>
-                    <a href="tel:+79150331967">+7 915 033 1967</a>
+                <div className="nav-header-info">
+                    <div className="nav-contacts">
+                        <a href="mailto:arteminamerica@mail.ru">arteminamerica@mail.ru</a>
+                        <a href="tel:+79150331967">+7 915 033 1967</a>
+                    </div>
+                    <Link to="/requisites" className="nav-requisites">Реквизиты</Link>
                 </div>
             </div>
         </nav>
