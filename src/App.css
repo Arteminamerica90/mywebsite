@@ -1868,6 +1868,16 @@
     box-shadow: 0 0 0 1px rgba(139, 92, 246, .4), 0 20px 60px -30px rgba(139, 92, 246, .8);
 }
 
+/* Якорные переходы: учитываем высоту fixed-хедера */
+#about,
+#about-projects,
+#services,
+#work,
+#create,
+#contact {
+    scroll-margin-top: 110px;
+}
+
 .marquee {
     scroll-margin-top: 110px;
 }

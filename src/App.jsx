@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import WorkPage from './pages/WorkPage';
 import ServiceAudit from './pages/ServiceAudit';
@@ -16,9 +16,33 @@ import Seo from './components/Seo';
 import CookieConsent from './components/CookieConsent';
 import './App.css';
 
+function ScrollToHash() {
+  const { pathname, hash, key } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return undefined;
+
+    let secondFrame;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        const id = decodeURIComponent(hash.slice(1));
+        document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      if (secondFrame) cancelAnimationFrame(secondFrame);
+    };
+  }, [pathname, hash, key]);
+
+  return null;
+}
+
 function App() {
   return (
     <Router>
+      <ScrollToHash />
       <Seo />
       <CookieConsent />
       <Routes>

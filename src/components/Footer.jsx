@@ -9,9 +9,9 @@ function Footer() {
                 <div className="footer-nav" style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', justifyContent: 'center' }}>
                     <Link to="/work" style={{ color: '#E2E8F0', textDecoration: 'none', transition: 'color 0.3s' }}>Кейсы</Link>
                     <Link to="/career" style={{ color: '#E2E8F0', textDecoration: 'none', transition: 'color 0.3s' }}>Карьера</Link>
-                    <a href="/#about" style={{ color: '#E2E8F0', textDecoration: 'none', transition: 'color 0.3s' }}>Обо мне</a>
+                    <Link to="/#about" style={{ color: '#E2E8F0', textDecoration: 'none', transition: 'color 0.3s' }}>Обо мне</Link>
                     <Link to="/startups" style={{ color: '#E2E8F0', textDecoration: 'none', transition: 'color 0.3s' }}>Стартапы</Link>
-                    <a href="/#contact" style={{ color: '#E2E8F0', textDecoration: 'none', transition: 'color 0.3s' }}>Контакты</a>
+                    <Link to="/#contact" style={{ color: '#E2E8F0', textDecoration: 'none', transition: 'color 0.3s' }}>Контакты</Link>
                     <Link to="/privacy" style={{ color: '#E2E8F0', textDecoration: 'none' }}>Конфиденциальность</Link>
                     <Link to="/terms" style={{ color: '#E2E8F0', textDecoration: 'none' }}>Условия</Link>
                     <Link to="/requisites" style={{ color: '#E2E8F0', textDecoration: 'none' }}>Реквизиты</Link>

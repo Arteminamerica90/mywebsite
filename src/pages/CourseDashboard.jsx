@@ -158,7 +158,7 @@ function CourseDashboard() {
                 <Reveal animation="fade-in-bottom" delay={0.6}>
                     <div style={{ marginTop: '3rem', padding: '2rem', background: 'rgba(139,92,246,0.08)', border: '1px solid var(--glass-border)', borderRadius: '20px', textAlign: 'center' }}>
                         <p style={{ color: 'var(--muted-text)', marginBottom: '1rem' }}>Остальные модули откроются после получения оплаты. Если вы уже оплатили — напишите нам.</p>
-                        <a href="/#contact" className="btn-primary" style={{ fontSize: '0.9rem' }}>Написать в поддержку</a>
+                        <Link to="/#contact" className="btn-primary" style={{ fontSize: '0.9rem' }}>Написать в поддержку</Link>
                     </div>
                 </Reveal>
 

@@ -9,11 +9,6 @@ import { cases, games } from '../data/content';
 import { CaseDetail } from './CasePage';
 import { GOALS, trackGoal } from '../utils/analytics';
 
-const scrollToContact = (e) => {
-    e.preventDefault();
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-};
-
 const achievements = [
     { value: <CountUp end={12500} suffix="+" />, label: 'подписок привлечено', note: 'Home Fitness, iOS / Web2App / Web2Web' },
     { value: <CountUp end={1277000} prefix="$" />, label: 'покупок в кейсе', note: '30-Day Fitness, worldwide кроме Азии' },
@@ -476,7 +471,7 @@ function AboutPage() {
                 <h1>Артём Меньшиков</h1>
                 <p className="about-hero-role">Занимаюсь ростом цифровых продуктов — приложений и онлайн-сервисов. Разбираюсь, где продукт теряет деньги и пользователей, провожу оптимизацию и проверяю идеи на тестах. Провожу консультации с партнерами для крупных компаний: Mail, Playrix, Verv и др.</p>
                 <div className="about-hero-actions">
-                    <a className="about-btn about-btn-primary" href="#contact" onClick={scrollToContact}>Написать мне</a>
+                    <Link to="/#contact" className="about-btn about-btn-primary">Написать мне</Link>
                 </div>
             </section>
 

@@ -16,9 +16,9 @@ function Navbar() {
                         onMouseEnter={() => setServicesOpen(true)}
                         onMouseLeave={() => setServicesOpen(false)}
                     >
-                        <a href="/#services" className="nav-dropdown-trigger">
+                        <Link to="/#services" className="nav-dropdown-trigger">
                             Услуги <span className="dropdown-arrow">▾</span>
-                        </a>
+                        </Link>
                         {servicesOpen && (
                             <ul className="nav-dropdown-menu">
                                 <li><Link to="/services/audit">Аудит</Link></li>
@@ -33,7 +33,7 @@ function Navbar() {
                     </li>
                     <li><Link to="/work">Кейсы</Link></li>
                     <li><Link to="/career">Карьера</Link></li>
-                    <li><a href="/#about">Обо мне</a></li>
+                    <li><Link to="/#about">Обо мне</Link></li>
                 </ul>
                 <div className="nav-contacts">
                     <a href="mailto:arteminamerica@mail.ru">arteminamerica@mail.ru</a>

@@ -4,7 +4,6 @@ import { useLocation } from 'react-router-dom';
 const pages = {
   '/': ['Обо мне', 'Артём Меньшиков — рост цифровых продуктов: стратегия, user acquisition, аналитика и креативы.'],
   '/work': ['Кейсы и экспертиза', 'Практическая работа с ростом цифровых продуктов: аудит, аналитика, user acquisition и SEO.'],
-  '/about': ['Обо мне', 'Артём Меньшиков — рост цифровых продуктов: стратегия, user acquisition, аналитика и креативы.'],
   '/course': ['Курс для маркетологов', 'Информация о программе курса. Условия участия предоставляются до оплаты.'],
   '/privacy': ['Политика конфиденциальности', 'Как adcparium обрабатывает персональные данные посетителей сайта.'],
   '/terms': ['Условия использования', 'Условия использования сайта adcparium.'],
@@ -14,7 +13,7 @@ const pages = {
 
 const SITE_URL = 'https://adcarium.com';
 // Эти адреса перенаправляют на другие страницы — им не нужен собственный canonical.
-const redirectPaths = new Set(['/login', '/admin', '/course', '/course/login', '/course/dashboard']);
+const redirectPaths = new Set(['/about', '/login', '/admin', '/course', '/course/login', '/course/dashboard']);
 
 export default function Seo() {
   const { pathname } = useLocation();
@@ -25,7 +24,7 @@ export default function Seo() {
     if (descriptionTag) descriptionTag.setAttribute('content', description);
     document.documentElement.lang = 'ru';
 
-    // /about — дубль главной, поэтому canonical ведёт на /.
+    // /about и служебные адреса перенаправляют — собственного canonical у них нет.
     let canonical = document.querySelector('link[rel="canonical"]');
     if (redirectPaths.has(pathname)) {
       canonical?.remove();
@@ -35,7 +34,7 @@ export default function Seo() {
         canonical.rel = 'canonical';
         document.head.appendChild(canonical);
       }
-      canonical.href = `${SITE_URL}${pathname === '/about' ? '/' : pathname}`;
+      canonical.href = `${SITE_URL}${pathname}`;
     }
   }, [pathname]);
   return null;
