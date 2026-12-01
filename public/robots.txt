@@ -1,6 +1,11 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /login
+Disallow: /admin
+Disallow: /course
+Disallow: /course/login
+Disallow: /course/dashboard
 
+Host: https://adcarium.com
 Sitemap: https://adcarium.com/sitemap.xml
-
