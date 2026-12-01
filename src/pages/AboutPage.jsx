@@ -513,7 +513,7 @@ function AboutPage() {
                                         </button>
                                         <span className="about-case-close-label">Закрыть кейс</span>
                                     </div>
-                                    <CaseDetail id={activeCase.id} compact />
+                                    <CaseDetail id={activeCase.id} compact onClose={closeCase} />
                                 </div>
                             </div>
                         </div>

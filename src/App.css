@@ -26,19 +26,12 @@
   white-space: nowrap;
 }
 
-.nav-header-info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.35rem;
-  margin-left: 1.5rem;
-}
-
 .nav-contacts {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 0.2rem;
+  margin-left: 1.5rem;
 }
 
 .nav-contacts a {
@@ -49,19 +42,6 @@
 
 .nav-contacts a:hover {
   color: #fff;
-}
-
-.nav-requisites {
-  color: #fff;
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  white-space: nowrap;
-}
-
-.nav-requisites:hover {
-  color: var(--accent-color);
 }
 
 .nav-links {
@@ -866,25 +846,17 @@
     gap: 0.9rem 1.2rem;
   }
 
-  .nav-header-info {
+  .nav-contacts {
     width: 100%;
     margin-left: 0;
     align-items: center;
     flex-direction: row;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 0.4rem 1.2rem;
-  }
-
-  .nav-contacts {
-    align-items: center;
-    flex-direction: row;
-    justify-content: center;
     gap: 0.5rem 1.2rem;
   }
 
-  .nav-contacts a,
-  .nav-requisites {
+  .nav-contacts a {
     font-size: 0.8rem;
   }
 
@@ -1935,7 +1907,7 @@
     scroll-margin-top: 110px;
 }
 
-/* Стрелка вверх в начале кейса — единственный способ закрыть панель */
+/* Стрелка вверх: закрывает панель и в начале, и в конце кейса */
 .about-case-close-wrap {
     display: flex;
     flex-direction: column;
@@ -1975,6 +1947,10 @@
     letter-spacing: .08em;
     text-transform: uppercase;
     color: var(--muted-text);
+}
+
+.about-case-close-wrap-bottom {
+    margin: 2.5rem 0 0;
 }
 
 /* Компактный масштаб кейса внутри выезжающей панели */

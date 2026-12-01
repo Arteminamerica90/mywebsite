@@ -336,7 +336,7 @@ const defaultCaseServices = [
     { title: 'Конкурентный анализ', href: '/services/analysis' },
 ];
 
-export function CaseDetail({ id, compact = false }) {
+export function CaseDetail({ id, compact = false, onClose }) {
     const caseData = cases[id];
 
     if (!caseData) return null;
@@ -459,6 +459,22 @@ export function CaseDetail({ id, compact = false }) {
                         <Link to="/work" className="case-related-all">Все кейсы →</Link>
                     </div>
                 </Reveal>
+            )}
+
+            {compact && onClose && (
+                <div className="about-case-close-wrap about-case-close-wrap-bottom">
+                    <button
+                        type="button"
+                        className="about-case-close"
+                        onClick={onClose}
+                        aria-label="Закрыть кейс и вернуться к списку проектов"
+                    >
+                        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                            <path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                    </button>
+                    <span className="about-case-close-label">Закрыть кейс</span>
+                </div>
             )}
         </>
     );
