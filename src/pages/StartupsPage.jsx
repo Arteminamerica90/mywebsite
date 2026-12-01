@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
+import Breadcrumbs from '../components/Breadcrumbs';
 import ExperienceForm from '../components/ExperienceForm';
 import TinderCards from '../components/TinderCards';
 import ContactSection from '../components/ContactSection';
@@ -22,6 +23,7 @@ function StartupsPage() {
             <Navbar />
             
             <div className="container post-content" style={{ paddingTop: '120px', flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <Breadcrumbs />
                 <Reveal animation="fade-in-bottom">
                     <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
                         <h1 className="section-title" style={{ marginBottom: '1rem', fontSize: '3.5rem' }}>

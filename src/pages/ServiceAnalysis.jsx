@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import ContactSection from '../components/ContactSection';
 import Navbar from '../components/Navbar';
+import Breadcrumbs from '../components/Breadcrumbs';
 import { Reveal } from '../components/Reveal';
 import RelatedCases from '../components/RelatedCases';
 
@@ -19,6 +20,7 @@ function ServiceAnalysis() {
             <Navbar />
 
             <div className="container service-content" style={{ paddingTop: '100px' }}>
+                <Breadcrumbs />
                 <Reveal animation="fade-in-right">
                     <div className="service-header">
                         <h1>Конкурентный анализ</h1>

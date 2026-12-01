@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
+import Breadcrumbs from '../components/Breadcrumbs';
 import ContactSection from '../components/ContactSection';
 import CaseStats from '../components/CaseStats';
 import FitonStats from '../components/FitonStats';
@@ -489,6 +490,7 @@ function CasePage() {
             <div className="blog-post-page">
                 <Navbar />
                 <div className="container post-content" style={{ paddingTop: '120px', textAlign: 'center' }}>
+                    <Breadcrumbs />
                     <Reveal animation="fade-in-right">
                         <h1>Кейс не найден</h1>
                     </Reveal>
@@ -506,6 +508,7 @@ function CasePage() {
             <Navbar />
 
             <div className="container post-content" style={{ paddingTop: '120px' }}>
+                <Breadcrumbs />
                 <CaseDetail id={id} />
             </div>
 

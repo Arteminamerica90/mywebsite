@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
+import Breadcrumbs from '../components/Breadcrumbs';
 import Footer from '../components/Footer';
 
 const operator = 'ИП Меньшиков Артём Геннадьевич, ИНН 211485355495, ОГРНИП 324774600833001, arteminamerica@mail.ru, +7 915 033 1967';
@@ -74,5 +75,5 @@ function Cookies() {
 
 export default function LegalPage({ section }) {
   const content = section === 'terms' ? <Terms /> : section === 'cookies' ? <Cookies /> : section === 'requisites' ? <Requisites /> : <Privacy />;
-  return <div className="service-page"><Navbar /><main className="container legal-page">{content}<p>Связанные документы: <Link to="/privacy">политика конфиденциальности</Link>, <Link to="/cookies">cookie</Link>, <Link to="/terms">условия использования</Link>, <Link to="/requisites">реквизиты</Link>.</p></main><Footer /></div>;
+  return <div className="service-page"><Navbar /><main className="container legal-page"><Breadcrumbs />{content}<p>Связанные документы: <Link to="/privacy">политика конфиденциальности</Link>, <Link to="/cookies">cookie</Link>, <Link to="/terms">условия использования</Link>, <Link to="/requisites">реквизиты</Link>.</p></main><Footer /></div>;
 }

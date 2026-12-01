@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import ContactSection from '../components/ContactSection';
 import Navbar from '../components/Navbar';
+import Breadcrumbs from '../components/Breadcrumbs';
 import { Reveal } from '../components/Reveal';
 import CareerForm from '../components/CareerForm';
 
@@ -180,6 +181,7 @@ function CareerPage() {
             <Navbar />
 
             <div className="container service-content" style={{ paddingTop: '120px', minHeight: '40vh' }}>
+                <Breadcrumbs />
                 <Reveal animation="fade-in-right">
                     <div className="service-header" style={{ textAlign: 'center' }}>
                         <h1>Карьера</h1>

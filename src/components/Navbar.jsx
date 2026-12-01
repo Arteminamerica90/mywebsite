@@ -5,6 +5,15 @@ import { stripIcons } from '../utils/stripIcons';
 function Navbar() {
     const [servicesOpen, setServicesOpen] = useState(false);
 
+    const handleServicesClick = (event) => {
+        // На сенсорных устройствах hover нет: первое касание открывает меню,
+        // повторное — ведёт на страницу услуг.
+        if (window.matchMedia('(hover: none)').matches && !servicesOpen) {
+            event.preventDefault();
+            setServicesOpen(true);
+        }
+    };
+
     return (
         <nav className="navbar">
             <div className="container nav-container">
@@ -15,8 +24,18 @@ function Navbar() {
                         className="nav-dropdown-wrapper"
                         onMouseEnter={() => setServicesOpen(true)}
                         onMouseLeave={() => setServicesOpen(false)}
+                        onFocus={() => setServicesOpen(true)}
+                        onBlur={(event) => {
+                            if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false);
+                        }}
                     >
-                        <Link to="/#services" className="nav-dropdown-trigger">
+                        <Link
+                            to="/#services"
+                            className="nav-dropdown-trigger"
+                            onClick={handleServicesClick}
+                            aria-haspopup="true"
+                            aria-expanded={servicesOpen}
+                        >
                             Услуги <span className="dropdown-arrow">▾</span>
                         </Link>
                         {servicesOpen && (
