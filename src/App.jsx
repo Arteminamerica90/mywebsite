@@ -16,11 +16,15 @@ import Seo from './components/Seo';
 import CookieConsent from './components/CookieConsent';
 import './App.css';
 
-function ScrollToHash() {
+function ScrollManager() {
   const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
-    if (!hash) return undefined;
+    // Обычные внутренние ссылки должны открывать новую страницу с начала.
+    if (!hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      return undefined;
+    }
 
     let secondFrame;
     const firstFrame = requestAnimationFrame(() => {
@@ -42,7 +46,7 @@ function ScrollToHash() {
 function App() {
   return (
     <Router>
-      <ScrollToHash />
+      <ScrollManager />
       <Seo />
       <CookieConsent />
       <Routes>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import ContactSection from '../components/ContactSection';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { Reveal } from '../components/Reveal';
 import CareerForm from '../components/CareerForm';
@@ -231,6 +232,7 @@ function CareerPage() {
             </div>
 
             <ContactSection />
+            <Footer />
         </div>
     );
 }

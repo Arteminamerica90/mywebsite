@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import ContactSection from '../components/ContactSection';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { Reveal } from '../components/Reveal';
 import RelatedCases from '../components/RelatedCases';
@@ -71,6 +72,7 @@ function ServiceDev() {
             </div>
 
             <ContactSection />
+            <Footer />
         </div>
     );
 }

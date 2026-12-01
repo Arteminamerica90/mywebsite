@@ -1,5 +1,6 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import Breadcrumbs from '../components/Breadcrumbs';
 import ContactSection from '../components/ContactSection';
 import { Reveal } from '../components/Reveal';
@@ -99,6 +100,7 @@ function GeneralServicePage({ serviceId }) {
             </div>
 
             <ContactSection />
+            <Footer />
         </div>
     );
 }

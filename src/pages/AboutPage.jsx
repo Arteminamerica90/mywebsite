@@ -440,15 +440,12 @@ function AboutPage() {
             return;
         }
         trackGoal(GOALS.CASE_OPEN, { case: item.id });
-        const wasOpen = Boolean(activeCase);
         setActiveCase(item);
-        if (wasOpen) {
-            // Переключение на другой кейс: показываем его с начала,
-            // а не с той позиции, до которой был прокручен предыдущий.
-            requestAnimationFrame(() => requestAnimationFrame(() => {
-                panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }));
-        }
+        // Панель появляется под бегущей строкой — прокручиваем к её началу
+        // и при первом открытии, и при переключении на другой кейс.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }));
     };
 
     return (

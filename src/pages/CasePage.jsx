@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import Breadcrumbs from '../components/Breadcrumbs';
 import ContactSection from '../components/ContactSection';
 import CaseStats from '../components/CaseStats';
@@ -498,7 +499,7 @@ function CasePage() {
                         <Link to="/" className="btn-primary" style={{ marginTop: '2rem', display: 'inline-block' }}>На главную</Link>
                     </Reveal>
                 </div>
-
+                <Footer />
             </div>
         );
     }
@@ -513,6 +514,7 @@ function CasePage() {
             </div>
 
             <ContactSection />
+            <Footer />
         </div>
     );
 }
