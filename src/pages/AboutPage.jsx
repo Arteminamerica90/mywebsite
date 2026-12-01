@@ -460,7 +460,7 @@ function AboutPage() {
         <div className="service-page">
             <Navbar />
 
-            <section className="about-hero">
+            <section className="about-hero" id="about">
                 <div className="about-hero-tags" aria-hidden="true">
                     {heroTags.map((t, i) => (
                         <span
@@ -566,7 +566,7 @@ function AboutPage() {
                 </div>
             </section>
 
-            <section className="about-block">
+            <section className="about-block" id="services">
                 <div className="container">
                     <Reveal animation="fade-in-bottom">
                         <h2 className="about-block-title">Чем занимаюсь</h2>

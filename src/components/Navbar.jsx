@@ -4,7 +4,6 @@ import { stripIcons } from '../utils/stripIcons';
 
 function Navbar() {
     const [servicesOpen, setServicesOpen] = useState(false);
-    const [aboutOpen, setAboutOpen] = useState(false);
 
     return (
         <nav className="navbar">
@@ -22,42 +21,19 @@ function Navbar() {
                         </a>
                         {servicesOpen && (
                             <ul className="nav-dropdown-menu">
-                                <li>
-                                    <Link to="/services/audit">Аудит</Link>
-                                </li>
-                                <li>
-                                    <Link to="/services/appstore">{stripIcons('Публикация в AppStore')}</Link>
-                                </li>
-                                <li>
-                                    <Link to="/services/app-sales">{stripIcons('Усиление продаж через приложение')}</Link>
-                                </li>
-                                <li>
-                                    <Link to="/services/web-sales">{stripIcons('Усиление через веб-сайт')}</Link>
-                                </li>
-                                <li>
-                                    <Link to="/services/hr">{stripIcons('HR / Поиск талантов')}</Link>
-                                </li>
+                                <li><Link to="/services/audit">Аудит</Link></li>
+                                <li><Link to="/services/dev">Разработка сайтов и приложений</Link></li>
+                                <li><Link to="/services/analysis">Конкурентный анализ</Link></li>
+                                <li><Link to="/services/appstore">{stripIcons('Публикация в AppStore')}</Link></li>
+                                <li><Link to="/services/app-sales">Усиление продаж через приложение</Link></li>
+                                <li><Link to="/services/web-sales">Усиление через веб-сайт</Link></li>
+                                <li><Link to="/services/hr">{stripIcons('HR / Поиск талантов')}</Link></li>
                             </ul>
                         )}
                     </li>
-                    <li><Link to="/services/dev">Разработка</Link></li>
-                    <li
-                        className="nav-dropdown-wrapper"
-                        onMouseEnter={() => setAboutOpen(true)}
-                        onMouseLeave={() => setAboutOpen(false)}
-                    >
-                        <a href="#" className="nav-dropdown-trigger" onClick={(e) => e.preventDefault()}>
-                            О нас <span className="dropdown-arrow">▾</span>
-                        </a>
-                        {aboutOpen && (
-                            <ul className="nav-dropdown-menu">
-                                <li><Link to="/about">Обо мне</Link></li>
-                                <li><Link to="/work">Кейсы</Link></li>
-                                <li><Link to="/career">Карьера</Link></li>
-                                <li><Link to="/startups">Стартапы</Link></li>
-                            </ul>
-                        )}
-                    </li>
+                    <li><Link to="/work">Кейсы</Link></li>
+                    <li><a href="/#about">Обо мне</a></li>
+                    <li><Link to="/career">Карьера</Link></li>
                 </ul>
                 <div className="nav-header-info">
                     <div className="nav-contacts">
