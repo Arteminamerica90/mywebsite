@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { useLocation } from 'react-router-dom';
 import { acceptDataConsent, hasDataConsent } from '../utils/consent';
 import { GOALS, trackGoal } from '../utils/analytics';
 
 function ContactForm() {
+    const { pathname } = useLocation();
+    const abVariant = pathname.match(/^\/ab\/(\d+)$/)?.[1];
+
     // Если согласие уже дано ранее, больше не показываем отметку.
     const [consentGiven, setConsentGiven] = useState(hasDataConsent);
     const [formData, setFormData] = useState({ name: '', email: '', contact: '', message: '', consent: hasDataConsent() });
@@ -16,7 +20,12 @@ function ContactForm() {
         try {
             await axios.post('/api/contact', formData);
 
-            trackGoal(GOALS.CONTACT_SUBMIT);
+            // Победа A/B-теста считается по заявкам: параметр ab_variant
+            // позволяет разделить CONTACT_SUBMIT по вариантам главной в Метрике.
+            trackGoal(
+                GOALS.CONTACT_SUBMIT,
+                abVariant ? { ab_variant: abVariant } : undefined,
+            );
             setStatus('success');
             setFormData({ name: '', email: '', contact: '', message: '', consent: true });
         } catch (error) {

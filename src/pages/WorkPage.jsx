@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Navbar from '../components/Navbar';
-import Breadcrumbs from '../components/Breadcrumbs';
-import Footer from '../components/Footer';
 import ContactSection from '../components/ContactSection';
 import { Reveal } from '../components/Reveal';
 import { cases } from '../data/content';
@@ -13,11 +10,8 @@ function WorkPage() {
 
     return (
         <div className="home">
-            <Navbar />
-
-            <section id="work" className="portfolio" style={{ paddingTop: '10rem' }}>
+            <section id="work" className="portfolio">
                 <div className="container">
-                    <Breadcrumbs />
                     <Reveal animation="fade-in-right">
                         <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
                             <h1 className="section-title" style={{ marginBottom: '1rem' }}>Практика роста<br /><span className="gradient-text">цифровых продуктов</span></h1>
@@ -119,9 +113,12 @@ function WorkPage() {
                 </div>
             </section>
 
-            <ContactSection />
-
-            <Footer />
+            <ContactSection
+                title="Обсудим"
+                accent="ваш кейс?"
+                heading="Обсудить задачу"
+                lead="Расскажите, где продукт теряет рост и что уже пробовали. Предложу следующий шаг без длинной презентации."
+            />
         </div>
     );
 }

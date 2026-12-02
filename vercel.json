@@ -7,6 +7,11 @@
       "headers": { "Location": "https://adcarium.com/$1" }
     },
     { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/index.html" }
+    { "src": "^/$", "dest": "/index.html" },
+    { "src": "^/(work|career|startups|privacy|terms|cookies|requisites|about|login|admin|ab)/?$", "dest": "/index.html" },
+    { "src": "^/services/(audit|dev|analysis|appstore|app-sales|web-sales|hr)/?$", "dest": "/index.html" },
+    { "src": "^/cases/[^/]+/?$", "dest": "/index.html" },
+    { "src": "^/ab/[0-9]+/?$", "dest": "/index.html" },
+    { "src": "^/course(?:/.*)?$", "dest": "/index.html" }
   ]
 }

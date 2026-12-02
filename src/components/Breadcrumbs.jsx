@@ -1,8 +1,7 @@
 import React, { useEffect, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { cases, games } from '../data/content';
-
-const SITE_URL = 'https://adcarium.com';
+import { SITE_URL } from '../data/seo';
 
 const serviceTitles = {
     '/services/audit': 'Аудит',
@@ -53,7 +52,12 @@ export default function Breadcrumbs() {
     const items = useMemo(() => getItems(pathname), [pathname]);
 
     useEffect(() => {
-        if (!items) return undefined;
+        // Крошки теперь подключаются один раз в App.jsx. Если пользователь
+        // ушёл на главную или A/B-страницу, старую разметку нужно убрать.
+        if (!items) {
+            document.getElementById('breadcrumbs-schema')?.remove();
+            return undefined;
+        }
 
         let script = document.getElementById('breadcrumbs-schema');
         if (!script) {
@@ -74,7 +78,9 @@ export default function Breadcrumbs() {
             })),
         });
 
-        return undefined;
+        return () => {
+            script.remove();
+        };
     }, [items, pathname]);
 
     if (!items) return null;

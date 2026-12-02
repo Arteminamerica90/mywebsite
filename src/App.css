@@ -2859,3 +2859,219 @@
 .create-card h3 a:hover {
     color: var(--accent-color);
 }
+
+/* Общий каркас страницы: навигация, отступ под неё, крошки и футер
+   подключаются один раз в App.jsx. */
+.site-top-spacer {
+    height: 8rem;
+}
+
+.site-breadcrumbs {
+    padding-top: 0.25rem;
+    margin-bottom: 0;
+}
+
+.site-content .service-page,
+.site-content .legal-page,
+.site-content .blog-post-page {
+    padding-top: 0;
+}
+
+/* Хедер и отступ под него теперь общие, поэтому внутренние блоки
+   не должны добавлять свой верхний отступ поверх них. */
+.site-content .portfolio {
+    padding-top: 3rem;
+}
+
+/* A/B-варианты главной */
+.ab-hero {
+    padding: 3rem 0 4rem;
+    text-align: center;
+}
+
+.ab-photo {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--glass-border);
+    margin-bottom: 1.5rem;
+}
+
+.ab-kicker {
+    color: var(--accent-color);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.ab-hero h1,
+.ab-index h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.12;
+    margin-bottom: 1.25rem;
+}
+
+.ab-lead {
+    color: var(--muted-text);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 720px;
+    margin: 0 auto 2rem;
+}
+
+.ab-section {
+    padding: 3.5rem 0;
+}
+
+.ab-section:nth-of-type(even) {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.ab-section h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    margin-bottom: 1.75rem;
+    text-align: center;
+}
+
+.ab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.ab-grid-tight {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.ab-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    background: var(--glass-bg);
+}
+
+.ab-card h3,
+.ab-card strong {
+    color: #fff;
+    font-size: 1.05rem;
+}
+
+.ab-card p,
+.ab-card span {
+    color: var(--muted-text);
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.ab-link-card {
+    text-decoration: none;
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.ab-link-card:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.ab-step {
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+.ab-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.ab-pills span {
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    color: #E2E8F0;
+}
+
+.ab-index {
+    padding: 3rem 0 5rem;
+}
+
+.ab-index .ab-lead {
+    margin-bottom: 2.5rem;
+}
+
+/* Страница 404 */
+.not-found {
+    text-align: center;
+    padding-top: 2rem;
+}
+
+.not-found-code {
+    margin: 0;
+    font-size: clamp(5rem, 18vw, 9rem);
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, #8b5cf6, #d946ef);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.not-found h1 {
+    margin: 1rem 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.not-found h2 {
+    margin: 3rem 0 1.25rem;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.not-found .lead {
+    max-width: 640px;
+    margin: 0 auto 2.5rem;
+}
+
+.not-found-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    text-align: left;
+}
+
+.not-found-links-compact {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+@media (max-width: 768px) {
+    .site-top-spacer {
+        height: 7rem;
+    }
+
+    .ab-hero {
+        padding: 2rem 0 3rem;
+    }
+
+    .not-found {
+        padding-top: 1rem;
+    }
+
+    .ab-photo {
+        width: 110px;
+        height: 110px;
+    }
+
+    .ab-section {
+        padding: 2.5rem 0;
+    }
+
+    .ab-card {
+        padding: 1.2rem;
+    }
+}

@@ -2,18 +2,23 @@ import React from 'react';
 import ContactForm from './ContactForm';
 import { Reveal } from './Reveal';
 
-function ContactSection() {
+function ContactSection({
+    title = 'Готовы к',
+    accent = 'росту?',
+    heading = 'Свяжитесь с нами',
+    lead = 'Расскажите о задаче — обсудим, подходим ли мы друг другу, и согласуем следующий шаг.',
+}) {
     return (
         <section id="contact" className="contact">
             <div className="container">
                 <Reveal animation="fade-in-right">
-                    <h2 className="section-title">Готовы к <span className="gradient-text">росту?</span></h2>
+                    <h2 className="section-title">{title} <span className="gradient-text">{accent}</span></h2>
                 </Reveal>
                 <div className="contact-container">
                     <Reveal animation="fade-in-bottom" className="contact-info">
                         <div>
-                            <h3>Свяжитесь с нами</h3>
-                            <p>Расскажите о задаче — обсудим, подходим ли мы друг другу, и согласуем следующий шаг.</p>
+                            <h3>{heading}</h3>
+                            <p>{lead}</p>
                             <div className="contact-details">
                                 <div className="detail-item">
                                     <span className="detail-label">Email</span>

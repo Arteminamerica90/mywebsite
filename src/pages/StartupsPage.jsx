@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
-import Navbar from '../components/Navbar';
-import Breadcrumbs from '../components/Breadcrumbs';
 import ExperienceForm from '../components/ExperienceForm';
 import TinderCards from '../components/TinderCards';
 import ContactSection from '../components/ContactSection';
-import Footer from '../components/Footer';
 import { Reveal } from '../components/Reveal';
 import { GOALS, trackGoal } from '../utils/analytics';
 
@@ -20,10 +17,7 @@ function StartupsPage() {
 
     return (
         <div className="blog-post-page" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-            <Navbar />
-            
-            <div className="container post-content" style={{ paddingTop: '120px', flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                <Breadcrumbs />
+            <div className="container post-content" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 <Reveal animation="fade-in-bottom">
                     <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
                         <h1 className="section-title" style={{ marginBottom: '1rem', fontSize: '3.5rem' }}>
@@ -48,8 +42,12 @@ function StartupsPage() {
                 )}
             </div>
 
-            <ContactSection />
-            <Footer />
+            <ContactSection
+                title="Обсудим"
+                accent="вашу идею?"
+                heading="Обсудить стартап"
+                lead="Расскажите, что хотите проверить или запустить. Предложу, как подойти к проверке гипотезы."
+            />
         </div>
     );
 }

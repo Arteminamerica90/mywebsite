@@ -1,9 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import ContactSection from '../components/ContactSection';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import Breadcrumbs from '../components/Breadcrumbs';
 import { Reveal } from '../components/Reveal';
 import RelatedCases from '../components/RelatedCases';
 
@@ -18,10 +15,7 @@ function ServiceAudit() {
 
     return (
         <div className="service-page">
-            <Navbar />
-
-            <div className="container service-content" style={{ paddingTop: '100px' }}>
-                <Breadcrumbs />
+            <div className="container service-content">
                 <Reveal animation="fade-in-right">
                     <div className="service-header">
                         <h1>Аудит вашего приложения</h1>
@@ -68,8 +62,12 @@ function ServiceAudit() {
                 <RelatedCases ids={['hfwl', 'fiton', 'calm']} />
             </div>
 
-            <ContactSection />
-            <Footer />
+            <ContactSection
+                title="Проверим"
+                accent="ваш продукт?"
+                heading="Запросить аудит"
+                lead="Опишите продукт и что беспокоит в метриках или воронке. Предложу, с чего начать разбор."
+            />
         </div>
     );
 }

@@ -1,9 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import ContactSection from '../components/ContactSection';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import Breadcrumbs from '../components/Breadcrumbs';
 import { Reveal } from '../components/Reveal';
 import RelatedCases from '../components/RelatedCases';
 
@@ -18,10 +15,7 @@ function ServiceAnalysis() {
 
     return (
         <div className="service-page">
-            <Navbar />
-
-            <div className="container service-content" style={{ paddingTop: '100px' }}>
-                <Breadcrumbs />
+            <div className="container service-content">
                 <Reveal animation="fade-in-right">
                     <div className="service-header">
                         <h1>Конкурентный анализ</h1>
@@ -68,8 +62,12 @@ function ServiceAnalysis() {
                 <RelatedCases ids={['betterme', 'joom', 'fitness30']} />
             </div>
 
-            <ContactSection />
-            <Footer />
+            <ContactSection
+                title="Сравним"
+                accent="с конкурентами?"
+                heading="Заказать анализ"
+                lead="Расскажите о продукте и рынке. Покажу, какие стратегии и креативы конкурентов стоит изучить."
+            />
         </div>
     );
 }

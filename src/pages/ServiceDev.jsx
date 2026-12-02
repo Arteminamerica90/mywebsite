@@ -1,9 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import ContactSection from '../components/ContactSection';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import Breadcrumbs from '../components/Breadcrumbs';
 import { Reveal } from '../components/Reveal';
 import RelatedCases from '../components/RelatedCases';
 
@@ -18,10 +15,7 @@ function ServiceDev() {
 
     return (
         <div className="service-page">
-            <Navbar />
-
-            <div className="container service-content" style={{ paddingTop: '100px' }}>
-                <Breadcrumbs />
+            <div className="container service-content">
                 <Reveal animation="fade-in-right">
                     <div className="service-header">
                         <h1>Разработка сайтов и приложений</h1>
@@ -71,8 +65,12 @@ function ServiceDev() {
                 <RelatedCases ids={['joom', 'delivery']} />
             </div>
 
-            <ContactSection />
-            <Footer />
+            <ContactSection
+                title="Нужен"
+                accent="новый продукт?"
+                heading="Обсудить разработку"
+                lead="Расскажите о задаче, сроках и текущем состоянии продукта. Предложу реалистичный следующий шаг."
+            />
         </div>
     );
 }

@@ -1,7 +1,5 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
 import ContactSection from '../components/ContactSection';
 import { Reveal } from '../components/Reveal';
 import { CountUp } from '../components/CountUp';
@@ -450,8 +448,6 @@ function AboutPage() {
 
     return (
         <div className="service-page">
-            <Navbar />
-
             <section className="about-hero" id="about">
                 <div className="about-hero-tags" aria-hidden="true">
                     {heroTags.map((t, i) => (
@@ -586,7 +582,6 @@ function AboutPage() {
             </section>
 
             <ContactSection />
-            <Footer />
         </div>
     );
 }

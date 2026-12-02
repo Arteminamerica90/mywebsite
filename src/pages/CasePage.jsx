@@ -1,8 +1,5 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import Breadcrumbs from '../components/Breadcrumbs';
 import ContactSection from '../components/ContactSection';
 import CaseStats from '../components/CaseStats';
 import FitonStats from '../components/FitonStats';
@@ -523,9 +520,7 @@ function CasePage() {
     if (!caseData) {
         return (
             <div className="blog-post-page">
-                <Navbar />
-                <div className="container post-content" style={{ paddingTop: '120px', textAlign: 'center' }}>
-                    <Breadcrumbs />
+                <div className="container post-content" style={{ textAlign: 'center' }}>
                     <Reveal animation="fade-in-right">
                         <h1>Кейс не найден</h1>
                     </Reveal>
@@ -533,22 +528,22 @@ function CasePage() {
                         <Link to="/" className="btn-primary" style={{ marginTop: '2rem', display: 'inline-block' }}>На главную</Link>
                     </Reveal>
                 </div>
-                <Footer />
             </div>
         );
     }
 
     return (
         <div className="blog-post-page">
-            <Navbar />
-
-            <div className="container post-content" style={{ paddingTop: '120px' }}>
-                <Breadcrumbs />
+            <div className="container post-content">
                 <CaseDetail id={id} />
             </div>
 
-            <ContactSection />
-            <Footer />
+            <ContactSection
+                title="Нужен"
+                accent="похожий результат?"
+                heading="Обсудить кейс"
+                lead="Расскажите о продукте и цели. Сравним с похожими задачами и предложу следующий шаг."
+            />
         </div>
     );
 }

@@ -9,9 +9,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'masked-icon.svg'],
       manifest: {
-        name: 'Media CPA-Partners',
-        short_name: 'Media CPA',
-        description: 'Умные решения для вашего цифрового бизнеса.',
+        name: 'adcparium — рост цифровых продуктов',
+        short_name: 'adcparium',
+        description: 'Стратегия, user acquisition, аналитика и креативы для приложений и онлайн-сервисов.',
         theme_color: '#0F1218',
         icons: [
           {

@@ -1,63 +1,60 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { trackPageView } from '../utils/analytics';
+import { SITE_URL, redirectPaths, getMeta } from '../data/seo';
 
-const pages = {
-  '/': ['Обо мне', 'Артём Меньшиков — рост цифровых продуктов: стратегия, user acquisition, аналитика и креативы.'],
-  '/work': ['Кейсы и экспертиза', 'Практическая работа с ростом цифровых продуктов: аудит, аналитика, user acquisition и SEO.'],
-  '/career': ['Карьера', 'Открытые вакансии в команде роста: affiliate, UA, аналитика и креативы. Как откликнуться.'],
-  '/startups': ['Стартапы', 'Подбор стартапа по вашему опыту: ответьте на вопросы и посмотрите подходящие идеи.'],
-  '/course': ['Курс для маркетологов', 'Информация о программе курса. Условия участия предоставляются до оплаты.'],
-  '/privacy': ['Политика конфиденциальности', 'Как adcparium обрабатывает персональные данные посетителей сайта.'],
-  '/terms': ['Условия использования', 'Условия использования сайта adcparium.'],
-  '/cookies': ['Файлы cookie и localStorage', 'Информация о технологиях хранения данных на сайте adcparium.'],
-  '/requisites': ['Реквизиты', 'ИП Меньшиков Артём Геннадьевич: ИНН, ОГРНИП и контакты для связи.'],
-};
+const SITE_NAME = 'adcparium';
 
-const serviceMeta = {
-  '/services/audit': ['Аудит приложения', 'Аудит мобильного приложения: разбор воронки, метрик и ошибок, которые мешают масштабированию.'],
-  '/services/dev': ['Разработка сайтов и приложений', 'Разработка сайтов и приложений: быстрые адаптивные продукты, готовые к запуску и росту.'],
-  '/services/analysis': ['Конкурентный анализ', 'Конкурентный анализ: стратегии, креативы и подходы конкурентов для выбора следующих шагов.'],
-  '/services/appstore': ['Публикация в AppStore', 'Публикация в App Store и Google Play: подготовка, ASO и сопровождение ревью без реджектов.'],
-  '/services/app-sales': ['Усиление продаж через приложение', 'Усиление продаж через приложение: UA-каналы, креативы и аналитика от клика до покупки.'],
-  '/services/web-sales': ['Усиление через веб-сайт', 'Усиление через веб-сайт: аудит конверсии, посадочные страницы и привлечение целевого трафика.'],
-  '/services/hr': ['HR / Поиск талантов', 'HR и поиск талантов: подбор UA-менеджеров, аналитиков и разработчиков для growth-команды.'],
-};
-
-const caseMeta = {
-  'hfwl': ['Home Fitness — кейс', 'Кейс Home Fitness: 12 500+ подписок через iOS, Web2App и Web2Web.'],
-  'fiton': ['FitOn — кейс', 'Кейс FitOn: работа над ростом фитнес-сообщества и вовлечения аудитории.'],
-  'betterme': ['BetterMe — кейс', 'Кейс BetterMe: масштабирование UA и показатели IPM/CTR выше среднерыночных.'],
-  'fitness30': ['30-Day Fitness — кейс', 'Кейс 30-Day Fitness: более $1 277 000 покупок по CPA-модели, весь мир кроме Азии.'],
-  'joom': ['Joom — кейс', 'Кейс Joom: 450 000+ первых покупок в СНГ и Латинской Америке.'],
-  'calm': ['Calm — кейс', 'Кейс Calm: привлечение осознанной аудитории для продукта о ментальном здоровье.'],
-  'delivery': ['Delivery Club — кейс', 'Кейс Delivery Club: работа над лидерством на рынке доставки еды.'],
-  'hustle-castle': ['Hustle Castle — кейс', 'Кейс Hustle Castle: креативные тесты fantasy-стратегии в США и Европе, около 3 месяцев.'],
-  'tacticool': ['Tacticool — кейс', 'Кейс Tacticool: тесты креативов тактического шутера в США и Европе.'],
-  'war-robots': ['War Robots — кейс', 'Кейс War Robots: подбор креативов для PvP-игры с роботами в США и Европе.'],
-  'space-arena': ['Space Arena — кейс', 'Кейс Space Arena: тесты креативов космической стратегии в США и Европе.'],
-};
-
-const SITE_URL = 'https://adcarium.com';
-// Эти адреса перенаправляют на другие страницы — им не нужен собственный canonical.
-const redirectPaths = new Set(['/about', '/login', '/admin', '/course', '/course/login', '/course/dashboard']);
+function setMeta(selector, value) {
+  let tag = document.querySelector(selector);
+  if (!tag) {
+    tag = document.createElement('meta');
+    const property = selector.match(/property="([^"]+)"/)?.[1];
+    const name = selector.match(/name="([^"]+)"/)?.[1];
+    if (property) tag.setAttribute('property', property);
+    if (name) tag.setAttribute('name', name);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', value);
+}
 
 export default function Seo() {
   const { pathname } = useLocation();
+
   useEffect(() => {
-    const caseId = pathname.match(/^\/cases\/([^/]+)$/)?.[1];
-    const meta = pages[pathname]
-      || (caseId && caseMeta[decodeURIComponent(caseId)])
-      || serviceMeta[pathname]
-      || ['adcparium — рост цифровых продуктов', 'Консалтинг и практическая работа с цифровыми продуктами.'];
-    const [title, description] = meta;
-    document.title = `${title} | adcparium`;
-    const descriptionTag = document.querySelector('meta[name="description"]');
-    if (descriptionTag) descriptionTag.setAttribute('content', description);
+    const { title, description, isKnown, isAbPage } = getMeta(pathname);
+    const fullTitle = `${title} | ${SITE_NAME}`;
+    const pageUrl = isKnown ? `${SITE_URL}${pathname}` : `${SITE_URL}/`;
+
+    document.title = fullTitle;
     document.documentElement.lang = 'ru';
 
+    let descriptionTag = document.querySelector('meta[name="description"]');
+    if (!descriptionTag) {
+      descriptionTag = document.createElement('meta');
+      descriptionTag.name = 'description';
+      document.head.appendChild(descriptionTag);
+    }
+    descriptionTag.setAttribute('content', description);
+
+    // A/B-страницы и 404 не должны попадать в выдачу.
+    // Для 404 используем follow: ссылки на полезные разделы остаются доступными.
+    let robotsTag = document.querySelector('meta[name="robots"]');
+    if (!robotsTag) {
+      robotsTag = document.createElement('meta');
+      robotsTag.name = 'robots';
+      document.head.appendChild(robotsTag);
+    }
+    robotsTag.content = isAbPage
+      ? 'noindex, nofollow'
+      : isKnown
+        ? 'index,follow,max-image-preview:large'
+        : 'noindex, follow';
+
     // /about и служебные адреса перенаправляют — собственного canonical у них нет.
+    // Для 404 canonical тоже не нужен: страница не индексируется и не является копией главной.
     let canonical = document.querySelector('link[rel="canonical"]');
-    if (redirectPaths.has(pathname)) {
+    if (redirectPaths.has(pathname) || !isKnown) {
       canonical?.remove();
     } else {
       if (!canonical) {
@@ -65,8 +62,22 @@ export default function Seo() {
         canonical.rel = 'canonical';
         document.head.appendChild(canonical);
       }
-      canonical.href = `${SITE_URL}${pathname}`;
+      // Каноническая страница для A/B-тестов — обычная главная, без редиректа.
+      canonical.href = isAbPage ? `${SITE_URL}/` : `${SITE_URL}${pathname}`;
     }
+
+    setMeta('meta[property="og:title"]', fullTitle);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[property="og:url"]', pageUrl);
+    setMeta('meta[property="og:type"]', 'website');
+    setMeta('meta[property="og:locale"]', 'ru_RU');
+    setMeta('meta[property="og:site_name"]', SITE_NAME);
+    setMeta('meta[name="twitter:card"]', 'summary');
+    setMeta('meta[name="twitter:title"]', fullTitle);
+    setMeta('meta[name="twitter:description"]', description);
+
+    trackPageView(pathname + window.location.search + window.location.hash, fullTitle);
   }, [pathname]);
+
   return null;
 }

@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
 import ContactSection from '../components/ContactSection';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import Breadcrumbs from '../components/Breadcrumbs';
 import { Reveal } from '../components/Reveal';
 import CareerForm from '../components/CareerForm';
 
@@ -179,10 +176,7 @@ function CareerPage() {
 
     return (
         <div className="service-page">
-            <Navbar />
-
-            <div className="container service-content" style={{ paddingTop: '120px', minHeight: '40vh' }}>
-                <Breadcrumbs />
+            <div className="container service-content" style={{ minHeight: '40vh' }}>
                 <Reveal animation="fade-in-right">
                     <div className="service-header" style={{ textAlign: 'center' }}>
                         <h1>Карьера</h1>
@@ -231,8 +225,12 @@ function CareerPage() {
                 </Reveal>
             </div>
 
-            <ContactSection />
-            <Footer />
+            <ContactSection
+                title="Не нашли"
+                accent="свою роль?"
+                heading="Написать напрямую"
+                lead="Если подходящей вакансии нет, но опыт близкий — напишите на arteminamerica@mail.ru или заполните форму."
+            />
         </div>
     );
 }

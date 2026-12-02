@@ -1,7 +1,4 @@
 import React from 'react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import Breadcrumbs from '../components/Breadcrumbs';
 import ContactSection from '../components/ContactSection';
 import { Reveal } from '../components/Reveal';
 import RelatedCases from '../components/RelatedCases';
@@ -68,9 +65,7 @@ function GeneralServicePage({ serviceId }) {
 
     return (
         <div className="service-page">
-            <Navbar />
-            <div className="container service-content" style={{ paddingTop: '100px' }}>
-                <Breadcrumbs />
+            <div className="container service-content">
                 <Reveal animation="fade-in-right">
                     <div className="service-header">
 
@@ -99,8 +94,12 @@ function GeneralServicePage({ serviceId }) {
                 <RelatedCases ids={relatedCaseIds[serviceId] || []} />
             </div>
 
-            <ContactSection />
-            <Footer />
+            <ContactSection
+                title="Обсудим"
+                accent="ваш продукт?"
+                heading="Обсудить услугу"
+                lead="Опишите задачу — подскажу, какой формат работы подойдёт и что понадобится на старте."
+            />
         </div>
     );
 }
