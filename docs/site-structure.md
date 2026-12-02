@@ -1,6 +1,6 @@
 # Структура сайта adcparium
 
-Канонический домен: `https://adcarium.com`. В sitemap попадают только индексируемые страницы — 26 URL.
+Канонический домен: `https://adcparium.com`. В sitemap попадают только индексируемые страницы — 26 URL.
 
 ```mermaid
 flowchart TD

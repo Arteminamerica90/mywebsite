@@ -1,7 +1,7 @@
 // Единый источник SEO-данных: заголовки, описания, canonical и sitemap.
 // Его используют и React-приложение, и скрипт генерации sitemap.
 
-export const SITE_URL = 'https://adcarium.com';
+export const SITE_URL = 'https://adcparium.com';
 
 export const pages = {
   '/': [

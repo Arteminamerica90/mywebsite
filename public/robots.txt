@@ -8,5 +8,5 @@ Disallow: /course/login
 Disallow: /course/dashboard
 Disallow: /ab
 
-Host: adcarium.com
-Sitemap: https://adcarium.com/sitemap.xml
+Host: adcparium.com
+Sitemap: https://adcparium.com/sitemap.xml
