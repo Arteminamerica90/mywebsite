@@ -93,7 +93,7 @@ const cases = {
         category: 'Здоровье и Фитнес',
         tag: 'Кейс: User Acquisition',
         tagline: 'Walking for Weight Loss & Running for Weight Loss',
-        image: '/betterme.png',
+        image: '/betterme.jpg',
         intro: 'BetterMe — один из самых быстрорастущих Health & Fitness продуктов на глобальном рынке.\n\nНаша команда подключилась на этапе масштабирования и выстроила полноценную UA-машину с нуля.',
         sections: [
             {
@@ -123,7 +123,7 @@ const cases = {
         category: 'Фитнес-челлендж',
         tag: 'БОЛЕЕ $1 277 000 ПОКУПОК ПО CPA-МОДЕЛИ',
         tagline: 'Оптимизация CPA и взрывной рост установок',
-        image: '/fitness30.png',
+        image: '/fitness30.jpg',
         intro: 'Фитнес-приложение с вирусной механикой 30-дневных челленджей.\n\nНаша задача заключалась в масштабном привлечении качественного трафика через агрессивное тестирование креативных гипотез.',
         sections: [
             {
@@ -227,7 +227,7 @@ const cases = {
         category: 'Доставка еды',
         tag: 'Кейс: Market Leadership',
         tagline: 'Лидерство на рынке доставки еды',
-        image: '/delivery.png',
+        image: '/delivery.jpg',
         intro: 'Delivery Club — один из лидеров рынка доставки еды в России. Работали над укреплением позиций и привлечением новой аудитории.',
         sections: []
     },

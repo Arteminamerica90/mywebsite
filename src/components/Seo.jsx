@@ -4,6 +4,8 @@ import { trackPageView } from '../utils/analytics';
 import { SITE_URL, redirectPaths, getMeta } from '../data/seo';
 
 const SITE_NAME = 'adcparium';
+const OG_IMAGE = `${SITE_URL}/artem-menshikov.jpg`;
+const OG_IMAGE_ALT = 'Артём Меньшиков — adcparium';
 
 function setMeta(selector, value) {
   let tag = document.querySelector(selector);
@@ -69,12 +71,16 @@ export default function Seo() {
     setMeta('meta[property="og:title"]', fullTitle);
     setMeta('meta[property="og:description"]', description);
     setMeta('meta[property="og:url"]', pageUrl);
-    setMeta('meta[property="og:type"]', 'website');
+    setMeta('meta[property="og:type"]', pathname.startsWith('/cases/') ? 'article' : 'website');
     setMeta('meta[property="og:locale"]', 'ru_RU');
     setMeta('meta[property="og:site_name"]', SITE_NAME);
+    setMeta('meta[property="og:image"]', OG_IMAGE);
+    setMeta('meta[property="og:image:width"]', '400');
+    setMeta('meta[property="og:image:height"]', '400');
+    setMeta('meta[property="og:image:alt"]', OG_IMAGE_ALT);
     setMeta('meta[name="twitter:card"]', 'summary');
-    setMeta('meta[name="twitter:title"]', fullTitle);
-    setMeta('meta[name="twitter:description"]', description);
+    setMeta('meta[name="twitter:image"]', OG_IMAGE);
+    setMeta('meta[name="twitter:image:alt"]', OG_IMAGE_ALT);
 
     trackPageView(pathname + window.location.search + window.location.hash, fullTitle);
   }, [pathname]);

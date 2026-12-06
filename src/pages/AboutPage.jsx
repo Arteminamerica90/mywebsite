@@ -501,7 +501,7 @@ function AboutPage() {
                                         </button>
                                         <span className="about-case-close-label">Закрыть кейс</span>
                                     </div>
-                                    <CaseDetail id={activeCase.id} compact onClose={closeCase} />
+                                    <CaseDetail key={activeCase.id} id={activeCase.id} compact onClose={closeCase} />
                                 </div>
                             </div>
                         </div>
@@ -530,7 +530,7 @@ function AboutPage() {
                             </div>
                         </div>
                         <figure className="about-proof about-proof-post">
-                            <img src="/30day-top-charts-linkedin.png" alt="Пост в LinkedIn о первом месте 30 Day Fitness Challenge по загрузкам в США и скриншот Top Charts Free Apps" loading="lazy" width="846" height="1316" />
+                            <img src="/30day-top-charts-linkedin.jpg" alt="Пост в LinkedIn о первом месте 30 Day Fitness Challenge по загрузкам в США и скриншот Top Charts Free Apps" loading="lazy" width="846" height="1316" />
                             <figcaption>Пост в LinkedIn: 30 Day Fitness — #1 по загрузкам в США и #5 в мире. Ниже — Top Charts Free Apps, где приложение занимает первое место.</figcaption>
                         </figure>
                         <figure className="about-proof">

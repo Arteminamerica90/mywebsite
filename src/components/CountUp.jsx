@@ -27,6 +27,7 @@ export const CountUp = ({ end, duration = 2000, suffix = '', prefix = '', decima
     if (!isVisible) return;
 
     let startTimestamp = null;
+    let frameId = 0;
     const endValue = parseFloat(end);
     
     const step = (timestamp) => {
@@ -37,11 +38,12 @@ export const CountUp = ({ end, duration = 2000, suffix = '', prefix = '', decima
       setCount(currentCount);
 
       if (progress < 1) {
-        window.requestAnimationFrame(step);
+        frameId = window.requestAnimationFrame(step);
       }
     };
 
-    window.requestAnimationFrame(step);
+    frameId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(frameId);
   }, [isVisible, end, duration]);
 
   const formatNumber = (num) => {
