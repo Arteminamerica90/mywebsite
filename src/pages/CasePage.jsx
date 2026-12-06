@@ -7,6 +7,7 @@ import DeliveryStats from '../components/DeliveryStats';
 import CalmStats from '../components/CalmStats';
 import { Reveal } from '../components/Reveal';
 import { CountUp } from '../components/CountUp';
+import { caseFaq } from '../data/cases-schema';
 
 
 // Только факты, которые дал пользователь: главы без данных не показываем,
@@ -476,6 +477,20 @@ export function CaseDetail({ id, compact = false, onClose }) {
                         </div>
                     ))}
                 </div>
+            )}
+
+            {!compact && caseFaq[id]?.length > 0 && (
+                <section className="case-faq" aria-labelledby="case-faq-title">
+                    <h2 id="case-faq-title">Частые вопросы</h2>
+                    <dl>
+                        {caseFaq[id].map((item) => (
+                            <div className="case-faq-item" key={item.q}>
+                                <dt>{item.q}</dt>
+                                <dd>{item.a}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </section>
             )}
 
             {!compact && (

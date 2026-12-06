@@ -460,7 +460,7 @@ function AboutPage() {
                         </span>
                     ))}
                 </div>
-                <img className="about-photo" src="/artem-menshikov.jpg" alt="Артём Меньшиков" width="200" height="200" />
+                <img className="about-photo" src="/artem-menshikov.jpg" srcSet="/artem-menshikov-200.jpg 200w, /artem-menshikov.jpg 400w" sizes="200px" alt="Артём Меньшиков" width="200" height="200" />
                 <h1>Артём Меньшиков</h1>
                 <p className="about-hero-role">Занимаюсь ростом цифровых продуктов — приложений и онлайн-сервисов. Разбираюсь, где продукт теряет деньги и пользователей, провожу оптимизацию и проверяю идеи на тестах. Провожу консультации с партнерами для крупных компаний: Mail, Playrix, Verv и др.</p>
                 <div className="about-hero-actions">
@@ -530,12 +530,12 @@ function AboutPage() {
                             </div>
                         </div>
                         <figure className="about-proof about-proof-post">
-                            <img src="/30day-top-charts-linkedin.jpg" alt="Пост в LinkedIn о первом месте 30 Day Fitness Challenge по загрузкам в США и скриншот Top Charts Free Apps" loading="lazy" width="846" height="1316" />
+                            <img src="/30day-top-charts-linkedin.jpg" srcSet="/30day-top-charts-linkedin-423.jpg 423w, /30day-top-charts-linkedin.jpg 846w" sizes="(max-width: 560px) 92vw, 504px" alt="Пост в LinkedIn о первом месте 30 Day Fitness Challenge по загрузкам в США и скриншот Top Charts Free Apps" loading="lazy" decoding="async" width="846" height="1316" />
                             <figcaption>Пост в LinkedIn: 30 Day Fitness — #1 по загрузкам в США и #5 в мире. Ниже — Top Charts Free Apps, где приложение занимает первое место.</figcaption>
                         </figure>
                         <figure className="about-proof">
                             <Link to="/cases/fitness30" className="about-proof-link" aria-label="Открыть кейс 30-Day Fitness">
-                                <img src="/top-charts-30day.jpg" alt="30 Day Fitness Challenge — первое место в Top Charts Free Apps" loading="lazy" />
+                                <img src="/top-charts-30day.jpg" srcSet="/top-charts-30day-400.jpg 400w, /top-charts-30day.jpg 800w" sizes="(max-width: 460px) 92vw, 408px" alt="30 Day Fitness Challenge — первое место в Top Charts Free Apps" loading="lazy" decoding="async" width="800" height="1732" />
                             </Link>
                             <figcaption>Скриншот Top Charts: 30 Day Fitness Challenge на первом месте в категории Health &amp; Fitness</figcaption>
                         </figure>

@@ -1,23 +1,33 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import WorkPage from './pages/WorkPage';
-import ServiceAudit from './pages/ServiceAudit';
-import ServiceDev from './pages/ServiceDev';
-import ServiceAnalysis from './pages/ServiceAnalysis';
-import CasePage from './pages/CasePage';
-import CareerPage from './pages/CareerPage';
-import { AppStorePage, AppSalesPage, WebSalesPage, HrPage } from './pages/ServicePages';
-import StartupsPage from './pages/StartupsPage';
-import LegalPage from './pages/LegalPage';
+// Главная и кейсы нужны сразу: на главной панель кейса встроена в страницу.
 import AboutPage from './pages/AboutPage';
-import AbPage, { AbIndex } from './pages/AbPage';
-import NotFoundPage from './pages/NotFoundPage';
+import CasePage from './pages/CasePage';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Breadcrumbs from './components/Breadcrumbs';
 import Seo from './components/Seo';
 import CookieConsent from './components/CookieConsent';
 import './App.css';
+
+// Остальные страницы грузим отдельными чанками: это убирает из первого
+// бандла framer-motion (стартапы), 20 A/B-вариантов и служебные страницы.
+const WorkPage = lazy(() => import('./pages/WorkPage'));
+const ServiceAudit = lazy(() => import('./pages/ServiceAudit'));
+const ServiceDev = lazy(() => import('./pages/ServiceDev'));
+const ServiceAnalysis = lazy(() => import('./pages/ServiceAnalysis'));
+const CareerPage = lazy(() => import('./pages/CareerPage'));
+const servicePages = () => import('./pages/ServicePages');
+const AppStorePage = lazy(() => servicePages().then((m) => ({ default: m.AppStorePage })));
+const AppSalesPage = lazy(() => servicePages().then((m) => ({ default: m.AppSalesPage })));
+const WebSalesPage = lazy(() => servicePages().then((m) => ({ default: m.WebSalesPage })));
+const HrPage = lazy(() => servicePages().then((m) => ({ default: m.HrPage })));
+const StartupsPage = lazy(() => import('./pages/StartupsPage'));
+const LegalPage = lazy(() => import('./pages/LegalPage'));
+const abPages = () => import('./pages/AbPage');
+const AbPage = lazy(abPages);
+const AbIndex = lazy(() => abPages().then((m) => ({ default: m.AbIndex })));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 const NO_BREADCRUMBS = new Set([
   '/', '/about', '/login', '/admin',
@@ -67,33 +77,35 @@ function SiteChrome() {
       )}
 
       <div className="site-content">
-        <Routes>
-          <Route path="/" element={<AboutPage />} />
-          <Route path="/work" element={<WorkPage />} />
-          <Route path="/login" element={<Navigate to="/" replace />} />
-          <Route path="/services/audit" element={<ServiceAudit />} />
-          <Route path="/services/dev" element={<ServiceDev />} />
-          <Route path="/services/analysis" element={<ServiceAnalysis />} />
-          <Route path="/cases/:id" element={<CasePage />} />
-          <Route path="/services/appstore" element={<AppStorePage />} />
-          <Route path="/services/app-sales" element={<AppSalesPage />} />
-          <Route path="/services/web-sales" element={<WebSalesPage />} />
-          <Route path="/services/hr" element={<HrPage />} />
-          <Route path="/career" element={<CareerPage />} />
-          <Route path="/about" element={<Navigate to="/" replace />} />
-          <Route path="/startups" element={<StartupsPage />} />
-          <Route path="/course" element={<Navigate to="/#contact" replace />} />
-          <Route path="/course/login" element={<Navigate to="/course" replace />} />
-          <Route path="/course/dashboard" element={<Navigate to="/course" replace />} />
-          <Route path="/admin" element={<Navigate to="/" replace />} />
-          <Route path="/privacy" element={<LegalPage section="privacy" />} />
-          <Route path="/terms" element={<LegalPage section="terms" />} />
-          <Route path="/cookies" element={<LegalPage section="cookies" />} />
-          <Route path="/requisites" element={<LegalPage section="requisites" />} />
-          <Route path="/ab" element={<AbIndex />} />
-          <Route path="/ab/:variant" element={<AbPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
+          <Routes>
+            <Route path="/" element={<AboutPage />} />
+            <Route path="/work" element={<WorkPage />} />
+            <Route path="/login" element={<Navigate to="/" replace />} />
+            <Route path="/services/audit" element={<ServiceAudit />} />
+            <Route path="/services/dev" element={<ServiceDev />} />
+            <Route path="/services/analysis" element={<ServiceAnalysis />} />
+            <Route path="/cases/:id" element={<CasePage />} />
+            <Route path="/services/appstore" element={<AppStorePage />} />
+            <Route path="/services/app-sales" element={<AppSalesPage />} />
+            <Route path="/services/web-sales" element={<WebSalesPage />} />
+            <Route path="/services/hr" element={<HrPage />} />
+            <Route path="/career" element={<CareerPage />} />
+            <Route path="/about" element={<Navigate to="/" replace />} />
+            <Route path="/startups" element={<StartupsPage />} />
+            <Route path="/course" element={<Navigate to="/#contact" replace />} />
+            <Route path="/course/login" element={<Navigate to="/course" replace />} />
+            <Route path="/course/dashboard" element={<Navigate to="/course" replace />} />
+            <Route path="/admin" element={<Navigate to="/" replace />} />
+            <Route path="/privacy" element={<LegalPage section="privacy" />} />
+            <Route path="/terms" element={<LegalPage section="terms" />} />
+            <Route path="/cookies" element={<LegalPage section="cookies" />} />
+            <Route path="/requisites" element={<LegalPage section="requisites" />} />
+            <Route path="/ab" element={<AbIndex />} />
+            <Route path="/ab/:variant" element={<AbPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
       </div>
 
       <Footer />

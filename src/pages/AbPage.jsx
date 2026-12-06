@@ -385,7 +385,7 @@ export default function AbPage() {
         <div className="ab-page">
             <section className="ab-hero" id="about">
                 <div className="container">
-                    {data.photo && <img className="ab-photo" src="/artem-menshikov.jpg" alt="Артём Меньшиков" width="160" height="160" />}
+                    {data.photo && <img className="ab-photo" src="/artem-menshikov.jpg" srcSet="/artem-menshikov-200.jpg 200w, /artem-menshikov.jpg 400w" sizes="160px" alt="Артём Меньшиков" width="160" height="160" />}
                     <p className="ab-kicker">{data.kicker}</p>
                     <h1>{data.title}{data.accent && <span className="gradient-text"> {data.accent}</span>}</h1>
                     <p className="ab-lead">{data.subtitle}</p>

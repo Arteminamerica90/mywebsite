@@ -3074,3 +3074,44 @@
         padding: 1.2rem;
     }
 }
+
+/* Ленивые маршруты: минимальная заглушка без скачка layout */
+.route-loading {
+    min-height: 60vh;
+}
+
+/* FAQ на странице кейса */
+.case-faq {
+    margin: 1rem 0 3rem;
+    padding: 1.75rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, .02);
+}
+
+.case-faq h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.6rem;
+}
+
+.case-faq-item {
+    padding: 1rem 0;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.case-faq-item:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.case-faq dt {
+    margin-bottom: .4rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.case-faq dd {
+    margin: 0;
+    color: var(--muted-text);
+    line-height: 1.6;
+}
