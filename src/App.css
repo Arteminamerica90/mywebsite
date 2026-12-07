@@ -16,10 +16,14 @@
 }
 
 .logo {
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: #fff;
+  display: inline-block;
+  line-height: 1;
+}
+
+.logo img {
+  display: block;
+  width: auto;
+  height: 32px;
 }
 
 .nav-container .logo {
@@ -876,10 +880,8 @@
     gap: 0.5rem 1rem;
   }
 
-  .nav-container .logo {
-    font-size: 1.1rem;
-    letter-spacing: 1px;
-    text-align: left;
+  .nav-container .logo img {
+    height: 28px;
   }
 
   .nav-links {
