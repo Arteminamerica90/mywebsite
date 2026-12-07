@@ -1,11 +1,14 @@
 import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import ContactSection from '../components/ContactSection';
-import { cases, games } from '../data/content';
 
 // 20 отдельных структур одной и той же главной. Это не редиректы и не разные
 // домены: каждый вариант живёт на своём адресе /ab/1 … /ab/20. Страницы
 // закрыты от индексации в Seo.jsx, но остаются доступными для счётчика.
+//
+// Оставлены только продающие блоки: услуги, почему со мной, как работаем,
+// результаты кейсов. Убраны запутывающие блоки: «С кем работаю» (партнёры) и
+// «Примеры из практики» (смесь кейсов и игр без отдельных страниц).
 const VARIANTS = [
     {
         n: 1,
@@ -16,7 +19,7 @@ const VARIANTS = [
         subtitle: 'Занимаюсь ростом цифровых продуктов — приложений и онлайн-сервисов. Разбираюсь, где продукт теряет деньги и пользователей, провожу оптимизацию и проверяю идеи на тестах.',
         cta: 'Написать мне',
         photo: true,
-        blocks: ['proof', 'benefits', 'projects', 'services', 'process', 'cases'],
+        blocks: ['services', 'benefits', 'process', 'cases'],
     },
     {
         n: 2,
@@ -27,7 +30,7 @@ const VARIANTS = [
         subtitle: 'Разбираюсь, где продукт теряет деньги и пользователей, провожу оптимизацию и проверяю идеи на тестах.',
         cta: 'Обсудить задачу',
         photo: false,
-        blocks: ['proof', 'services', 'cases'],
+        blocks: ['services', 'cases'],
     },
     {
         n: 3,
@@ -38,7 +41,7 @@ const VARIANTS = [
         subtitle: 'Разберу воронку, метрики и текущие решения. Предложу гипотезы, которые можно проверить.',
         cta: 'Разобрать мой случай',
         photo: false,
-        blocks: ['proof', 'process', 'cases'],
+        blocks: ['process', 'cases'],
     },
     {
         n: 4,
@@ -49,7 +52,7 @@ const VARIANTS = [
         subtitle: 'Один собеседник от аудита до проверки гипотез.',
         cta: 'Написать мне',
         photo: true,
-        blocks: ['services', 'projects', 'cases'],
+        blocks: ['services', 'cases'],
     },
     {
         n: 5,
@@ -60,18 +63,18 @@ const VARIANTS = [
         subtitle: 'Без длинных презентаций: задача, данные, гипотеза, тест.',
         cta: 'Обсудить задачу',
         photo: false,
-        blocks: ['proof', 'cases'],
+        blocks: ['cases'],
     },
     {
         n: 6,
         name: 'Доверие-first',
         kicker: 'Опыт и доверие',
         title: 'Работаю с ',
-        accent: 'Mail, Playrix, Verv',
-        subtitle: 'Провожу консультации с партнёрами для крупных компаний и помогаю продуктам расти.',
+        accent: 'цифровыми продуктами',
+        subtitle: 'Провожу консультации и помогаю продуктам расти.',
         cta: 'Запросить консультацию',
         photo: true,
-        blocks: ['proof', 'benefits', 'cases'],
+        blocks: ['benefits', 'cases'],
     },
     {
         n: 7,
@@ -82,7 +85,7 @@ const VARIANTS = [
         subtitle: 'Подборка кейсов: подписки, покупки, масштабирование UA и креативные тесты.',
         cta: 'Обсудить похожий результат',
         photo: false,
-        blocks: ['cases', 'proof', 'services'],
+        blocks: ['cases', 'services'],
     },
     {
         n: 8,
@@ -115,7 +118,7 @@ const VARIANTS = [
         subtitle: 'Помогаю найти слабые места и проверить, что действительно работает.',
         cta: 'Написать мне',
         photo: true,
-        blocks: ['proof', 'services', 'cases'],
+        blocks: ['services', 'cases'],
     },
     {
         n: 11,
@@ -126,7 +129,7 @@ const VARIANTS = [
         subtitle: 'Сначала факты, затем гипотезы, затем тест. Никаких обещаний без данных.',
         cta: 'Начать с разбора',
         photo: false,
-        blocks: ['process', 'proof'],
+        blocks: ['process'],
     },
     {
         n: 12,
@@ -137,7 +140,7 @@ const VARIANTS = [
         subtitle: 'Примеры из практики — откройте кейсы и посмотрите, как строилась работа.',
         cta: 'Обсудить мой кейс',
         photo: false,
-        blocks: ['cases', 'proof'],
+        blocks: ['cases'],
     },
     {
         n: 13,
@@ -170,18 +173,17 @@ const VARIANTS = [
         subtitle: 'Короткая форма, без долгой переписки: обсуждаем задачу и решаем, что делать дальше.',
         cta: 'Заполнить форму',
         photo: false,
-        blocks: ['proof', 'benefits', 'cases'],
+        blocks: ['benefits', 'cases'],
     },
     {
         n: 16,
-        name: 'Без бенефитов',
-        kicker: 'Без бенефитов',
-        title: 'Проекты, услуги и ',
+        name: 'Проекты, услуги и контакт',
+        kicker: 'Проекты, услуги и ',
         accent: 'контакт',
-        subtitle: 'Никаких блоков «почему я» — только факты, примеры и способ связаться.',
+        subtitle: 'Только факты, примеры и способ связаться.',
         cta: 'Написать мне',
         photo: false,
-        blocks: ['projects', 'process', 'cases'],
+        blocks: ['process', 'cases'],
     },
     {
         n: 17,
@@ -192,7 +194,7 @@ const VARIANTS = [
         subtitle: 'Кейсы с измеримыми результатами: подписки, покупки и тесты креативов.',
         cta: 'Обсудить результат',
         photo: false,
-        blocks: ['cases', 'proof', 'services'],
+        blocks: ['cases', 'services'],
     },
     {
         n: 18,
@@ -214,7 +216,7 @@ const VARIANTS = [
         subtitle: 'Артём Меньшиков — рост цифровых продуктов, аудит, аналитика и проверка гипотез.',
         cta: 'Написать мне',
         photo: false,
-        blocks: ['proof'],
+        blocks: ['benefits'],
     },
     {
         n: 20,
@@ -222,10 +224,10 @@ const VARIANTS = [
         kicker: 'Всё сразу',
         title: 'Стратегия, практика и ',
         accent: 'проверка гипотез',
-        subtitle: 'Полная структура: услуги, кейсы, опыт и контакт на одной странице.',
+        subtitle: 'Услуги, кейсы, опыт и контакт на одной странице.',
         cta: 'Обсудить задачу',
         photo: true,
-        blocks: ['services', 'cases', 'benefits', 'proof', 'process'],
+        blocks: ['services', 'cases', 'benefits', 'process'],
     },
 ];
 
@@ -259,20 +261,6 @@ const caseItems = [
     { title: 'War Robots', text: 'Тесты креативов в США и Европе, около 3 месяцев', href: '/cases/war-robots' },
 ];
 
-function ProofBlock() {
-    return (
-        <section className="ab-section">
-            <div className="container">
-                <h2>С кем работаю</h2>
-                <p className="ab-lead">Провожу консультации с партнёрами для крупных компаний: Mail, Playrix, Verv и др.</p>
-                <div className="ab-pills">
-                    <span>Mail</span><span>Playrix</span><span>Verv</span>
-                </div>
-            </div>
-        </section>
-    );
-}
-
 function BenefitsBlock() {
     return (
         <section className="ab-section">
@@ -284,25 +272,6 @@ function BenefitsBlock() {
                             <h3>{item.title}</h3>
                             <p>{item.text}</p>
                         </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
-
-function ProjectsBlock() {
-    const items = [...cases, ...games].slice(0, 8);
-    return (
-        <section className="ab-section">
-            <div className="container">
-                <h2>Примеры из практики</h2>
-                <div className="ab-grid ab-grid-tight">
-                    {items.map((item) => (
-                        <Link className="ab-card ab-link-card" to={`/cases/${item.id}`} key={item.id}>
-                            <strong>{item.title}</strong>
-                            <span>{item.category}</span>
-                        </Link>
                     ))}
                 </div>
             </div>
@@ -366,9 +335,7 @@ function CasesBlock() {
 }
 
 const BLOCKS = {
-    proof: ProofBlock,
     benefits: BenefitsBlock,
-    projects: ProjectsBlock,
     services: ServicesBlock,
     process: ProcessBlock,
     cases: CasesBlock,
