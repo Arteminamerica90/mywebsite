@@ -1,14 +1,19 @@
 import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import ContactSection from '../components/ContactSection';
+import {
+    HeroBlock,
+    ServicesBlock,
+    CasesBlock,
+    StatsBlock,
+    GeoBlock,
+} from './AboutPage';
 
-// 20 отдельных структур одной и той же главной. Это не редиректы и не разные
-// домены: каждый вариант живёт на своём адресе /ab/1 … /ab/20. Страницы
-// закрыты от индексации в Seo.jsx, но остаются доступными для счётчика.
-//
-// Оставлены только продающие блоки: услуги, почему со мной, как работаем,
-// результаты кейсов. Убраны запутывающие блоки: «С кем работаю» (партнёры) и
-// «Примеры из практики» (смесь кейсов и игр без отдельных страниц).
+// 20 вариантов главной. Каждый вариант — это подбор и порядок блоков с
+// главной страницы (src/pages/AboutPage.jsx): герой, услуги, кейсы,
+// статистика, гео. Нет своих упрощённых блоков — используются те же
+// компоненты, что и на главной, чтобы A/B-тест проверял реальную структуру.
+// Страницы закрыты от индексации в Seo.jsx, но доступны для счётчика.
 const VARIANTS = [
     {
         n: 1,
@@ -19,18 +24,18 @@ const VARIANTS = [
         subtitle: 'Занимаюсь ростом цифровых продуктов — приложений и онлайн-сервисов. Разбираюсь, где продукт теряет деньги и пользователей, провожу оптимизацию и проверяю идеи на тестах.',
         cta: 'Написать мне',
         photo: true,
-        blocks: ['services', 'benefits', 'process', 'cases'],
+        blocks: ['hero', 'services', 'cases', 'stats', 'geo'],
     },
     {
         n: 2,
-        name: 'Одностраничник без бенефитов',
+        name: 'Услуги и кейсы',
         kicker: 'Одностраничник',
         title: 'Помогаю продуктам расти',
         accent: '',
         subtitle: 'Разбираюсь, где продукт теряет деньги и пользователей, провожу оптимизацию и проверяю идеи на тестах.',
         cta: 'Обсудить задачу',
         photo: false,
-        blocks: ['services', 'cases'],
+        blocks: ['hero', 'services', 'cases'],
     },
     {
         n: 3,
@@ -41,7 +46,7 @@ const VARIANTS = [
         subtitle: 'Разберу воронку, метрики и текущие решения. Предложу гипотезы, которые можно проверить.',
         cta: 'Разобрать мой случай',
         photo: false,
-        blocks: ['process', 'cases'],
+        blocks: ['hero', 'services', 'cases'],
     },
     {
         n: 4,
@@ -52,7 +57,7 @@ const VARIANTS = [
         subtitle: 'Один собеседник от аудита до проверки гипотез.',
         cta: 'Написать мне',
         photo: true,
-        blocks: ['services', 'cases'],
+        blocks: ['hero', 'services', 'cases'],
     },
     {
         n: 5,
@@ -63,7 +68,7 @@ const VARIANTS = [
         subtitle: 'Без длинных презентаций: задача, данные, гипотеза, тест.',
         cta: 'Обсудить задачу',
         photo: false,
-        blocks: ['cases'],
+        blocks: ['hero', 'cases'],
     },
     {
         n: 6,
@@ -74,7 +79,7 @@ const VARIANTS = [
         subtitle: 'Провожу консультации и помогаю продуктам расти.',
         cta: 'Запросить консультацию',
         photo: true,
-        blocks: ['benefits', 'cases'],
+        blocks: ['hero', 'stats', 'cases'],
     },
     {
         n: 7,
@@ -85,7 +90,7 @@ const VARIANTS = [
         subtitle: 'Подборка кейсов: подписки, покупки, масштабирование UA и креативные тесты.',
         cta: 'Обсудить похожий результат',
         photo: false,
-        blocks: ['cases', 'services'],
+        blocks: ['hero', 'cases', 'services'],
     },
     {
         n: 8,
@@ -96,7 +101,7 @@ const VARIANTS = [
         subtitle: 'Аудит, аналитика, UA, ASO, разработка и сопровождение — выбираем под задачу.',
         cta: 'Обсудить задачу',
         photo: false,
-        blocks: ['services', 'process', 'cases'],
+        blocks: ['hero', 'services', 'cases'],
     },
     {
         n: 9,
@@ -107,7 +112,7 @@ const VARIANTS = [
         subtitle: 'Разберём, что мешает: воронка, аналитика, креативы или канал привлечения.',
         cta: 'Разобрать ситуацию',
         photo: false,
-        blocks: ['benefits', 'services'],
+        blocks: ['hero', 'services'],
     },
     {
         n: 10,
@@ -118,7 +123,7 @@ const VARIANTS = [
         subtitle: 'Помогаю найти слабые места и проверить, что действительно работает.',
         cta: 'Написать мне',
         photo: true,
-        blocks: ['services', 'cases'],
+        blocks: ['hero', 'services', 'cases'],
     },
     {
         n: 11,
@@ -129,7 +134,7 @@ const VARIANTS = [
         subtitle: 'Сначала факты, затем гипотезы, затем тест. Никаких обещаний без данных.',
         cta: 'Начать с разбора',
         photo: false,
-        blocks: ['process'],
+        blocks: ['hero', 'services'],
     },
     {
         n: 12,
@@ -140,7 +145,7 @@ const VARIANTS = [
         subtitle: 'Примеры из практики — откройте кейсы и посмотрите, как строилась работа.',
         cta: 'Обсудить мой кейс',
         photo: false,
-        blocks: ['cases'],
+        blocks: ['hero', 'stats', 'cases'],
     },
     {
         n: 13,
@@ -151,7 +156,7 @@ const VARIANTS = [
         subtitle: 'Смотрю на продукт целиком: метрики, воронка, каналы и креативы.',
         cta: 'Написать мне',
         photo: true,
-        blocks: ['services', 'cases', 'benefits'],
+        blocks: ['hero', 'services', 'cases', 'stats'],
     },
     {
         n: 14,
@@ -162,7 +167,7 @@ const VARIANTS = [
         subtitle: 'Находим места, где продукт теряет пользователей и выручку, и проверяем гипотезы.',
         cta: 'Проверить мой продукт',
         photo: false,
-        blocks: ['services', 'process'],
+        blocks: ['hero', 'services'],
     },
     {
         n: 15,
@@ -173,17 +178,17 @@ const VARIANTS = [
         subtitle: 'Короткая форма, без долгой переписки: обсуждаем задачу и решаем, что делать дальше.',
         cta: 'Заполнить форму',
         photo: false,
-        blocks: ['benefits', 'cases'],
+        blocks: ['hero', 'stats', 'cases'],
     },
     {
         n: 16,
-        name: 'Проекты, услуги и контакт',
-        kicker: 'Проекты, услуги и ',
+        name: 'Услуги, кейсы, контакт',
+        kicker: 'Услуги, кейсы и ',
         accent: 'контакт',
         subtitle: 'Только факты, примеры и способ связаться.',
         cta: 'Написать мне',
         photo: false,
-        blocks: ['process', 'cases'],
+        blocks: ['hero', 'services', 'cases'],
     },
     {
         n: 17,
@@ -194,7 +199,7 @@ const VARIANTS = [
         subtitle: 'Кейсы с измеримыми результатами: подписки, покупки и тесты креативов.',
         cta: 'Обсудить результат',
         photo: false,
-        blocks: ['cases', 'services'],
+        blocks: ['hero', 'cases', 'services'],
     },
     {
         n: 18,
@@ -205,7 +210,7 @@ const VARIANTS = [
         subtitle: 'Разберу текущую ситуацию и предложу, какие гипотезы проверить первыми.',
         cta: 'Запросить консультацию',
         photo: true,
-        blocks: ['benefits', 'process'],
+        blocks: ['hero', 'services', 'stats'],
     },
     {
         n: 19,
@@ -216,7 +221,7 @@ const VARIANTS = [
         subtitle: 'Артём Меньшиков — рост цифровых продуктов, аудит, аналитика и проверка гипотез.',
         cta: 'Написать мне',
         photo: false,
-        blocks: ['benefits'],
+        blocks: ['hero', 'stats'],
     },
     {
         n: 20,
@@ -224,121 +229,19 @@ const VARIANTS = [
         kicker: 'Всё сразу',
         title: 'Стратегия, практика и ',
         accent: 'проверка гипотез',
-        subtitle: 'Услуги, кейсы, опыт и контакт на одной странице.',
+        subtitle: 'Услуги, кейсы, статистика, гео и контакт на одной странице.',
         cta: 'Обсудить задачу',
         photo: true,
-        blocks: ['services', 'cases', 'benefits', 'process'],
+        blocks: ['hero', 'services', 'cases', 'stats', 'geo'],
     },
 ];
 
-const serviceLinks = [
-    { title: 'Аудит приложения', href: '/services/audit', text: 'Где продукт теряет деньги и пользователей.' },
-    { title: 'Разработка сайтов и приложений', href: '/services/dev', text: 'Быстрые адаптивные продукты, готовые к росту.' },
-    { title: 'Конкурентный анализ', href: '/services/analysis', text: 'Стратегии, креативы и подходы конкурентов.' },
-    { title: 'Публикация в AppStore', href: '/services/appstore', text: 'Подготовка, ASO и сопровождение ревью.' },
-    { title: 'Усиление продаж через приложение', href: '/services/app-sales', text: 'UA-каналы, креативы и аналитика от клика до покупки.' },
-    { title: 'Усиление через веб-сайт', href: '/services/web-sales', text: 'Аудит конверсии и посадочные страницы.' },
-    { title: 'HR / Поиск талантов', href: '/services/hr', text: 'Подбор специалистов для growth-команды.' },
-];
-
-const benefitItems = [
-    { title: 'Разбор воронки, а не только отчёты', text: 'Смотрю, где продукт теряет деньги и пользователей.' },
-    { title: 'Проверка гипотез тестами', text: 'Предложения проверяются на тестах, а не остаются на бумаге.' },
-    { title: 'От стратегии до креативов', text: 'Работаю с аудитом, аналитикой, UA и креативами.' },
-    { title: 'Опыт с крупными продуктами', text: 'Mail, Playrix, Verv и другие компании.' },
-];
-
-const processSteps = [
-    { title: 'Разбор', text: 'Собираем факты по воронке, метрикам и текущим точкам роста.' },
-    { title: 'Гипотезы', text: 'Отбираем идеи, которые можно проверить на данных.' },
-    { title: 'Тест', text: 'Проверяем и оставляем то, что действительно работает.' },
-];
-
-const caseItems = [
-    { title: 'Home Fitness', text: '12 500+ подписок (iOS, Web2App, Web2Web)', href: '/cases/hfwl' },
-    { title: '30-Day Fitness', text: 'Более $1 277 000 покупок, весь мир кроме Азии', href: '/cases/fitness30' },
-    { title: 'Joom', text: '450 000+ первых покупок (СНГ, Латам)', href: '/cases/joom' },
-    { title: 'War Robots', text: 'Тесты креативов в США и Европе, около 3 месяцев', href: '/cases/war-robots' },
-];
-
-function BenefitsBlock() {
-    return (
-        <section className="ab-section">
-            <div className="container">
-                <h2>Почему со мной</h2>
-                <div className="ab-grid">
-                    {benefitItems.map((item) => (
-                        <div className="ab-card" key={item.title}>
-                            <h3>{item.title}</h3>
-                            <p>{item.text}</p>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
-
-function ServicesBlock() {
-    return (
-        <section className="ab-section">
-            <div className="container">
-                <h2>Услуги</h2>
-                <div className="ab-grid">
-                    {serviceLinks.map((item) => (
-                        <Link className="ab-card ab-link-card" to={item.href} key={item.href}>
-                            <strong>{item.title}</strong>
-                            <span>{item.text}</span>
-                        </Link>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
-
-function ProcessBlock() {
-    return (
-        <section className="ab-section">
-            <div className="container">
-                <h2>Как работаем</h2>
-                <div className="ab-grid">
-                    {processSteps.map((item, index) => (
-                        <div className="ab-card" key={item.title}>
-                            <span className="ab-step">{index + 1}</span>
-                            <h3>{item.title}</h3>
-                            <p>{item.text}</p>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
-
-function CasesBlock() {
-    return (
-        <section className="ab-section">
-            <div className="container">
-                <h2>Результаты</h2>
-                <div className="ab-grid">
-                    {caseItems.map((item) => (
-                        <Link className="ab-card ab-link-card" to={item.href} key={item.href}>
-                            <strong>{item.title}</strong>
-                            <span>{item.text}</span>
-                        </Link>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
-
 const BLOCKS = {
-    benefits: BenefitsBlock,
+    hero: HeroBlock,
     services: ServicesBlock,
-    process: ProcessBlock,
     cases: CasesBlock,
+    stats: StatsBlock,
+    geo: GeoBlock,
 };
 
 export default function AbPage() {
@@ -350,19 +253,23 @@ export default function AbPage() {
 
     return (
         <div className="ab-page">
-            <section className="ab-hero" id="about">
-                <div className="container">
-                    {data.photo && <img className="ab-photo" src="/artem-menshikov.jpg" srcSet="/artem-menshikov-200.jpg 200w, /artem-menshikov.jpg 400w" sizes="160px" alt="Артём Меньшиков" width="160" height="160" />}
-                    <p className="ab-kicker">{data.kicker}</p>
-                    <h1>{data.title}{data.accent && <span className="gradient-text"> {data.accent}</span>}</h1>
-                    <p className="ab-lead">{data.subtitle}</p>
-                    <a className="about-btn about-btn-primary" href="#contact">{data.cta}</a>
-                </div>
-            </section>
-
             {data.blocks.map((name) => {
                 const Block = BLOCKS[name];
-                return Block ? <Block key={name} /> : null;
+                if (!Block) return null;
+                if (name === 'hero') {
+                    return (
+                        <Block
+                            key={name}
+                            photo={data.photo}
+                            kicker={data.kicker}
+                            title={data.title}
+                            accent={data.accent}
+                            subtitle={data.subtitle}
+                            cta={data.cta}
+                        />
+                    );
+                }
+                return <Block key={name} />;
             })}
 
             <ContactSection />
@@ -375,7 +282,7 @@ export function AbIndex() {
         <div className="ab-index">
             <div className="container">
                 <h1>20 вариантов главной</h1>
-                <p className="ab-lead">Каждый вариант — отдельный адрес без редиректа. Страницы скрыты от индексации. Заявки из формы попадают в цель CONTACT_SUBMIT с параметром ab_variant.</p>
+                <p className="ab-lead">Каждый вариант — подбор и порядок блоков с главной страницы. Страницы скрыты от индексации. Заявки из формы попадают в цель CONTACT_SUBMIT с параметром ab_variant.</p>
                 <div className="ab-grid">
                     {VARIANTS.map((item) => (
                         <Link className="ab-card ab-link-card" to={`/ab/${item.n}`} key={item.n}>

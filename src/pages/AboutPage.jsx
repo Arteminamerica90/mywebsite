@@ -586,4 +586,109 @@ function AboutPage() {
     );
 }
 
+// ---------- Переиспользуемые блоки главной (для A/B-вариантов) ----------
+
+export function HeroBlock({ photo, kicker, title, accent, subtitle, cta }) {
+    return (
+        <section className="about-hero" id="about">
+            <div className="container">
+                {photo && <img className="about-photo" src="/artem-menshikov.jpg" srcSet="/artem-menshikov-200.jpg 200w, /artem-menshikov.jpg 400w" sizes="200px" alt="Артём Меньшиков" width="200" height="200" />}
+                <p className="ab-kicker">{kicker}</p>
+                <h1>{title}{accent && <span className="gradient-text"> {accent}</span>}</h1>
+                <p className="about-hero-role">{subtitle}</p>
+                <div className="about-hero-actions">
+                    <a href="#contact" className="about-btn about-btn-primary">{cta}</a>
+                </div>
+            </div>
+        </section>
+    );
+}
+
+export function ServicesBlock() {
+    return (
+        <section className="about-block" id="services">
+            <div className="container">
+                <Reveal animation="fade-in-bottom">
+                    <h2 className="about-block-title">Чем занимаюсь</h2>
+                    <p className="about-directions-hint">
+                        Нажмите на любой пункт: внутри — как внедрение влияет на метрики и продажи
+                        и что именно предстоит сделать клиенту.
+                    </p>
+                    <div className="about-directions">
+                        {directions.map((d, i) => (
+                            <div className="about-direction" key={d.title}>
+                                <div className="about-direction-index">{String(i + 1).padStart(2, '0')}</div>
+                                <div>
+                                    <h3>{d.title}</h3>
+                                    <ul className="about-price-list">
+                                        {d.items.map((it) => (
+                                            <PriceItem item={it} key={it.name} />
+                                        ))}
+                                    </ul>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </Reveal>
+            </div>
+        </section>
+    );
+}
+
+export function CasesBlock() {
+    return (
+        <section className="about-block">
+            <div className="container">
+                <Reveal animation="fade-in-bottom">
+                    <h2 className="about-block-title">Кейсы</h2>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1rem' }}>
+                        {cases.map((item) => (
+                            <Link className="about-card" to={`/cases/${item.id}`} key={item.id} style={{ textDecoration: 'none', color: 'inherit', display: 'block', padding: '1rem', border: '1px solid var(--glass-border)', borderRadius: '16px', background: 'rgba(255,255,255,.02)' }}>
+                                <strong>{item.title}</strong>
+                                <span>{item.desc}</span>
+                            </Link>
+                        ))}
+                    </div>
+                </Reveal>
+            </div>
+        </section>
+    );
+}
+
+export function StatsBlock() {
+    return (
+        <section className="about-block">
+            <div className="container">
+                <Reveal animation="fade-in-bottom">
+                    <h2 className="about-block-title">Что в цифрах</h2>
+                    <div className="about-stats">
+                        {achievements.map((a) => (
+                            <div className="about-stat" key={a.label}>
+                                <div className="about-stat-value">{a.value}</div>
+                                <div className="about-stat-label">{a.label}</div>
+                                <div className="about-stat-note">{a.note}</div>
+                            </div>
+                        ))}
+                    </div>
+                </Reveal>
+            </div>
+        </section>
+    );
+}
+
+export function GeoBlock() {
+    return (
+        <section className="about-block">
+            <div className="container">
+                <Reveal animation="fade-in-bottom">
+                    <div className="about-geo">
+                        <h2 className="about-block-title">География</h2>
+                        <p>Работаю с продуктами на разных рынках мира онлайн — СНГ, Европа, Северная и Южная Америка: от первых покупок в новых гео до масштабирования на больших объёмах.</p>
+                    </div>
+                </Reveal>
+            </div>
+        </section>
+    );
+}
+
 export default AboutPage;
