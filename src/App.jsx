@@ -101,7 +101,7 @@ function SiteChrome() {
             <Route path="/terms" element={<LegalPage section="terms" />} />
             <Route path="/cookies" element={<LegalPage section="cookies" />} />
             <Route path="/requisites" element={<LegalPage section="requisites" />} />
-            <Route path="/ab" element={<AbIndex />} />
+            <Route path="/ab" element={<Navigate to="/" replace />} />
             <Route path="/ab/:variant" element={<AbPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
