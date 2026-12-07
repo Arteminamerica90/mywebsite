@@ -49,7 +49,7 @@ const VARIANTS = [
         subtitle: 'Пересоберём монетизацию под LTV: платная стена, пробный период и сегменты платящих.',
         cta: 'Настроить монетизацию',
         photo: false,
-        blocks: ['hero', 'services', 'stats'],
+        blocks: ['hero', 'services'],
     },
     {
         n: 4,
@@ -93,7 +93,7 @@ const VARIANTS = [
         subtitle: 'Настроим релевантные пуши по времени и поводу — без спама, с пользой для пользователя.',
         cta: 'Настроить пуши',
         photo: false,
-        blocks: ['hero', 'services', 'stats'],
+        blocks: ['hero', 'services'],
     },
     {
         n: 8,
@@ -126,7 +126,7 @@ const VARIANTS = [
         subtitle: 'Сократим период окупаемости привлечения пользователя — сосредоточимся на каналах с быстрой выручкой.',
         cta: 'Снизить CAC',
         photo: false,
-        blocks: ['hero', 'services', 'stats'],
+        blocks: ['hero', 'services'],
     },
     {
         n: 11,
@@ -148,7 +148,7 @@ const VARIANTS = [
         subtitle: 'Честный ASO и точные скриншоты приведут тех, кто останется — и снизит отток после установки.',
         cta: 'Честный аудит ASO',
         photo: false,
-        blocks: ['hero', 'services', 'stats'],
+        blocks: ['hero', 'services'],
     },
     {
         n: 13,
@@ -176,12 +176,12 @@ const VARIANTS = [
         n: 15,
         name: 'LTV вместо установок',
         kicker: 'Цель attracting',
-        title: 'Гоняемся ',
-        accent: 'за установками, а не за LTV',
+        title: 'Гоняемся за ',
+        accent: 'LTV, а не за установки',
         subtitle: 'Переориентируемся на пользователей, которые приносят выручку, а не просто качают приложение.',
         cta: 'Сфокусироваться на LTV',
         photo: false,
-        blocks: ['hero', 'services', 'stats'],
+        blocks: ['hero', 'services', 'cases'],
     },
     {
         n: 16,

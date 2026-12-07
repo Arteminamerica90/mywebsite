@@ -17,9 +17,7 @@ function Navbar() {
     return (
         <nav className="navbar">
             <div className="container nav-container">
-                <Link to="/" className="logo" aria-label="Главная">
-                    <img src="/logo.svg" alt="adcparium" width="32" height="32" style={{ display: 'block' }} />
-                </Link>
+                <Link to="/" className="logo">adcparium</Link>
                 <ul className="nav-links">
 
                     <li
