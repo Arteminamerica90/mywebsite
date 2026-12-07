@@ -404,6 +404,7 @@ function AboutPage() {
     const clients = [...cases, ...cases];
     const gamesRow = Array.from({ length: 8 }, () => games).flat();
     const [activeCase, setActiveCase] = useState(null);
+    const [zoomedImage, setZoomedImage] = useState(null);
     const panelRef = useRef(null);
     const marqueeRef = useRef(null);
 
@@ -529,11 +530,11 @@ function AboutPage() {
                                 <p>Приложение поднялось в топ категории Health &amp; Fitness в App Store и держало позицию в первой тройке общих чартов Free Apps.</p>
                             </div>
                         </div>
-                        <figure className="about-proof about-proof-post">
+                        <figure className="about-proof about-proof-post" onClick={() => setZoomedImage('linkedin')} style={{ cursor: 'zoom-in' }}>
                             <img src="/30day-top-charts-linkedin.jpg" srcSet="/30day-top-charts-linkedin-423.jpg 423w, /30day-top-charts-linkedin.jpg 846w" sizes="(max-width: 560px) 92vw, 504px" alt="Пост в LinkedIn о первом месте 30 Day Fitness Challenge по загрузкам в США и скриншот Top Charts Free Apps" loading="lazy" decoding="async" width="846" height="1316" />
                             <figcaption>Пост в LinkedIn: 30 Day Fitness — #1 по загрузкам в США и #5 в мире. Ниже — Top Charts Free Apps, где приложение занимает первое место.</figcaption>
                         </figure>
-                        <figure className="about-proof">
+                        <figure className="about-proof" onClick={() => setZoomedImage('topcharts')} style={{ cursor: 'zoom-in' }}>
                             <Link to="/cases/fitness30" className="about-proof-link" aria-label="Открыть кейс 30-Day Fitness">
                                 <img src="/top-charts-30day.jpg" srcSet="/top-charts-30day-400.jpg 400w, /top-charts-30day.jpg 800w" sizes="(max-width: 460px) 92vw, 408px" alt="30 Day Fitness Challenge — первое место в Top Charts Free Apps" loading="lazy" decoding="async" width="800" height="1732" />
                             </Link>
@@ -582,6 +583,24 @@ function AboutPage() {
             </section>
 
             <ContactSection />
+
+            {zoomedImage && (
+                <div className="image-lightbox" onClick={() => setZoomedImage(null)} role="dialog" aria-modal="true" aria-label="Увеличенное изображение">
+                    <button className="image-lightbox-close" onClick={(e) => { e.stopPropagation(); setZoomedImage(null); }} aria-label="Закрыть">×</button>
+                    {zoomedImage === 'linkedin' && (
+                        <>
+                            <img src="/30day-top-charts-linkedin.jpg" alt="Пост в LinkedIn о первом месте 30 Day Fitness Challenge" />
+                            <p className="image-lightbox-caption">Пост в LinkedIn: 30 Day Fitness — #1 по загрузкам в США и #5 в мире. Ниже — Top Charts Free Apps, где приложение занимает первое место.</p>
+                        </>
+                    )}
+                    {zoomedImage === 'topcharts' && (
+                        <>
+                            <img src="/top-charts-30day.jpg" alt="30 Day Fitness Challenge — первое место в Top Charts Free Apps" />
+                            <p className="image-lightbox-caption">Скриншот Top Charts: 30 Day Fitness Challenge на первом месте в категории Health &amp; Fitness</p>
+                        </>
+                    )}
+                </div>
+            )}
         </div>
     );
 }
