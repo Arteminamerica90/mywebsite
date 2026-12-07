@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import ContactSection from '../components/ContactSection';
 import { Reveal } from '../components/Reveal';
+import { cases, games } from '../data/content';
 import {
     HeroBlock,
     ServicesBlock,
@@ -26,7 +27,7 @@ const VARIANTS = [
         subtitle: 'Остановим отток: найдём, на каком шаге пользователь теряет ценность, и починим воронку D1/D7/D30.',
         cta: 'Остановить отток',
         photo: true,
-        blocks: ['hero', 'services', 'cases', 'stats'],
+        blocks: ['hero', 'services', 'cases', 'stats', 'marquee'],
     },
     {
         n: 2,
@@ -237,7 +238,7 @@ const VARIANTS = [
         subtitle: 'Пустим пользователя в приложение без обязательной регистрации — покажем ценность first, потом спросим аккаунт.',
         cta: 'Отложить регистрацию',
         photo: false,
-        blocks: ['hero', 'process'],
+        blocks: ['hero', 'process', 'marquee'],
     },
 
     // 21–30: Монетизация и подписки
@@ -1034,7 +1035,7 @@ const VARIANTS = [
         subtitle: 'Настроим атрибуцию: будем знать, какой источник даёт LTV, и будем масштабировать только его.',
         cta: 'Настроить атрибуцию',
         photo: true,
-        blocks: ['hero', 'services', 'stats'],
+        blocks: ['hero', 'services', 'stats', 'marquee'],
     },
     {
         n: 92,
@@ -1133,9 +1134,41 @@ const VARIANTS = [
         subtitle: 'Проведём полный аудит: удержание, монетизация, ASO, креативы, воронка — и составим план роста.',
         cta: 'Заказать аудит приложения',
         photo: true,
-        blocks: ['hero', 'services', 'cases', 'stats', 'geo'],
+        blocks: ['hero', 'services', 'cases', 'stats', 'geo', 'marquee'],
     },
 ];
+
+function MarqueeBlock() {
+    const clients = [...cases, ...cases];
+    const gamesRow = Array.from({ length: 8 }, () => games).flat();
+    return (
+        <section className="about-block" id="about-projects" aria-label="Проекты">
+            <div className="container">
+                <h2 className="about-block-title">Примеры из практики</h2>
+                <div className="marquee">
+                    <div className="marquee-track">
+                        {clients.map((item, i) => (
+                            <Link className="ab-marquee-card" to={`/cases/${item.id}`} key={`a-${i}`}>
+                                <strong>{item.title}</strong>
+                                <span>{item.category}</span>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+                <div className="marquee marquee-games" aria-label="Игры">
+                    <div className="marquee-track marquee-track-reverse">
+                        {gamesRow.map((item, i) => (
+                            <Link className="ab-marquee-card" to={`/cases/${item.id}`} key={`g-${i}`}>
+                                <strong>{item.title}</strong>
+                                <span>{item.category}</span>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+}
 
 const BLOCKS = {
     hero: HeroBlock,
@@ -1143,6 +1176,7 @@ const BLOCKS = {
     cases: CasesBlock,
     stats: StatsBlock,
     geo: GeoBlock,
+    marquee: MarqueeBlock,
     process: () => (
         <section className="about-block">
             <div className="container">
