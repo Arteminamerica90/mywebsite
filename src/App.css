@@ -342,7 +342,7 @@
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .portfolio-card {
@@ -350,22 +350,22 @@
   display: flex;
   flex-direction: column;
   height: auto;
-  border-radius: 20px;
+  border-radius: 16px;
   overflow: hidden;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   transition: var(--transition);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
 .portfolio-img-container {
   width: 100%;
-  height: 160px;
+  height: 130px;
   background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
+  padding: 1rem;
   position: relative;
   overflow: hidden;
 }
@@ -386,51 +386,53 @@
 }
 
 .portfolio-content {
-  padding: 1rem 1.25rem;
+  padding: 0.75rem 1rem;
   display: flex;
   flex-direction: column;
   background: linear-gradient(135deg, rgba(20,20,25,0.98), rgba(10,10,12,0.98));
   flex-grow: 1;
   position: relative;
   border-top: 1px solid rgba(255,255,255,0.05);
-  gap: 0.5rem;
+  gap: 0.35rem;
 }
 
 .portfolio-category {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 1.5px;
   color: var(--accent-color);
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
   background: rgba(139, 92, 246, 0.15);
-  padding: 0.4rem 1.2rem;
+  padding: 0.25rem 0.9rem;
   border-radius: 50px;
   align-self: flex-start;
 }
 
 .portfolio-card h2,
 .portfolio-card h3 {
-  font-size: 1.8rem;
-  margin-bottom: 0.8rem;
+  font-size: 1.2rem;
+  margin-bottom: 0.4rem;
   color: #fff;
   transition: color 0.3s ease;
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .portfolio-card p {
   color: #e2e8f0;
   font-weight: 500;
-  font-size: 1.15rem;
-  line-height: 1.5;
+  font-size: 0.85rem;
+  line-height: 1.4;
   margin: 0;
+  opacity: 0.9;
 }
 
 .portfolio-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-3px);
   border-color: rgba(139, 92, 246, 0.5);
-  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15);
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.1);
 }
 
 .portfolio-card:hover .portfolio-img-container img {
