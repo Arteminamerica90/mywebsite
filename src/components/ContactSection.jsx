@@ -6,7 +6,7 @@ function ContactSection({
     title = 'Готовы к',
     accent = 'росту?',
     heading = 'Свяжитесь с нами',
-    lead = 'Расскажите о задаче — обсудим, подходим ли мы друг другу, и согласуем следующий шаг.',
+    lead = '',
 }) {
     return (
         <section id="contact" className="contact">

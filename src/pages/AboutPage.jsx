@@ -559,8 +559,8 @@ function AboutPage() {
                 <div className="container">
                     <Reveal animation="fade-in-bottom">
                         <div className="about-geo">
-                            <h2 className="about-block-title">География</h2>
-                            <p>Работаю с продуктами на разных рынках мира онлайн — СНГ, Европа, Северная и Южная Америка: от первых покупок в новых гео до масштабирования на больших объёмах.</p>
+                            <h2 className="about-block-title">🌍 География</h2>
+                            <p>Работаем с продуктами на разных рынках мира онлайн — СНГ, Европа, Северная и Южная Америка: от первых покупок в новых гео до масштабирования на больших объёмах.</p>
                         </div>
                     </Reveal>
                 </div>
@@ -569,11 +569,7 @@ function AboutPage() {
             <section className="about-block" id="services">
                 <div className="container">
                     <Reveal animation="fade-in-bottom">
-                        <h2 className="about-block-title">Чем занимаюсь</h2>
-                        <p className="about-directions-hint">
-                            Нажмите на любой пункт: внутри — как внедрение влияет на метрики и продажи
-                            и что именно предстоит сделать клиенту.
-                        </p>
+                        <h2 className="about-block-title">Чем мы занимаемся</h2>
                         <div className="about-directions">
                             {directions.map((d, i) => (
                                 <div className="about-direction" key={d.title}>
@@ -638,11 +634,7 @@ export function ServicesBlock() {
         <section className="about-block" id="services">
             <div className="container">
                 <Reveal animation="fade-in-bottom">
-                    <h2 className="about-block-title">Чем занимаюсь</h2>
-                    <p className="about-directions-hint">
-                        Нажмите на любой пункт: внутри — как внедрение влияет на метрики и продажи
-                        и что именно предстоит сделать клиенту.
-                    </p>
+                    <h2 className="about-block-title">Чем мы занимаемся</h2>
                     <div className="about-directions">
                         {directions.map((d, i) => (
                             <div className="about-direction" key={d.title}>
@@ -711,8 +703,8 @@ export function GeoBlock() {
             <div className="container">
                 <Reveal animation="fade-in-bottom">
                     <div className="about-geo">
-                        <h2 className="about-block-title">География</h2>
-                        <p>Работаю с продуктами на разных рынках мира онлайн — СНГ, Европа, Северная и Южная Америка: от первых покупок в новых гео до масштабирования на больших объёмах.</p>
+                        <h2 className="about-block-title">🌍 География</h2>
+                        <p>Работаем с продуктами на разных рынках мира онлайн — СНГ, Европа, Северная и Южная Америка: от первых покупок в новых гео до масштабирования на больших объёмах.</p>
                     </div>
                 </Reveal>
             </div>
