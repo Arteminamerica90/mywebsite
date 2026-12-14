@@ -52,7 +52,6 @@ function Navbar() {
                     </li>
                     <li><Link to="/work">Кейсы</Link></li>
                     <li><Link to="/career">Карьера</Link></li>
-                    <li><Link to="/#about">Обо мне</Link></li>
                 </ul>
                 <div className="nav-contacts">
                     <a href="mailto:arteminamerica@mail.ru">arteminamerica@mail.ru</a>

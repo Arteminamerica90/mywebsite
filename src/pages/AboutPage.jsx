@@ -473,11 +473,10 @@ function AboutPage() {
                         </span>
                     ))}
                 </div>
-                <img className="about-photo" src="/artem-menshikov.jpg" srcSet="/artem-menshikov-200.jpg 200w, /artem-menshikov.jpg 400w" sizes="200px" alt="Артём Меньшиков" width="200" height="200" />
-                <h1>Артём Меньшиков</h1>
-                <p className="about-hero-role">Занимаюсь ростом цифровых продуктов — приложений и онлайн-сервисов. Разбираюсь, где продукт теряет деньги и пользователей, провожу оптимизацию и проверяю идеи на тестах. Провожу консультации с партнерами для крупных компаний: Mail, Playrix, Verv и др.</p>
+                <h1>Агентство роста цифровых продуктов</h1>
+                <p className="about-hero-role">Занимается ростом цифровых продуктов — приложений и онлайн-сервисов. Разбирается, где продукт теряет деньги и пользователей, проводит оптимизацию и проверяет идеи на тестах. Проводит консультации с партнёрами для крупных компаний: Mail, Playrix, Verv и др.</p>
                 <div className="about-hero-actions">
-                    <Link to="/#contact" className="about-btn about-btn-primary">Написать мне</Link>
+                    <a href="#contact" className="about-btn about-btn-primary">Обсудить задачу</a>
                 </div>
             </section>
 
@@ -619,11 +618,10 @@ function AboutPage() {
 
 // ---------- Переиспользуемые блоки главной (для A/B-вариантов) ----------
 
-export function HeroBlock({ photo, kicker, title, accent, subtitle, cta }) {
+export function HeroBlock({ kicker, title, accent, subtitle, cta }) {
     return (
         <section className="about-hero" id="about">
             <div className="container">
-                {photo && <img className="about-photo" src="/artem-menshikov.jpg" srcSet="/artem-menshikov-200.jpg 200w, /artem-menshikov.jpg 400w" sizes="200px" alt="Артём Меньшиков" width="200" height="200" />}
                 <p className="ab-kicker">{kicker}</p>
                 <h1>{title}{accent && <span className="gradient-text"> {accent}</span>}</h1>
                 <p className="about-hero-role">{subtitle}</p>

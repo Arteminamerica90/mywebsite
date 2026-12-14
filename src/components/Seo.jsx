@@ -6,13 +6,13 @@ import { cases, games } from '../data/content';
 import { caseFaq, casePublished, CONTENT_UPDATED } from '../data/cases-schema';
 
 const SITE_NAME = 'adcparium';
-const DEFAULT_IMAGE = '/artem-menshikov.jpg';
-const DEFAULT_IMAGE_ALT = 'Артём Меньшиков — adcparium';
+const DEFAULT_IMAGE = '/favicon.svg';
+const DEFAULT_IMAGE_ALT = 'adcparium — агентство роста цифровых продуктов';
 
 // Фактические размеры исходников из public/. Нужны для og:image:width/height:
 // если указать их неверно, соцсеть может обрезать превью.
 const IMAGE_DIMS = {
-    '/artem-menshikov.jpg': [400, 400],
+    '/favicon.svg': [48, 46],
     '/hfwl.png': [328, 260],
     '/fiton.png': [502, 202],
     '/betterme.jpg': [512, 512],
@@ -144,8 +144,8 @@ export default function Seo() {
                 headline: `${caseInfo.title} — кейс`,
                 description,
                 image: [imageUrl],
-                author: { '@type': 'Person', name: 'Артём Меньшиков', url: SITE_URL },
-                publisher: { '@type': 'Person', name: 'Артём Меньшиков', url: SITE_URL },
+                author: { '@type': 'Organization', name: 'adcparium', url: SITE_URL },
+                publisher: { '@type': 'Organization', name: 'adcparium', url: SITE_URL },
                 mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${pathname}` },
                 inLanguage: 'ru',
                 articleSection: caseInfo.category,
