@@ -30,6 +30,9 @@ function WorkPage() {
                                                 src={item.img} 
                                                 alt={item.title} 
                                                 loading="lazy"
+                                                decoding="async"
+                                                width="160"
+                                                height="160"
                                             />
                                         )}
                                     </div>
