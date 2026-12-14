@@ -524,7 +524,7 @@ function AboutPage() {
             <section className="about-block">
                 <div className="container">
                     <Reveal animation="fade-in-bottom">
-                        <h2 className="about-block-title">Что в цифрах</h2>
+                        <h2 className="about-block-title">Цифры</h2>
                         <div className="about-stats">
                             {achievements.map((a) => (
                                 <div className="about-stat" key={a.label}>
@@ -681,7 +681,7 @@ export function StatsBlock() {
         <section className="about-block">
             <div className="container">
                 <Reveal animation="fade-in-bottom">
-                    <h2 className="about-block-title">Что в цифрах</h2>
+                    <h2 className="about-block-title">Цифры</h2>
                     <div className="about-stats">
                         {achievements.map((a) => (
                             <div className="about-stat" key={a.label}>
