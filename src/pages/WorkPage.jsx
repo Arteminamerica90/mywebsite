@@ -2,32 +2,34 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ContactSection from '../components/ContactSection';
 import { Reveal } from '../components/Reveal';
-import { cases } from '../data/content';
+import { cases, games } from '../data/content';
 import { stripIcons } from '../utils/stripIcons';
 
 function WorkPage() {
     const [expandedIndex, setExpandedIndex] = useState(null);
+    const allCases = [...cases, ...games.filter((g) => g.hasCase)];
 
     return (
         <div className="home">
             <section id="work" className="portfolio">
                 <div className="container">
                     <Reveal animation="fade-in-right">
-                        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+                        <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
                             <h1 className="section-title" style={{ marginBottom: '1rem' }}>Практика роста<br /><span className="gradient-text">цифровых продуктов</span></h1>
                             <p className="lead" style={{ margin: '0 auto' }}>Примеры задач, подходов и измеримых результатов. Конкретный эффект зависит от продукта, рынка, бюджета и множества других факторов.</p>
                         </div>
                     </Reveal>
 
                     <div className="portfolio-grid">
-                        {cases.map((item, index) => (
-                            <Link to={`/cases/${item.id}`} className="portfolio-card-link" key={index}>
-                                <div className="portfolio-card reveal fade-in-bottom" style={{ transitionDelay: `${index * 0.1}s` }}>
+                        {allCases.map((item, index) => (
+                            <Link to={`/cases/${item.id}`} className="portfolio-card-link" key={item.id}>
+                                <div className="portfolio-card reveal fade-in-bottom compact" style={{ transitionDelay: `${index * 0.08}s` }}>
                                     <div className="portfolio-img-container">
                                         {item.img && (
                                             <img 
                                                 src={item.img} 
                                                 alt={item.title} 
+                                                loading="lazy"
                                             />
                                         )}
                                     </div>

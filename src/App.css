@@ -342,7 +342,7 @@
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2.5rem;
+  gap: 1.5rem;
 }
 
 .portfolio-card {
@@ -350,22 +350,22 @@
   display: flex;
   flex-direction: column;
   height: auto;
-  border-radius: 32px;
+  border-radius: 20px;
   overflow: hidden;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   transition: var(--transition);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 }
 
 .portfolio-img-container {
   width: 100%;
-  height: 260px;
+  height: 160px;
   background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3rem;
+  padding: 1.5rem;
   position: relative;
   overflow: hidden;
 }
@@ -386,13 +386,14 @@
 }
 
 .portfolio-content {
-  padding: 2.5rem;
+  padding: 1rem 1.25rem;
   display: flex;
   flex-direction: column;
   background: linear-gradient(135deg, rgba(20,20,25,0.98), rgba(10,10,12,0.98));
   flex-grow: 1;
   position: relative;
   border-top: 1px solid rgba(255,255,255,0.05);
+  gap: 0.5rem;
 }
 
 .portfolio-category {
@@ -630,7 +631,7 @@
   padding: 3rem;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  border-radius: 32px;
+  border-radius: 20px;
   text-align: center;
 }
 
@@ -774,7 +775,7 @@
   padding: 3rem;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  border-radius: 32px;
+  border-radius: 20px;
   transition: var(--transition);
 }
 
@@ -1083,7 +1084,7 @@
 .create-card {
   background: linear-gradient(180deg, rgba(139, 92, 246, 0.1) 0%, rgba(10, 10, 12, 1) 40%);
   border: 1px solid rgba(139, 92, 246, 0.2);
-  border-radius: 32px;
+  border-radius: 20px;
   padding: 3rem;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;

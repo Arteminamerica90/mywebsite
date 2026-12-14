@@ -91,7 +91,7 @@ function SiteChrome() {
             <Route path="/services/web-sales" element={<WebSalesPage />} />
             <Route path="/services/hr" element={<HrPage />} />
             <Route path="/career" element={<CareerPage />} />
-            <Route path="/about" element={<Navigate to="/" replace />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="/startups" element={<StartupsPage />} />
             <Route path="/course" element={<Navigate to="/#contact" replace />} />
             <Route path="/course/login" element={<Navigate to="/course" replace />} />
