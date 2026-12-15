@@ -3,16 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { cases, games } from '../data/content';
 import { SITE_URL } from '../data/seo';
 
-const serviceTitles = {
-    '/services/audit': 'Аудит',
-    '/services/dev': 'Разработка сайтов и приложений',
-    '/services/analysis': 'Конкурентный анализ',
-    '/services/appstore': 'Публикация в AppStore',
-    '/services/app-sales': 'Усиление продаж через приложение',
-    '/services/web-sales': 'Усиление через веб-сайт',
-    '/services/hr': 'HR / Поиск талантов',
-};
-
 const pageTitles = {
     '/work': 'Кейсы',
     '/career': 'Карьера',
@@ -31,11 +21,6 @@ function getItems(pathname) {
         const caseId = decodeURIComponent(caseMatch[1]);
         const caseTitle = [...cases, ...games].find((item) => item.id === caseId)?.title || 'Кейс';
         items.push({ label: 'Кейсы', to: '/work' }, { label: caseTitle });
-        return items;
-    }
-
-    if (pathname.startsWith('/services/')) {
-        items.push({ label: 'Услуги', to: '/#services' }, { label: serviceTitles[pathname] || 'Услуга' });
         return items;
     }
 

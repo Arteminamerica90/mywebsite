@@ -42,37 +42,6 @@ export const pages = {
   ],
 };
 
-export const serviceMeta = {
-  '/services/audit': [
-    'Аудит приложения: воронка и метрики',
-    'Аудит мобильного приложения: разбираю воронку, метрики и ошибки, которые мешают продукту расти и масштабироваться.',
-  ],
-  '/services/dev': [
-    'Разработка сайтов и приложений',
-    'Разработка сайтов и приложений: быстрые адаптивные продукты, готовые к запуску, аналитике и дальнейшему росту.',
-  ],
-  '/services/analysis': [
-    'Конкурентный анализ приложений',
-    'Конкурентный анализ: стратегии, креативы и подходы конкурентов. Помогает выбрать следующие шаги для продукта и не повторять чужие ошибки.',
-  ],
-  '/services/appstore': [
-    'Публикация в App Store и Google Play',
-    'Публикация в App Store и Google Play: подготовка описаний, ASO и сопровождение ревью без лишних реджектов и задержек при запуске.',
-  ],
-  '/services/app-sales': [
-    'Усиление продаж через приложение',
-    'Усиление продаж через приложение: UA-каналы, креативы и аналитика от первого клика до покупки и повторной оплаты.',
-  ],
-  '/services/web-sales': [
-    'Усиление продаж через сайт',
-    'Усиление через веб-сайт: аудит конверсии, посадочные страницы и привлечение целевого трафика под задачу продукта.',
-  ],
-  '/services/hr': [
-    'HR и поиск талантов в growth',
-    'HR и поиск талантов: подбор UA-менеджеров, аналитиков и разработчиков для growth-команды под конкретные задачи.',
-  ],
-};
-
 export const caseMeta = {
   hfwl: [
     'Home Fitness — кейс роста',
@@ -126,13 +95,11 @@ export const redirectPaths = new Set([
 ]);
 
 export const caseIds = Object.keys(caseMeta);
-export const servicePaths = Object.keys(serviceMeta);
 export const legalPaths = ['/requisites', '/privacy', '/terms', '/cookies'];
 
 export const sitemapEntries = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/work', changefreq: 'weekly', priority: '0.9' },
-  ...servicePaths.map((path) => ({ path, changefreq: 'monthly', priority: '0.8' })),
   ...caseIds.map((id) => ({ path: `/cases/${id}`, changefreq: 'monthly', priority: '0.7' })),
   { path: '/career', changefreq: 'monthly', priority: '0.6' },
   { path: '/startups', changefreq: 'monthly', priority: '0.6' },
@@ -162,7 +129,6 @@ export function getMeta(pathname) {
 
   const [title, description] = pages[pathname]
     || (caseId && caseMeta[decodeURIComponent(caseId)])
-    || serviceMeta[pathname]
     || [
       'Страница не найдена',
       'Страница не найдена или была удалена. Перейдите на главную, в кейсы или в раздел услуг.',

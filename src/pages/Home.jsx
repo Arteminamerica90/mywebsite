@@ -138,17 +138,14 @@ function Home() {
 
                             <h3>Аудит приложения</h3>
                             <p>Глубокий анализ вашего продукта, выявление ошибок и поиск скрытых возможностей для роста.</p>
-                            <Link to="/services/audit" className="read-more">Подробнее →</Link>
                         </div>
                         <div className="service-card reveal fade-in-bottom">
                             <h3>Разработка</h3>
                             <p>Создаем быстрые, адаптивные сайты и мобильные приложения на острие технологий.</p>
-                            <Link to="/services/dev" className="read-more">Подробнее →</Link>
                         </div>
                         <div className="service-card reveal fade-in-bottom">
                             <h3>Конкурентный анализ</h3>
                             <p>Узнайте стратегии и креативы конкурентов. Будьте на шаг впереди рынка.</p>
-                            <Link to="/services/analysis" className="read-more">Подробнее →</Link>
                         </div>
                     </div>
                 </div>

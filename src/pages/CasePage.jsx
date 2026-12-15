@@ -308,66 +308,66 @@ const cases = {
 // Услуги, которые логично порекомендовать после прочтения каждого кейса.
 const caseServices = {
     'hfwl': [
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Усиление через веб-сайт', href: '/services/web-sales' },
-        { title: 'Аудит приложения', href: '/services/audit' },
+        { title: 'Усиление продаж через приложение', href: '/work' },
+        { title: 'Усиление через веб-сайт', href: '/work' },
+        { title: 'Аудит приложения', href: '/work' },
     ],
     'fiton': [
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Публикация в AppStore', href: '/services/appstore' },
-        { title: 'Аудит приложения', href: '/services/audit' },
+        { title: 'Усиление продаж через приложение', href: '/work' },
+        { title: 'Публикация в AppStore', href: '/work' },
+        { title: 'Аудит приложения', href: '/work' },
     ],
     'betterme': [
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Конкурентный анализ', href: '/services/analysis' },
-        { title: 'Аудит приложения', href: '/services/audit' },
+        { title: 'Усиление продаж через приложение', href: '/work' },
+        { title: 'Конкурентный анализ', href: '/work' },
+        { title: 'Аудит приложения', href: '/work' },
     ],
     'fitness30': [
-        { title: 'Публикация в AppStore', href: '/services/appstore' },
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Конкурентный анализ', href: '/services/analysis' },
+        { title: 'Публикация в AppStore', href: '/work' },
+        { title: 'Усиление продаж через приложение', href: '/work' },
+        { title: 'Конкурентный анализ', href: '/work' },
     ],
     'joom': [
-        { title: 'Усиление через веб-сайт', href: '/services/web-sales' },
-        { title: 'Конкурентный анализ', href: '/services/analysis' },
-        { title: 'Разработка сайтов и приложений', href: '/services/dev' },
+        { title: 'Усиление через веб-сайт', href: '/work' },
+        { title: 'Конкурентный анализ', href: '/work' },
+        { title: 'Разработка сайтов и приложений', href: '/work' },
     ],
     'calm': [
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Усиление через веб-сайт', href: '/services/web-sales' },
-        { title: 'Аудит приложения', href: '/services/audit' },
+        { title: 'Усиление продаж через приложение', href: '/work' },
+        { title: 'Усиление через веб-сайт', href: '/work' },
+        { title: 'Аудит приложения', href: '/work' },
     ],
     'delivery': [
-        { title: 'Разработка сайтов и приложений', href: '/services/dev' },
-        { title: 'Усиление через веб-сайт', href: '/services/web-sales' },
-        { title: 'Конкурентный анализ', href: '/services/analysis' },
+        { title: 'Разработка сайтов и приложений', href: '/work' },
+        { title: 'Усиление через веб-сайт', href: '/work' },
+        { title: 'Конкурентный анализ', href: '/work' },
     ],
     'hustle-castle': [
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Публикация в AppStore', href: '/services/appstore' },
-        { title: 'Конкурентный анализ', href: '/services/analysis' },
+        { title: 'Усиление продаж через приложение', href: '/work' },
+        { title: 'Публикация в AppStore', href: '/work' },
+        { title: 'Конкурентный анализ', href: '/work' },
     ],
     'tacticool': [
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Публикация в AppStore', href: '/services/appstore' },
-        { title: 'Конкурентный анализ', href: '/services/analysis' },
+        { title: 'Усиление продаж через приложение', href: '/work' },
+        { title: 'Публикация в AppStore', href: '/work' },
+        { title: 'Конкурентный анализ', href: '/work' },
     ],
     'war-robots': [
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Публикация в AppStore', href: '/services/appstore' },
-        { title: 'Конкурентный анализ', href: '/services/analysis' },
+        { title: 'Усиление продаж через приложение', href: '/work' },
+        { title: 'Публикация в AppStore', href: '/work' },
+        { title: 'Конкурентный анализ', href: '/work' },
     ],
     'space-arena': [
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Публикация в AppStore', href: '/services/appstore' },
-        { title: 'Конкурентный анализ', href: '/services/analysis' },
+        { title: 'Усиление продаж через приложение', href: '/work' },
+        { title: 'Публикация в AppStore', href: '/work' },
+        { title: 'Конкурентный анализ', href: '/work' },
     ],
 };
 
 const defaultCaseServices = [
-    { title: 'Аудит приложения', href: '/services/audit' },
-    { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-    { title: 'Конкурентный анализ', href: '/services/analysis' },
+    { title: 'Аудит приложения', href: '/work' },
+    { title: 'Усиление продаж через приложение', href: '/work' },
+    { title: 'Конкурентный анализ', href: '/work' },
 ];
 
 export function CaseDetail({ id, compact = false, onClose }) {

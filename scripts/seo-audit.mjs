@@ -1,5 +1,5 @@
 import {
-  pages, serviceMeta, caseMeta, sitemapEntries, redirectPaths, SITE_URL,
+  pages, caseMeta, sitemapEntries, redirectPaths, SITE_URL,
 } from '../src/data/seo.js';
 
 const rows = [];
@@ -8,7 +8,6 @@ const add = (path, title, description) => rows.push({ path, title, description }
 for (const [path, [title, description]] of Object.entries(pages)) {
   if (!redirectPaths.has(path)) add(path, title, description);
 }
-for (const [path, [title, description]] of Object.entries(serviceMeta)) add(path, title, description);
 for (const [id, [title, description]] of Object.entries(caseMeta)) add(`/cases/${id}`, title, description);
 
 const seenTitles = new Map();
