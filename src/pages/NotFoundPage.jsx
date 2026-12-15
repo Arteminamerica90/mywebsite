@@ -20,6 +20,10 @@ function NotFoundPage() {
                         <strong>Кейсы</strong>
                         <span>Примеры практической работы с продуктами.</span>
                     </Link>
+                    <Link className="ab-card ab-link-card" to="/services/audit">
+                        <strong>Аудит приложения</strong>
+                        <span>Где продукт теряет деньги и пользователей.</span>
+                    </Link>
                     <Link className="ab-card ab-link-card" to="/career">
                         <strong>Карьера</strong>
                         <span>Открытые роли и способ откликнуться.</span>
