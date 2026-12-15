@@ -89,18 +89,51 @@ export const caseMeta = {
   ],
 };
 
+export const serviceMeta = {
+  '/services/audit': [
+    'Аудит приложения: где теряются деньги',
+    'Аудит мобильного приложения или сайта: находим узкие места в воронке, платежах, удержании и креативах. Отчёт с приоритетами и планом роста.',
+  ],
+  '/services/dev': [
+    'Разработка сайтов и приложений под рост',
+    'Разработка сайтов и мобильных приложений: проектируем, собираем и запускаем продукт с аналитикой и готовой воронкой монетизации.',
+  ],
+  '/services/analysis': [
+    'Конкурентный анализ приложений и креативов',
+    'Конкурентный анализ: разбираем воронки, каналы, креативы и монетизацию конкурентов. Показываем, что можно перенять и где их слабые места.',
+  ],
+  '/services/appstore': [
+    'Публикация в App Store и Google Play',
+    'Публикация приложения в App Store и Google Play: подготовка метаданных, ASO, прохождение ревью Apple и Google и сопровождение после релиза.',
+  ],
+  '/services/app-sales': [
+    'Усиление продаж через мобильное приложение',
+    'Усиление продаж через мобильное приложение: работаем с воронкой, paywall, ценами и удержанием, чтобы рост установок превращался в выручку.',
+  ],
+  '/services/web-sales': [
+    'Усиление продаж через веб-сайт',
+    'Усиление продаж через сайт: разбираем посадочные, офферы, аналитику и каналы трафика. Превращаем посетителей в заявки и оплаты.',
+  ],
+  '/services/hr': [
+    'HR и поиск талантов в growth-команду',
+    'HR и поиск талантов: помогаем собрать growth-команду, описать роли, настроить воронку найма и проверить кандидатов на реальных задачах.',
+  ],
+};
+
 // Эти адреса перенаправляют на другие страницы — им не нужен собственный canonical.
 export const redirectPaths = new Set([
   '/about', '/login', '/admin', '/course', '/course/login', '/course/dashboard',
 ]);
 
 export const caseIds = Object.keys(caseMeta);
+export const serviceIds = Object.keys(serviceMeta);
 export const legalPaths = ['/requisites', '/privacy', '/terms', '/cookies'];
 
 export const sitemapEntries = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/work', changefreq: 'weekly', priority: '0.9' },
   ...caseIds.map((id) => ({ path: `/cases/${id}`, changefreq: 'monthly', priority: '0.7' })),
+  ...serviceIds.map((id) => ({ path: id, changefreq: 'monthly', priority: '0.7' })),
   { path: '/career', changefreq: 'monthly', priority: '0.6' },
   { path: '/startups', changefreq: 'monthly', priority: '0.6' },
   ...legalPaths.map((path) => ({ path, changefreq: 'yearly', priority: '0.3' })),
@@ -128,6 +161,7 @@ export function getMeta(pathname) {
   }
 
   const [title, description] = pages[pathname]
+    || serviceMeta[pathname]
     || (caseId && caseMeta[decodeURIComponent(caseId)])
     || [
       'Страница не найдена',

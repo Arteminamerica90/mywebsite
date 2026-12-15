@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import ContactSection from '../components/ContactSection';
 import { Reveal } from '../components/Reveal';
 import { cases, games } from '../data/content';
