@@ -53,10 +53,10 @@ const servicePages = {
 };
 
 const relatedCaseIds = {
-    'appstore': ['fitness30', 'hfwl'],
+    'appstore': ['fitness30', 'hfwl', 'war-robots'],
     'app-sales': ['hfwl', 'betterme', 'fitness30'],
-    'web-sales': ['joom', 'hfwl'],
-    'hr': [],
+    'web-sales': ['joom', 'hfwl', 'delivery'],
+    'hr': ['betterme', 'fiton', 'delivery'],
 };
 
 function GeneralServicePage({ serviceId }) {

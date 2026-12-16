@@ -14,8 +14,8 @@ export const cases = [
 // Игры во втором ряду бегущей строки. Кейсов на сайте у них пока нет,
 // поэтому карточки не открывают панель с подробностями.
 export const games = [
-    { id: "hustle-castle", title: "Hustle Castle", category: "Games", img: "/hustle-castle.jpg", hasCase: true },
-    { id: "tacticool", title: "Tacticool", category: "Games", img: "/tacticool.jpg", hasCase: true },
-    { id: "war-robots", title: "War Robots", category: "Games", img: "/war-robots.jpg", hasCase: true },
-    { id: "space-arena", title: "Space Arena", category: "Games", img: "/space-arena.jpg", hasCase: true },
+    { id: "hustle-castle", title: "Hustle Castle", desc: "UGC-видео и playable ads для fantasy-стратегии", category: "Games", img: "/hustle-castle.jpg", hasCase: true },
+    { id: "tacticool", title: "Tacticool", desc: "UGC-видео и playable ads для тактического шутера", category: "Games", img: "/tacticool.jpg", hasCase: true },
+    { id: "war-robots", title: "War Robots", desc: "4 сценария креатива и 3 гипотезы для боёв роботов", category: "Games", img: "/war-robots.jpg", hasCase: true },
+    { id: "space-arena", title: "Space Arena", desc: "ROAS 124% за 4 недели на бюджете $5 000", category: "Games", img: "/space-arena.jpg", hasCase: true },
 ];

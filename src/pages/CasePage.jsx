@@ -8,6 +8,8 @@ import CalmStats from '../components/CalmStats';
 import { Reveal } from '../components/Reveal';
 import { CountUp } from '../components/CountUp';
 import { caseFaq } from '../data/cases-schema';
+import { getService } from '../data/services';
+import NotFoundPage from './NotFoundPage';
 
 
 // Только факты, которые дал пользователь: главы без данных не показываем,
@@ -399,75 +401,31 @@ const cases = {
     }
 };
 
-// Услуги, которые логично порекомендовать после прочтения каждого кейса.
-const caseServices = {
-    'hfwl': [
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Усиление через веб-сайт', href: '/services/web-sales' },
-        { title: 'Аудит приложения', href: '/services/audit' },
-    ],
-    'fiton': [
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Публикация в App Store', href: '/services/appstore' },
-        { title: 'Аудит приложения', href: '/services/audit' },
-    ],
-    'betterme': [
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Конкурентный анализ', href: '/services/analysis' },
-        { title: 'Аудит приложения', href: '/services/audit' },
-    ],
-    'fitness30': [
-        { title: 'Публикация в App Store', href: '/services/appstore' },
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Конкурентный анализ', href: '/services/analysis' },
-    ],
-    'joom': [
-        { title: 'Усиление через веб-сайт', href: '/services/web-sales' },
-        { title: 'Конкурентный анализ', href: '/services/analysis' },
-        { title: 'Разработка сайтов и приложений', href: '/services/dev' },
-    ],
-    'calm': [
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Усиление через веб-сайт', href: '/services/web-sales' },
-        { title: 'Аудит приложения', href: '/services/audit' },
-    ],
-    'delivery': [
-        { title: 'Разработка сайтов и приложений', href: '/services/dev' },
-        { title: 'Усиление через веб-сайт', href: '/services/web-sales' },
-        { title: 'Конкурентный анализ', href: '/services/analysis' },
-    ],
-    'hustle-castle': [
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Публикация в App Store', href: '/services/appstore' },
-        { title: 'Конкурентный анализ', href: '/services/analysis' },
-    ],
-    'tacticool': [
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Публикация в App Store', href: '/services/appstore' },
-        { title: 'Конкурентный анализ', href: '/services/analysis' },
-    ],
-    'war-robots': [
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Публикация в App Store', href: '/services/appstore' },
-        { title: 'Конкурентный анализ', href: '/services/analysis' },
-    ],
-    'space-arena': [
-        { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Публикация в App Store', href: '/services/appstore' },
-        { title: 'Конкурентный анализ', href: '/services/analysis' },
-    ],
+// Услуги из каталога, которые логично предложить после прочтения кейса.
+const caseServiceSlugs = {
+    'hfwl': ['app-sales', 'web-sales', 'web2app', 'analytics-standard', 'funnel-setup'],
+    'fiton': ['app-sales', 'appstore', 'aso-full', 'ugc-video', 'analytics-standard'],
+    'betterme': ['app-sales', 'growth-strategy', 'ua-meta-advanced', 'aso-full', 'competitor-marketing'],
+    'fitness30': ['appstore', 'app-sales', 'aso-basic', 'ua-meta-standard', 'analytics-standard'],
+    'joom': ['web-sales', 'web2web', 'funnel-setup', 'payment-search', 'competitor-marketing'],
+    'calm': ['app-sales', 'web-sales', 'ugc-script', 'analytics-standard', 'ab-testing'],
+    'delivery': ['web-sales', 'funnel-setup', 'payment-search', 'sales-channels', 'banner-production'],
+    'hustle-castle': ['cinematic', 'ugc-video', 'video-script', 'paid-channel', 'app-sales'],
+    'tacticool': ['cinematic', 'video-edit-15', 'competitor-marketing', 'paid-channel', 'app-sales'],
+    'war-robots': ['cinematic', 'video-script', 'ai-model', 'ua-meta-standard', 'android', 'aso-basic'],
+    'space-arena': ['mobile-ads', 'video-script', 'cinematic', 'app-sales'],
 };
 
-const defaultCaseServices = [
-    { title: 'Аудит приложения', href: '/services/audit' },
-    { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-    { title: 'Конкурентный анализ', href: '/services/analysis' },
-];
+const defaultCaseServiceSlugs = ['app-sales', 'growth-strategy', 'analytics-standard'];
 
 export function CaseDetail({ id, compact = false, onClose }) {
     const caseData = cases[id];
 
     if (!caseData) return null;
+
+    const relatedServices = (caseServiceSlugs[id] || defaultCaseServiceSlugs)
+        .map((slug) => getService(slug))
+        .filter(Boolean);
 
     // В панели на главной кейс встроен в страницу с собственным H1,
     // поэтому заголовки там сдвинуты на уровень ниже.
@@ -590,15 +548,25 @@ export function CaseDetail({ id, compact = false, onClose }) {
             {!compact && (
                 <Reveal animation="fade-in-bottom">
                     <div className="case-related">
-                        <h2>Связанные услуги</h2>
-                        <ul className="case-related-list">
-                            {(caseServices[id] || defaultCaseServices).map((service) => (
-                                <li key={service.href}>
-                                    <Link to={service.href}>{service.title} →</Link>
-                                </li>
+                        <div className="related-section-head">
+                            <h2>Связанные услуги</h2>
+                            <Link to="/services" className="related-section-link">Все услуги →</Link>
+                        </div>
+                        <div className="related-services-grid">
+                            {relatedServices.map((service) => (
+                                <Link to={service.href} className="related-service-card" key={service.slug}>
+                                    <span className="related-service-group">{service.group}</span>
+                                    <strong className="related-service-name">{service.name}</strong>
+                                    <span className="related-service-footer">
+                                        <span className="related-service-price">{service.price}</span>
+                                        <span className="related-service-arrow" aria-hidden="true">→</span>
+                                    </span>
+                                </Link>
                             ))}
-                        </ul>
-                        <Link to="/work" className="case-related-all">Все кейсы →</Link>
+                        </div>
+                        <div className="related-actions">
+                            <Link to="/work" className="related-section-link">Все кейсы →</Link>
+                        </div>
                     </div>
                 </Reveal>
             )}
@@ -627,18 +595,7 @@ function CasePage() {
     const caseData = cases[id];
 
     if (!caseData) {
-        return (
-            <div className="blog-post-page">
-                <div className="container post-content" style={{ textAlign: 'center' }}>
-                    <Reveal animation="fade-in-right">
-                        <h1>Кейс не найден</h1>
-                    </Reveal>
-                    <Reveal animation="fade-in-bottom" delay={0.2}>
-                        <Link to="/" className="btn-primary" style={{ marginTop: '2rem', display: 'inline-block' }}>На главную</Link>
-                    </Reveal>
-                </div>
-            </div>
-        );
+        return <NotFoundPage />;
     }
 
     return (

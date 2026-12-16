@@ -5,7 +5,7 @@ import { cases, games } from '../data/content';
 // Кейсы игр лежат отдельно от клиентских кейсов, но ведут на те же страницы.
 const allCases = [...cases, ...games.filter((item) => item.hasCase)];
 
-// Внутренние ссылки со страницы услуги на подтверждённые кейзы.
+// Внутренние ссылки со страницы услуги на подтверждённые кейсы.
 function RelatedCases({ ids = [], title = 'Примеры из практики' }) {
     const items = ids
         .map((id) => allCases.find((item) => item.id === id))
@@ -15,19 +15,34 @@ function RelatedCases({ ids = [], title = 'Примеры из практики'
 
     return (
         <section className="service-related">
-            <h2>{title}</h2>
-            <ul className="service-related-list">
+            <div className="related-section-head">
+                <h2>{title}</h2>
+                <Link to="/work" className="related-section-link">Все кейсы →</Link>
+            </div>
+            <div className="related-cases-grid">
                 {items.map((item) => (
-                    <li key={item.id}>
-                        <Link to={`/cases/${item.id}`}>
-                            <strong>{item.title}</strong>
-                            <span>{typeof item.desc === 'string' ? item.desc : 'Подробности кейса'}</span>
-                            <span className="service-related-arrow" aria-hidden="true">→</span>
-                        </Link>
-                    </li>
+                    <Link to={`/cases/${item.id}`} className="related-case-card" key={item.id}>
+                        {item.img && (
+                            <div className="related-case-media">
+                                <img
+                                    src={item.img}
+                                    alt={item.title}
+                                    loading="lazy"
+                                    decoding="async"
+                                    width="160"
+                                    height="160"
+                                />
+                            </div>
+                        )}
+                        <div className="related-case-body">
+                            <span className="related-case-category">{item.category}</span>
+                            <strong className="related-case-title">{item.title}</strong>
+                            <p className="related-case-desc">{item.desc}</p>
+                            <span className="related-case-more">Смотреть кейс <span aria-hidden="true">→</span></span>
+                        </div>
+                    </Link>
                 ))}
-            </ul>
-            <Link to="/work" className="service-related-all">Все кейсы →</Link>
+            </div>
         </section>
     );
 }

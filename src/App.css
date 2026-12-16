@@ -3187,80 +3187,217 @@
 /* Внутренние ссылки: услуги ↔ кейсы */
 .case-related,
 .service-related {
-    margin: 4rem 0 0;
+    margin: 3.5rem 0 0;
     padding: 2rem 0 0;
     border-top: 1px solid var(--glass-border);
 }
 
-.case-related h2,
-.service-related h2 {
-    color: #fff;
-    font-size: 1.5rem;
-    margin: 0 0 1.5rem;
-}
-
-.case-related-list,
-.service-related-list {
-    list-style: none;
-    margin: 0 0 1.5rem;
-    padding: 0;
-    display: grid;
-    gap: 0.75rem;
-}
-
-.case-related-list a,
-.service-related-list a {
+.related-section-head {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1rem 1.25rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.related-section-head h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.related-section-link {
+    color: var(--accent-color);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.related-section-link:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.related-cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem;
+}
+
+.related-case-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    background: var(--glass-bg);
+    color: #fff;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.related-case-card:hover {
+    border-color: var(--accent-color);
+    background: rgba(139, 92, 246, 0.08);
+    transform: translateY(-3px);
+}
+
+.related-case-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 112px;
+    padding: 0.85rem;
+    background: #fff;
+    overflow: hidden;
+}
+
+.related-case-media img {
+    max-width: 70%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.related-case-card:hover .related-case-media img {
+    transform: scale(1.06);
+}
+
+.related-case-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    padding: 1rem 1.1rem 1.15rem;
+}
+
+.related-case-category {
+    align-self: flex-start;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(139, 92, 246, 0.14);
+    color: var(--accent-color);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.related-case-title {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    transition: color 0.2s;
+}
+
+.related-case-card:hover .related-case-title {
+    color: var(--accent-color);
+}
+
+.related-case-desc {
+    margin: 0;
+    color: var(--muted-text);
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
+
+.related-case-more {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    color: var(--accent-color);
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.related-services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.related-service-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 1.1rem;
     border: 1px solid var(--glass-border);
     border-radius: 14px;
     background: var(--glass-bg);
     color: #fff;
     text-decoration: none;
-    transition: border-color .2s, background .2s;
+    transition: var(--transition);
 }
 
-.case-related-list a:hover,
-.service-related-list a:hover {
+.related-service-card:hover {
     border-color: var(--accent-color);
-    background: rgba(139, 92, 246, .08);
+    background: rgba(139, 92, 246, 0.08);
+    transform: translateY(-2px);
 }
 
-.service-related-list a {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-}
-
-.service-related-list strong {
-    font-size: 1rem;
-}
-
-.service-related-list a > span:not(.service-related-arrow) {
-    flex: 1 1 100%;
+.related-service-group {
     color: var(--muted-text);
-    font-size: 0.9rem;
-    line-height: 1.5;
-}
-
-.service-related-arrow {
-    margin-left: auto;
-    color: var(--accent-color);
-}
-
-.case-related-all,
-.service-related-all {
-    display: inline-block;
-    color: var(--accent-color);
-    text-decoration: none;
+    font-size: 0.68rem;
     font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 
-.case-related-all:hover,
-.service-related-all:hover {
-    text-decoration: underline;
+.related-service-name {
+    color: #fff;
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.35;
+    transition: color 0.2s;
+}
+
+.related-service-card:hover .related-service-name {
+    color: var(--accent-color);
+}
+
+.related-service-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+}
+
+.related-service-price {
+    color: var(--accent-color);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.related-service-arrow {
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+.related-actions {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+    .related-section-head {
+        align-items: flex-start;
+    }
+
+    .related-section-head h2 {
+        font-size: 1.3rem;
+    }
+
+    .related-cases-grid,
+    .related-services-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .create-card h3 a {
