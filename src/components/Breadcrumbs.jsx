@@ -1,13 +1,14 @@
 import React, { useEffect, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { cases, games } from '../data/content';
+import { getService } from '../data/services';
 import { SITE_URL } from '../data/seo';
 
 const serviceTitles = {
     '/services/audit': 'Аудит',
     '/services/dev': 'Разработка сайтов и приложений',
     '/services/analysis': 'Конкурентный анализ',
-    '/services/appstore': 'Публикация в AppStore',
+    '/services/appstore': 'Публикация в App Store',
     '/services/app-sales': 'Усиление продаж через приложение',
     '/services/web-sales': 'Усиление через веб-сайт',
     '/services/hr': 'HR / Поиск талантов',
@@ -34,8 +35,15 @@ function getItems(pathname) {
         return items;
     }
 
+    if (pathname === '/services') {
+        items.push({ label: 'Услуги' });
+        return items;
+    }
+
     if (pathname.startsWith('/services/')) {
-        items.push({ label: 'Услуги', to: '/#services' }, { label: serviceTitles[pathname] || 'Услуга' });
+        const slug = decodeURIComponent(pathname.slice('/services/'.length));
+        const title = serviceTitles[pathname] || getService(slug)?.name || 'Услуга';
+        items.push({ label: 'Услуги', to: '/services' }, { label: title });
         return items;
     }
 

@@ -1,6 +1,7 @@
 import {
-  pages, caseMeta, serviceMeta, sitemapEntries, redirectPaths, SITE_URL,
+  pages, caseMeta, serviceMeta, serviceSeo, sitemapEntries, redirectPaths, SITE_URL,
 } from '../src/data/seo.js';
+import { detailServices } from '../src/data/services/index.js';
 
 const rows = [];
 const add = (path, title, description) => rows.push({ path, title, description });
@@ -10,6 +11,19 @@ for (const [path, [title, description]] of Object.entries(pages)) {
 }
 for (const [id, [title, description]] of Object.entries(caseMeta)) add(`/cases/${id}`, title, description);
 for (const [path, [title, description]] of Object.entries(serviceMeta)) add(path, title, description);
+for (const [slug, [title, description]] of Object.entries(serviceSeo)) add(`/services/${slug}`, title, description);
+
+const metaProblems = [];
+for (const service of detailServices) {
+  const meta = serviceSeo[service.slug];
+  if (!meta) {
+    metaProblems.push(`${service.slug}: no SEO metadata`);
+    continue;
+  }
+  if (meta[0] !== service.seoTitle || meta[1] !== service.seoDescription) {
+    metaProblems.push(`${service.slug}: meta in serviceSeo.js is out of sync with service data`);
+  }
+}
 
 const seenTitles = new Map();
 const seenDescriptions = new Map();
@@ -28,6 +42,7 @@ for (const row of rows) {
 }
 
 const problems = [];
+problems.push(...metaProblems);
 
 const dupTitles = [...seenTitles].filter(([, count]) => count > 1);
 const dupDescriptions = [...seenDescriptions].filter(([, count]) => count > 1);

@@ -408,7 +408,7 @@ const caseServices = {
     ],
     'fiton': [
         { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Публикация в AppStore', href: '/services/appstore' },
+        { title: 'Публикация в App Store', href: '/services/appstore' },
         { title: 'Аудит приложения', href: '/services/audit' },
     ],
     'betterme': [
@@ -417,7 +417,7 @@ const caseServices = {
         { title: 'Аудит приложения', href: '/services/audit' },
     ],
     'fitness30': [
-        { title: 'Публикация в AppStore', href: '/services/appstore' },
+        { title: 'Публикация в App Store', href: '/services/appstore' },
         { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
         { title: 'Конкурентный анализ', href: '/services/analysis' },
     ],
@@ -438,22 +438,22 @@ const caseServices = {
     ],
     'hustle-castle': [
         { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Публикация в AppStore', href: '/services/appstore' },
+        { title: 'Публикация в App Store', href: '/services/appstore' },
         { title: 'Конкурентный анализ', href: '/services/analysis' },
     ],
     'tacticool': [
         { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Публикация в AppStore', href: '/services/appstore' },
+        { title: 'Публикация в App Store', href: '/services/appstore' },
         { title: 'Конкурентный анализ', href: '/services/analysis' },
     ],
     'war-robots': [
         { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Публикация в AppStore', href: '/services/appstore' },
+        { title: 'Публикация в App Store', href: '/services/appstore' },
         { title: 'Конкурентный анализ', href: '/services/analysis' },
     ],
     'space-arena': [
         { title: 'Усиление продаж через приложение', href: '/services/app-sales' },
-        { title: 'Публикация в AppStore', href: '/services/appstore' },
+        { title: 'Публикация в App Store', href: '/services/appstore' },
         { title: 'Конкурентный анализ', href: '/services/analysis' },
     ],
 };

@@ -2,18 +2,19 @@ import React from 'react';
 import ContactSection from '../components/ContactSection';
 import { Reveal } from '../components/Reveal';
 import RelatedCases from '../components/RelatedCases';
+import { getService } from '../data/services';
 
 
 const servicePages = {
     'appstore': {
         icon: '📱',
-        title: 'Публикация в App Store — 50 000 руб',
-        subtitle: 'Запустим ваше приложение в App Store и Google Play быстро и правильно',
+        title: 'Публикация в App Store',
+        subtitle: 'Подготовим приложение к публикации в App Store и проведём его через ревью.',
         sections: [
-            { title: '📋 Подготовка и аудит', text: 'Проверяем готовность приложения к публикации по чек-листу Apple и Google: иконки, скриншоты, описания, метаданные, политика конфиденциальности.' },
-            { title: '🔑 ASO-оптимизация', text: 'Подбираем ключевые слова, пишем конверсионные описания на нужных языках, оформляем страницу в сторе так, чтобы она максимально конвертировала входящий трафик.' },
-            { title: '🚀 Публикация и сопровождение', text: 'Берём на себя весь процесс подачи на ревью, общение с саппортом Apple/Google при возникновении вопросов и прохождение повторных ревью.' },
-            { title: '📊 Результат', text: 'Приложение опубликовано без реджектов в максимально короткие сроки. Страница в сторе оптимизирована для роста органических установок.' }
+            { title: '📋 Подготовка и аудит', text: 'Проверяем готовность приложения к публикации по чек-листу Apple: иконки, скриншоты, описания, метаданные, политика конфиденциальности.' },
+            { title: '🔑 ASO-оптимизация', text: 'Подбираем ключевые слова, пишем конверсионные описания на нужных языках, оформляем страницу в сторе так, чтобы она точнее конвертировала входящий трафик.' },
+            { title: '🚀 Публикация и сопровождение', text: 'Берём на себя процесс подачи на ревью, общение с поддержкой Apple при возникновении вопросов и прохождение повторных ревью.' },
+            { title: '📊 Результат', text: 'Приложение готово к публикации, страница в сторе оптимизирована, а при замечаниях есть план действий.' }
         ]
     },
     'app-sales': {
@@ -60,6 +61,7 @@ const relatedCaseIds = {
 
 function GeneralServicePage({ serviceId }) {
     const service = servicePages[serviceId];
+    const catalogService = getService(serviceId);
 
     if (!service) return null;
 
@@ -70,6 +72,12 @@ function GeneralServicePage({ serviceId }) {
                     <div className="service-header">
 
                         <h1>{service.title}</h1>
+                        {catalogService?.price && (
+                            <div className="service-detail-meta">
+                                <span className="service-detail-price">{catalogService.price}</span>
+                                <span className="service-detail-meta-note">Стоимость работы; рекламный бюджет и сторонние расходы оплачиваются отдельно</span>
+                            </div>
+                        )}
                         <p className="lead">{service.subtitle}</p>
                     </div>
                 </Reveal>

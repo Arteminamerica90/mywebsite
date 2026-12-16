@@ -13,6 +13,8 @@ import './App.css';
 // Остальные страницы грузим отдельными чанками: это убирает из первого
 // бандла framer-motion (стартапы), 20 A/B-вариантов и служебные страницы.
 const WorkPage = lazy(() => import('./pages/WorkPage'));
+const ServicesIndexPage = lazy(() => import('./pages/ServicesIndexPage'));
+const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
 const ServiceAudit = lazy(() => import('./pages/ServiceAudit'));
 const ServiceDev = lazy(() => import('./pages/ServiceDev'));
 const ServiceAnalysis = lazy(() => import('./pages/ServiceAnalysis'));
@@ -82,6 +84,7 @@ function SiteChrome() {
             <Route path="/" element={<AboutPage />} />
             <Route path="/work" element={<WorkPage />} />
             <Route path="/login" element={<Navigate to="/" replace />} />
+            <Route path="/services" element={<ServicesIndexPage />} />
             <Route path="/services/audit" element={<ServiceAudit />} />
             <Route path="/services/dev" element={<ServiceDev />} />
             <Route path="/services/analysis" element={<ServiceAnalysis />} />
@@ -90,6 +93,7 @@ function SiteChrome() {
             <Route path="/services/app-sales" element={<AppSalesPage />} />
             <Route path="/services/web-sales" element={<WebSalesPage />} />
             <Route path="/services/hr" element={<HrPage />} />
+            <Route path="/services/:slug" element={<ServiceDetailPage />} />
             <Route path="/career" element={<CareerPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/startups" element={<StartupsPage />} />

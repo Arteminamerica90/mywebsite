@@ -1,11 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { cases } from '../data/content';
+import { cases, games } from '../data/content';
+
+// Кейсы игр лежат отдельно от клиентских кейсов, но ведут на те же страницы.
+const allCases = [...cases, ...games.filter((item) => item.hasCase)];
 
 // Внутренние ссылки со страницы услуги на подтверждённые кейзы.
 function RelatedCases({ ids = [], title = 'Примеры из практики' }) {
     const items = ids
-        .map((id) => cases.find((item) => item.id === id))
+        .map((id) => allCases.find((item) => item.id === id))
         .filter(Boolean);
 
     if (items.length === 0) return null;

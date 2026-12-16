@@ -28,7 +28,7 @@ function Navbar() {
                         }}
                     >
                         <Link
-                            to="/#services"
+                            to="/services"
                             className="nav-dropdown-trigger"
                             onClick={handleServicesClick}
                             aria-haspopup="true"
@@ -38,10 +38,11 @@ function Navbar() {
                         </Link>
                         {servicesOpen && (
                             <ul className="nav-dropdown-menu">
+                                <li><Link to="/services">Все услуги</Link></li>
                                 <li><Link to="/services/audit">Аудит</Link></li>
                                 <li><Link to="/services/dev">Разработка сайтов и приложений</Link></li>
                                 <li><Link to="/services/analysis">Конкурентный анализ</Link></li>
-                                <li><Link to="/services/appstore">{stripIcons('Публикация в AppStore')}</Link></li>
+                                <li><Link to="/services/appstore">{stripIcons('Публикация в App Store')}</Link></li>
                                 <li><Link to="/services/app-sales">Усиление продаж через приложение</Link></li>
                                 <li><Link to="/services/web-sales">Усиление через веб-сайт</Link></li>
                                 <li><Link to="/services/hr">{stripIcons('HR / Поиск талантов')}</Link></li>

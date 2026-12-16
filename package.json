@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/generate-sitemap.mjs",
+    "prebuild": "node scripts/generate-service-seo.mjs && node scripts/generate-sitemap.mjs",
     "build": "vite build",
-    "sitemap": "node scripts/generate-sitemap.mjs",
+    "sitemap": "node scripts/generate-service-seo.mjs && node scripts/generate-sitemap.mjs",
     "audit:seo": "node scripts/seo-audit.mjs",
     "lint": "eslint .",
     "preview": "vite preview"

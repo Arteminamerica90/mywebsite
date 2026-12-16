@@ -1,6 +1,10 @@
 // Единый источник SEO-данных: заголовки, описания, canonical и sitemap.
 // Его используют и React-приложение, и скрипт генерации sitemap.
 
+import { serviceSeo } from './serviceSeo.js';
+
+export { serviceSeo };
+
 export const SITE_URL = 'https://adcparium.com';
 
 export const pages = {
@@ -11,6 +15,10 @@ export const pages = {
   '/work': [
     'Кейсы роста приложений и сайтов',
     'Практические кейсы: подписки, покупки, масштабирование user acquisition и тесты креативов для цифровых продуктов.',
+  ],
+  '/services': [
+    'Услуги для роста приложений и сайтов',
+    'Стратегия, user acquisition, аналитика, креативы, публикации и платежи: услуги с описанием, ценой и планом работ.',
   ],
   '/career': [
     'Карьера в growth-команде',
@@ -103,8 +111,8 @@ export const serviceMeta = {
     'Конкурентный анализ: разбираем воронки, каналы, креативы и монетизацию конкурентов. Показываем, что можно перенять и где их слабые места.',
   ],
   '/services/appstore': [
-    'Публикация в App Store и Google Play',
-    'Публикация приложения в App Store и Google Play: подготовка метаданных, ASO, прохождение ревью Apple и Google и сопровождение после релиза.',
+    'Публикация приложения в App Store',
+    'Публикация приложения в App Store: проверка билда и метаданных, ASO, подача на ревью Apple и сопровождение до выхода в стор.',
   ],
   '/services/app-sales': [
     'Усиление продаж через мобильное приложение',
@@ -127,13 +135,16 @@ export const redirectPaths = new Set([
 
 export const caseIds = Object.keys(caseMeta);
 export const serviceIds = Object.keys(serviceMeta);
+export const servicePageIds = Object.keys(serviceSeo);
 export const legalPaths = ['/requisites', '/privacy', '/terms', '/cookies'];
 
 export const sitemapEntries = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/work', changefreq: 'weekly', priority: '0.9' },
+  { path: '/services', changefreq: 'weekly', priority: '0.9' },
   ...caseIds.map((id) => ({ path: `/cases/${id}`, changefreq: 'monthly', priority: '0.7' })),
   ...serviceIds.map((id) => ({ path: id, changefreq: 'monthly', priority: '0.7' })),
+  ...servicePageIds.map((id) => ({ path: `/services/${id}`, changefreq: 'monthly', priority: '0.7' })),
   { path: '/career', changefreq: 'monthly', priority: '0.6' },
   { path: '/startups', changefreq: 'monthly', priority: '0.6' },
   ...legalPaths.map((path) => ({ path, changefreq: 'yearly', priority: '0.3' })),
@@ -141,12 +152,14 @@ export const sitemapEntries = [
 
 export function getMeta(pathname) {
   const caseId = pathname.match(/^\/cases\/([^/]+)$/)?.[1];
+  const serviceSlug = pathname.match(/^\/services\/([^/]+)$/)?.[1];
   const abVariant = pathname.match(/^\/ab\/(\d+)$/)?.[1];
   const isAbPage = pathname === '/ab' || Boolean(abVariant);
   const isKnown =
     pathname === '/' ||
     Boolean(pages[pathname]) ||
     Boolean(serviceMeta[pathname]) ||
+    (serviceSlug && Boolean(serviceSeo[serviceSlug])) ||
     (caseId && Boolean(caseMeta[decodeURIComponent(caseId)])) ||
     isAbPage;
 
@@ -162,6 +175,7 @@ export function getMeta(pathname) {
 
   const [title, description] = pages[pathname]
     || serviceMeta[pathname]
+    || (serviceSlug && serviceSeo[serviceSlug])
     || (caseId && caseMeta[decodeURIComponent(caseId)])
     || [
       'Страница не найдена',
