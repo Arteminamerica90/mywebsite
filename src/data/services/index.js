@@ -3,6 +3,7 @@ import { uaGroup } from './ua.js';
 import { analyticsGroup } from './analytics.js';
 import { creativeGroup } from './creative.js';
 import { publishingGroup } from './publishing.js';
+import { partnersGroup } from './partners.js';
 import { hrGroup } from './hr.js';
 
 export const serviceGroups = [
@@ -11,6 +12,7 @@ export const serviceGroups = [
   analyticsGroup,
   creativeGroup,
   publishingGroup,
+  partnersGroup,
   hrGroup
 ];
 

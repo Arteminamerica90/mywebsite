@@ -33,7 +33,7 @@ function ServiceDetailPage() {
                         </div>
                         <p className="lead">{service.lead}</p>
                         <div className="about-hero-actions">
-                            <a href="#contact" className="about-btn about-btn-primary">Обсудить задачу</a>
+                            <a href="#contact" className="about-btn about-btn-primary" data-track="cta" data-placement="service-hero">Обсудить задачу</a>
                             <Link to="/services" className="about-btn">Все услуги</Link>
                         </div>
                     </header>
@@ -124,7 +124,7 @@ function ServiceDetailPage() {
                             <p className="service-detail-card-label">Стоимость</p>
                             <p className="service-detail-card-price">{service.price}</p>
                             <p className="service-detail-card-text">{service.effect}</p>
-                            <a href="#contact" className="about-btn about-btn-primary service-detail-card-btn">Обсудить задачу</a>
+                            <a href="#contact" className="about-btn about-btn-primary service-detail-card-btn" data-track="cta" data-placement="service-sidebar">Обсудить задачу</a>
                         </div>
 
                         {siblings.length > 0 && (

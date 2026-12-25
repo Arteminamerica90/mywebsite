@@ -13,11 +13,11 @@ const DEFAULT_IMAGE_ALT = 'adcparium — агентство роста цифр�
 // если указать их неверно, соцсеть может обрезать превью.
 const IMAGE_DIMS = {
     '/favicon.svg': [48, 46],
-    '/hfwl.png': [328, 260],
-    '/fiton.png': [502, 202],
-    '/betterme.jpg': [512, 512],
-    '/fitness30.jpg': [512, 512],
-    '/joom.png': [512, 512],
+    '/hfwl-dark.png': [328, 247],
+    '/fiton-dark.png': [368, 79],
+    '/betterme-dark.png': [420, 140],
+    '/fitness30-dark.png': [453, 166],
+    '/joom-dark.png': [409, 115],
     '/calm.png': [512, 512],
     '/delivery.jpg': [512, 512],
     '/hustle-castle.jpg': [400, 400],

@@ -11,7 +11,7 @@ function ServicesIndexPage() {
                 <Reveal animation="fade-in-right">
                     <header className="service-header">
                         <h1>Услуги для роста цифровых продуктов</h1>
-                        <p className="lead">Стратегия, user acquisition, аналитика, креативы, публикации и платежи. У каждой услуги — понятный состав работ, цена и следующий шаг.</p>
+                        <p className="lead">Стратегия, user acquisition, аналитика, креативы, публикации, платежи и партнёрские программы. У каждой услуги — понятный состав работ, цена и следующий шаг.</p>
                     </header>
                 </Reveal>
 

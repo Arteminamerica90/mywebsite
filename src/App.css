@@ -26,21 +26,15 @@
   white-space: nowrap;
 }
 
-.nav-contacts {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.2rem;
+.nav-contact-link {
   margin-left: 1.5rem;
-}
-
-.nav-contacts a {
   color: var(--muted-text);
   font-size: 0.85rem;
   line-height: 1.35;
+  white-space: nowrap;
 }
 
-.nav-contacts a:hover {
+.nav-contact-link:hover {
   color: #fff;
 }
 
@@ -361,7 +355,7 @@
 .portfolio-img-container {
   width: 100%;
   height: 130px;
-  background: #ffffff;
+  background: #000000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -379,9 +373,12 @@
 }
 
 .portfolio-img-container img {
+  width: auto;
+  height: auto;
   max-width: 75%;
   max-height: 100%;
   object-fit: contain;
+  border-radius: 16px;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -616,6 +613,23 @@
 }
 
 .social-links a:hover {
+  color: #fff;
+}
+
+.footer-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer-contacts a {
+  color: var(--muted-text);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.footer-contacts a:hover {
   color: #fff;
 }
 
@@ -1091,12 +1105,12 @@
 }
 
 .services-index .service-header {
-  text-align: left;
+  text-align: center;
   margin-bottom: 3.5rem;
 }
 
 .services-index .service-header .lead {
-  margin: 0;
+  margin: 0 auto;
 }
 
 .services-group {
@@ -1281,16 +1295,9 @@
     gap: 0.6rem 1rem;
   }
 
-  .nav-contacts {
-    width: auto;
+  .nav-contact-link {
     margin-left: auto;
-    align-items: flex-end;
-    flex-direction: column;
-    gap: 0.1rem;
-  }
-
-  .nav-contacts a {
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     line-height: 1.2;
   }
 
@@ -2770,17 +2777,21 @@
     width: 76px;
     height: 76px;
     border-radius: 16px;
-    background: #ffffff;
+    background: #000000;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 0.6rem;
+    overflow: hidden;
 }
 
 .client-card-logo img {
+    width: auto;
+    height: auto;
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
+    border-radius: 12px;
 }
 
 .client-card-body {
@@ -3251,14 +3262,17 @@
     justify-content: center;
     height: 112px;
     padding: 0.85rem;
-    background: #fff;
+    background: #000000;
     overflow: hidden;
 }
 
 .related-case-media img {
+    width: auto;
+    height: auto;
     max-width: 70%;
     max-height: 100%;
     object-fit: contain;
+    border-radius: 12px;
     transition: transform 0.4s ease;
 }
 

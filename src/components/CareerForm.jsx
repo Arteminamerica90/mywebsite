@@ -87,7 +87,7 @@ function CareerForm({ vacancies = [] }) {
     <div className="career-apply">
       <h2>Отправить резюме или CV</h2>
       <p className="career-apply-intro">
-        Отправьте резюме через форму или напишите напрямую на <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+        Отправьте резюме через форму или напишите напрямую на <a href={`mailto:${EMAIL}`} data-placement="career-form">{EMAIL}</a>.
         В форме можно приложить файл до 3 МБ или дать ссылку на резюме в облаке.
       </p>
 

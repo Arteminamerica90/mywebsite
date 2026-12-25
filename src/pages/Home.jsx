@@ -13,11 +13,11 @@ function Home() {
     useReveal();
     const cases = [
 
-        { id: "hfwl", title: "Home Fitness", desc: <><CountUp end={12500} suffix="+" /> подписок (iOS, Web2App, Web2Web)</>, category: "Health & Fitness", img: "/hfwl.png" },
-        { id: "fiton", title: "FitOn", desc: "Взрывной рост фитнес-сообщества", category: "Fitness platform", img: "/fiton.png" },
-        { id: "betterme", title: "BetterMe", desc: "Масштабирование Health & Fitness приложения", category: "Health & Fitness", img: "/betterme.jpg" },
-        { id: "fitness30", title: "30-Day Fitness", desc: <><CountUp end={1277000} prefix="$" /> покупок (Worldwide except Asia)</>, category: "Fitness Challenge", img: "/fitness30.jpg" },
-        { id: "joom", title: "Joom", desc: <><CountUp end={450000} suffix="+" /> первых покупок (CIS, Latam)</>, category: "E-commerce", img: "/joom.png" },
+        { id: "hfwl", title: "Home Fitness", desc: <><CountUp end={12500} suffix="+" /> подписок (iOS, Web2App, Web2Web)</>, category: "Health & Fitness", img: "/hfwl-dark.png" },
+        { id: "fiton", title: "FitOn", desc: "Взрывной рост фитнес-сообщества", category: "Fitness platform", img: "/fiton-dark.png" },
+        { id: "betterme", title: "BetterMe", desc: "Масштабирование Health & Fitness приложения", category: "Health & Fitness", img: "/betterme-dark.png" },
+        { id: "fitness30", title: "30-Day Fitness", desc: <><CountUp end={1277000} prefix="$" /> покупок (Worldwide except Asia)</>, category: "Fitness Challenge", img: "/fitness30-dark.png" },
+        { id: "joom", title: "Joom", desc: <><CountUp end={450000} suffix="+" /> первых покупок (CIS, Latam)</>, category: "E-commerce", img: "/joom-dark.png" },
         { id: "calm", title: "Calm", desc: "Привлечение осознанной аудитории", category: "Mental Health", img: "/calm.png" },
         { id: "delivery", title: "Delivery Club", desc: "Лидерство на рынке доставки еды", category: "Food Delivery", img: "/delivery.jpg" },
     ];
@@ -66,7 +66,7 @@ function Home() {
                 <div className="container">
                     <Reveal animation="fade-in-right">
                         <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-                            <h2 className="section-title" style={{ marginBottom: '1rem' }}>Что Мы Создаем</h2>
+                            <h2 className="section-title" style={{ marginBottom: '1rem' }}>Что мы создаем</h2>
                             <p className="lead" style={{ margin: '0 auto' }}>Создаем эффективные цифровые решения для реального роста вашего бизнеса.</p>
                         </div>
                     </Reveal>

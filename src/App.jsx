@@ -8,6 +8,7 @@ import Footer from './components/Footer';
 import Breadcrumbs from './components/Breadcrumbs';
 import Seo from './components/Seo';
 import CookieConsent from './components/CookieConsent';
+import AnalyticsEvents from './components/AnalyticsEvents';
 import './App.css';
 
 // Остальные страницы грузим отдельными чанками: это убирает из первого
@@ -122,6 +123,7 @@ function App() {
     <Router>
       <ScrollManager />
       <Seo />
+      <AnalyticsEvents />
       <CookieConsent />
       <SiteChrome />
     </Router>

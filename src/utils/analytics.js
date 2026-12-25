@@ -14,25 +14,61 @@ let lastPageViewAt = 0;
 
 // Имена целей должны совпадать с идентификаторами целей, созданных
 // в интерфейсе Яндекс.Метрики для счётчика 113666055.
+//
+// Уже созданы в Метрике: CONTACT_SUBMIT, CAREER_SUBMIT, CASE_OPEN, STARTUP_START.
+// Для воронки к заявке нужно создать ещё две цели: CTA_CLICK и CONTACT_FORM_START.
+// Клики по email отдельно не трекаем: в Метрике уже есть автоцель «клик по email».
 export const GOALS = {
   CONTACT_SUBMIT: 'CONTACT_SUBMIT',
+  CONTACT_FORM_START: 'CONTACT_FORM_START',
+  CTA_CLICK: 'CTA_CLICK',
   CAREER_SUBMIT: 'CAREER_SUBMIT',
-  STARTUP_START: 'STARTUP_START',
   CASE_OPEN: 'CASE_OPEN',
+  STARTUP_START: 'STARTUP_START',
 };
 
 export function isAnalyticsStarted() {
   return started || Boolean(window.ym);
 }
 
+function getAbVariant() {
+  const match = window.location.pathname.match(/^\/ab\/(\d+)$/);
+  return match ? match[1] : undefined;
+}
+
+function cleanParams(params) {
+  const result = {};
+  if (!params) return result;
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') result[key] = value;
+  });
+  return result;
+}
+
+// Каждая цель получает контекст страницы: по параметрам page и ab_variant
+// в отчётах можно разделить действия по разделам и A/B-вариантам главной.
+function withPageContext(params) {
+  const context = { page: window.location.pathname };
+  const abVariant = getAbVariant();
+  if (abVariant) context.ab_variant = abVariant;
+  return { ...context, ...cleanParams(params) };
+}
+
 // Событие уходит только после согласия: до этого ym не инициализирован.
 export function trackGoal(name, params) {
+  if (!isAnalyticsStarted()) return;
+  const payload = withPageContext(params);
+
   if (window.ym) {
-    if (params) window.ym(COUNTER_ID, 'reachGoal', name, params);
-    else window.ym(COUNTER_ID, 'reachGoal', name);
+    window.ym(COUNTER_ID, 'reachGoal', name, payload);
   }
   if (window.gtag) {
-    window.gtag('event', name, params || {});
+    window.gtag('event', name, payload);
+  }
+  if (GTM_ID && window.dataLayer) {
+    // В GTM событие ловится триггером по имени цели
+    // (event = CONTACT_SUBMIT, CTA_CLICK и т. д.).
+    window.dataLayer.push({ event: name, ...payload });
   }
 }
 
@@ -127,4 +163,6 @@ export function disableAnalytics() {
   delete window.ym;
   delete window.gtag;
   started = false;
+  lastPageViewKey = '';
+  lastPageViewAt = 0;
 }

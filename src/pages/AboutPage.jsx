@@ -10,7 +10,7 @@ import { directions } from '../data/services';
 
 const achievements = [
     { value: <CountUp end={12500} suffix="+" />, label: 'подписок привлечено', note: 'Home Fitness, iOS / Web2App / Web2Web' },
-    { value: <CountUp end={1277000} prefix="$" />, label: 'покупок в кейсе', note: '30-Day Fitness, worldwide кроме Азии' },
+    { value: <CountUp end={1277000} prefix="$" />, label: 'покупок в кейсе', note: '30-Day Fitness, весь мир, кроме Азии' },
     { value: <CountUp end={450000} suffix="+" />, label: 'первых покупок', note: 'Joom, CIS и LatAm' },
     { value: <CountUp end={100} suffix="+" />, label: 'креативов протестировано', note: 'гипотезы до масштабирования' },
 ];
@@ -200,7 +200,7 @@ function AboutPage() {
                 <h1>Агентство роста цифровых продуктов</h1>
                 <p className="about-hero-role">Занимается ростом цифровых продуктов — приложений и онлайн-сервисов. Разбирается, где продукт теряет деньги и пользователей, проводит оптимизацию и проверяет идеи на тестах. Проводит консультации с партнёрами для крупных компаний: Mail, Playrix, Verv и др.</p>
                 <div className="about-hero-actions">
-                    <a href="#contact" className="about-btn about-btn-primary">Обсудить задачу</a>
+                    <a href="#contact" className="about-btn about-btn-primary" data-track="cta" data-placement="hero">Обсудить задачу</a>
                 </div>
             </section>
 
@@ -347,7 +347,7 @@ export function HeroBlock({ kicker, title, accent, subtitle, cta }) {
                 <h1>{title}{accent && <span className="gradient-text"> {accent}</span>}</h1>
                 <p className="about-hero-role">{subtitle}</p>
                 <div className="about-hero-actions">
-                    <a href="#contact" className="about-btn about-btn-primary">{cta}</a>
+                    <a href="#contact" className="about-btn about-btn-primary" data-track="cta" data-placement="hero">{cta}</a>
                 </div>
             </div>
         </section>

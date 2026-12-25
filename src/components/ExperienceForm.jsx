@@ -27,7 +27,7 @@ const ExperienceForm = ({ onSubmit }) => {
                     <input 
                         type="text" 
                         name="name" 
-                        placeholder="Ваше Имя / Никнейм" 
+                        placeholder="Ваше имя или никнейм"
                         value={formData.name} 
                         onChange={handleChange} 
                         required 

@@ -59,7 +59,7 @@ const courseModules = [
         locked: true,
         lessons: [
             { title: 'Живая сессия: разбор вашего кейса', duration: 'Запись' },
-            { title: 'Q&A сессия с ответами на вопросы курса', duration: 'Запись' },
+            { title: 'Q&A-сессия с ответами на вопросы курса', duration: 'Запись' },
         ]
     },
 ];
@@ -158,7 +158,7 @@ function CourseDashboard() {
                 <Reveal animation="fade-in-bottom" delay={0.6}>
                     <div style={{ marginTop: '3rem', padding: '2rem', background: 'rgba(139,92,246,0.08)', border: '1px solid var(--glass-border)', borderRadius: '20px', textAlign: 'center' }}>
                         <p style={{ color: 'var(--muted-text)', marginBottom: '1rem' }}>Остальные модули откроются после получения оплаты. Если вы уже оплатили — напишите нам.</p>
-                        <Link to="/#contact" className="btn-primary" style={{ fontSize: '0.9rem' }}>Написать в поддержку</Link>
+                        <Link to="/#contact" className="btn-primary" data-track="cta" data-placement="course-dashboard" style={{ fontSize: '0.9rem' }}>Написать в поддержку</Link>
                     </div>
                 </Reveal>
 

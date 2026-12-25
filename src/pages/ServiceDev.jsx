@@ -26,7 +26,7 @@ function ServiceDev() {
 
                 <div className="service-grid-detailed">
                     <Reveal animation="fade-in-bottom" delay={0.1}>
-                        <div className="audit-item clickable-card" onClick={scrollToContact}>
+                        <div className="audit-item clickable-card" data-track="cta" data-placement="dev-card" onClick={scrollToContact}>
                             <div className="price-tag">от 3999 руб</div>
                             <h2>Web-разработка</h2>
                             <div>
@@ -35,7 +35,7 @@ function ServiceDev() {
                         </div>
                     </Reveal>
                     <Reveal animation="fade-in-bottom" delay={0.2}>
-                        <div className="audit-item clickable-card" onClick={scrollToContact}>
+                        <div className="audit-item clickable-card" data-track="cta" data-placement="dev-card" onClick={scrollToContact}>
                             <div className="price-tag">от 3999 руб</div>
                             <h2>Mobile Apps</h2>
                             <div>
@@ -44,7 +44,7 @@ function ServiceDev() {
                         </div>
                     </Reveal>
                     <Reveal animation="fade-in-bottom" delay={0.3}>
-                        <div className="audit-item clickable-card" onClick={scrollToContact}>
+                        <div className="audit-item clickable-card" data-track="cta" data-placement="dev-card" onClick={scrollToContact}>
                             <div className="price-tag">от 3999 руб</div>
                             <h2>Backend & API</h2>
                             <div>
@@ -53,7 +53,7 @@ function ServiceDev() {
                         </div>
                     </Reveal>
                     <Reveal animation="fade-in-bottom" delay={0.4}>
-                        <div className="audit-item clickable-card" onClick={scrollToContact}>
+                        <div className="audit-item clickable-card" data-track="cta" data-placement="dev-card" onClick={scrollToContact}>
                             <h2>Поддержка</h2>
                             <div>
                                 {`Не просто сдаем проект, а сопровождаем его, внедряем обновления и следим за стабильностью.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}

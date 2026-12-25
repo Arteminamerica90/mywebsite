@@ -10,7 +10,7 @@ function StartupsPage() {
     const [userData, setUserData] = useState(null);
 
     const handleFormSubmit = (data) => {
-        trackGoal(GOALS.STARTUP_START);
+        trackGoal(GOALS.STARTUP_START, data?.role ? { role: data.role } : undefined);
         setUserData(data);
         setHasFilledForm(true);
     };

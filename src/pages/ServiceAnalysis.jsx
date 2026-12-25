@@ -26,7 +26,7 @@ function ServiceAnalysis() {
 
                 <div className="service-grid-detailed">
                     <Reveal animation="fade-in-bottom" delay={0.1}>
-                        <div className="audit-item clickable-card" onClick={scrollToContact}>
+                        <div className="audit-item clickable-card" data-track="cta" data-placement="analysis-card" onClick={scrollToContact}>
                             <h2>Шпионаж за креативами</h2>
                             <div>
                                 {`Покажем, какие рекламные объявления крутят ваши конкуренты в Facebook, TikTok и Google прямо сейчас.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
@@ -34,7 +34,7 @@ function ServiceAnalysis() {
                         </div>
                     </Reveal>
                     <Reveal animation="fade-in-bottom" delay={0.2}>
-                        <div className="audit-item clickable-card" onClick={scrollToContact}>
+                        <div className="audit-item clickable-card" data-track="cta" data-placement="analysis-card" onClick={scrollToContact}>
                             <h2>Анализ воронок</h2>
                             <div>
                                 {`Разберем путь пользователя конкурента: от рекламного клика до финальной покупки или подписки.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
@@ -42,7 +42,7 @@ function ServiceAnalysis() {
                         </div>
                     </Reveal>
                     <Reveal animation="fade-in-bottom" delay={0.3}>
-                        <div className="audit-item clickable-card" onClick={scrollToContact}>
+                        <div className="audit-item clickable-card" data-track="cta" data-placement="analysis-card" onClick={scrollToContact}>
                             <h2>Источники трафика</h2>
                             <div>
                                 {`Выявим, из каких стран и каналов конкуренты получают самый качественный трафик.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
@@ -50,7 +50,7 @@ function ServiceAnalysis() {
                         </div>
                     </Reveal>
                     <Reveal animation="fade-in-bottom" delay={0.4}>
-                        <div className="audit-item clickable-card" onClick={scrollToContact}>
+                        <div className="audit-item clickable-card" data-track="cta" data-placement="analysis-card" onClick={scrollToContact}>
                             <h2>Стратегия обгона</h2>
                             <div>
                                 {`На основе данных составим план, как перехватить аудиторию и предложить ей более выгодные условия.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}

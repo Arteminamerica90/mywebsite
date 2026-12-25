@@ -52,10 +52,14 @@ function Navbar() {
                     <li><Link to="/work">Кейсы</Link></li>
                     <li><Link to="/career">Карьера</Link></li>
                 </ul>
-                <div className="nav-contacts">
-                    <a href="mailto:arteminamerica@mail.ru">arteminamerica@mail.ru</a>
-                    <a href="tel:+79150331967">+7 915 033 1967</a>
-                </div>
+                <Link
+                    to="/#contact"
+                    className="nav-contact-link"
+                    data-track="cta"
+                    data-placement="navbar"
+                >
+                    Свяжитесь с нами
+                </Link>
             </div>
         </nav>
     );

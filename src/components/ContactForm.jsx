@@ -1,31 +1,41 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import axios from 'axios';
-import { useLocation } from 'react-router-dom';
 import { acceptDataConsent, hasDataConsent } from '../utils/consent';
 import { GOALS, trackGoal } from '../utils/analytics';
 
 function ContactForm() {
-    const { pathname } = useLocation();
-    const abVariant = pathname.match(/^\/ab\/(\d+)$/)?.[1];
-
     // Если согласие уже дано ранее, больше не показываем отметку.
     const [consentGiven, setConsentGiven] = useState(hasDataConsent);
     const [formData, setFormData] = useState({ name: '', email: '', contact: '', message: '', consent: hasDataConsent() });
     const [status, setStatus] = useState('');
+    const formStartedRef = useRef(false);
+
+    // Второй шаг воронки: посетитель начал заполнять форму заявки.
+    // Отправляем один раз за монтирование формы, чтобы не считать каждый клик по полю.
+    const markFormStart = () => {
+        if (formStartedRef.current) return;
+        formStartedRef.current = true;
+        trackGoal(GOALS.CONTACT_FORM_START);
+    };
+
+    const handleFormFocus = (e) => {
+        const tag = e.target.tagName;
+        const isTextField = (tag === 'INPUT' && e.target.type !== 'checkbox') || tag === 'TEXTAREA';
+        if (isTextField) markFormStart();
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        // Если поля заполнил autofill без фокуса, старт формы всё равно засчитываем.
+        markFormStart();
         setStatus('sending');
 
         try {
             await axios.post('/api/contact', formData);
 
-            // Победа A/B-теста считается по заявкам: параметр ab_variant
-            // позволяет разделить CONTACT_SUBMIT по вариантам главной в Метрике.
-            trackGoal(
-                GOALS.CONTACT_SUBMIT,
-                abVariant ? { ab_variant: abVariant } : undefined,
-            );
+            // Победа A/B-теста считается по заявкам: trackGoal сам добавляет
+            // к цели page и ab_variant, если заявка отправлена с /ab/:variant.
+            trackGoal(GOALS.CONTACT_SUBMIT);
             setStatus('success');
             setFormData({ name: '', email: '', contact: '', message: '', consent: true });
         } catch (error) {
@@ -35,7 +45,7 @@ function ContactForm() {
     };
 
     return (
-        <form className="contact-form" onSubmit={handleSubmit}>
+        <form className="contact-form" onSubmit={handleSubmit} onFocusCapture={handleFormFocus}>
             <div className="form-group">
                 <input
                     type="text"

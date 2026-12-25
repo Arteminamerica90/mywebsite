@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
+import { motion as Motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import { X, Heart } from 'lucide-react';
 
 const DUMMY_STARTUPS = [
@@ -14,7 +14,7 @@ const DUMMY_STARTUPS = [
         id: 2,
         name: 'FinFlow',
         category: 'FinTech',
-        description: 'B2B платформа для автоматизации финансового учета и прогнозирования кассовых разрывов с помощью ИИ.',
+        description: 'B2B-платформа для автоматизации финансового учета и прогнозирования кассовых разрывов с помощью ИИ.',
         lookingFor: 'Нужен маркетолог (B2B) с опытом вывода продуктов на рынки СНГ и Европы.',
     },
     {
@@ -29,7 +29,7 @@ const DUMMY_STARTUPS = [
         name: 'GamerGuild',
         category: 'GameFi',
         description: 'Децентрализованная гильдия для геймеров с распределением прибыли от внутриигровых активов.',
-        lookingFor: 'Ищем UI/UX дизайнера с любовью к геймдеву и Web3.',
+        lookingFor: 'Ищем UI/UX-дизайнера с любовью к геймдеву и Web3.',
     }
 ];
 
@@ -51,7 +51,7 @@ const TinderCard = ({ startup, removeCard, active }) => {
     };
 
     return (
-        <motion.div
+        <Motion.div
             className="tinder-card"
             style={{ x, rotate, opacity, zIndex: active ? 10 : 1 }}
             drag={active ? "x" : false}
@@ -63,12 +63,12 @@ const TinderCard = ({ startup, removeCard, active }) => {
             whileDrag={{ scale: 1.05 }}
         >
             <div className="tinder-card-image startup-card-visual" aria-hidden="true">
-                <motion.div className="tinder-overlay like" style={{ opacity: likeOpacity }}>
+                <Motion.div className="tinder-overlay like" style={{ opacity: likeOpacity }}>
                     LIKE
-                </motion.div>
-                <motion.div className="tinder-overlay nope" style={{ opacity: nopeOpacity }}>
+                </Motion.div>
+                <Motion.div className="tinder-overlay nope" style={{ opacity: nopeOpacity }}>
                     NOPE
-                </motion.div>
+                </Motion.div>
             </div>
             
             <div className="tinder-card-content">
@@ -81,8 +81,16 @@ const TinderCard = ({ startup, removeCard, active }) => {
                     <p>{startup.lookingFor}</p>
                 </div>
             </div>
-        </motion.div>
+        </Motion.div>
     );
+};
+
+const pluralize = (n, one, few, many) => {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return one;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+    return many;
 };
 
 const TinderCards = () => {
@@ -101,7 +109,7 @@ const TinderCards = () => {
         return (
             <div className="tinder-end-screen">
                 <h2>На сегодня стартапы закончились!</h2>
-                <p>Вы лайкнули {matches.length} проектов.</p>
+                <p>Вы лайкнули {matches.length} {pluralize(matches.length, 'проект', 'проекта', 'проектов')}.</p>
                 {matches.length > 0 && (
                     <div className="matches-list">
                         <h3>Ваши отклики:</h3>
