@@ -52,14 +52,6 @@ function Navbar() {
                     <li><Link to="/work">Кейсы</Link></li>
                     <li><Link to="/career">Карьера</Link></li>
                 </ul>
-                <Link
-                    to="/#contact"
-                    className="nav-contact-link"
-                    data-track="cta"
-                    data-placement="navbar"
-                >
-                    Свяжитесь с нами
-                </Link>
             </div>
         </nav>
     );

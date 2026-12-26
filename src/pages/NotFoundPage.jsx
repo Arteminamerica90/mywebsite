@@ -44,7 +44,6 @@ function NotFoundPage() {
             <ContactSection
                 title="Не нашли"
                 accent="нужное?"
-                heading="Написать напрямую"
                 lead="Опишите, что искали — подскажу ссылку или отвечу на вопрос."
             />
         </div>

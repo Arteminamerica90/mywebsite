@@ -105,7 +105,6 @@ function GeneralServicePage({ serviceId }) {
             <ContactSection
                 title="Обсудим"
                 accent="ваш продукт?"
-                heading="Обсудить услугу"
                 lead="Опишите задачу — подскажу, какой формат работы подойдёт и что понадобится на старте."
             />
         </div>

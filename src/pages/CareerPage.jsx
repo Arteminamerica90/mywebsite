@@ -228,7 +228,6 @@ function CareerPage() {
             <ContactSection
                 title="Не нашли"
                 accent="свою роль?"
-                heading="Написать напрямую"
                 lead="Если подходящей вакансии нет, но опыт близкий — напишите на arteminamerica@mail.ru или заполните форму."
             />
         </div>

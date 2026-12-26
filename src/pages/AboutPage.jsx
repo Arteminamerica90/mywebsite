@@ -1,19 +1,12 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ContactSection from '../components/ContactSection';
+import GeoMarquee from '../components/GeoMarquee';
 import { Reveal } from '../components/Reveal';
-import { CountUp } from '../components/CountUp';
 import { cases, games } from '../data/content';
 import { CaseDetail } from './CasePage';
 import { GOALS, trackGoal } from '../utils/analytics';
 import { directions } from '../data/services';
-
-const achievements = [
-    { value: <CountUp end={12500} suffix="+" />, label: 'подписок привлечено', note: 'Home Fitness, iOS / Web2App / Web2Web' },
-    { value: <CountUp end={1277000} prefix="$" />, label: 'покупок в кейсе', note: '30-Day Fitness, весь мир, кроме Азии' },
-    { value: <CountUp end={450000} suffix="+" />, label: 'первых покупок', note: 'Joom, CIS и LatAm' },
-    { value: <CountUp end={100} suffix="+" />, label: 'креативов протестировано', note: 'гипотезы до масштабирования' },
-];
 
 const heroTags = [
     { label: 'Партнёрский маркетинг', top: '6%', left: '0%', d: '0s' },
@@ -252,15 +245,6 @@ function AboutPage() {
                 <div className="container">
                     <Reveal animation="fade-in-bottom">
                         <h2 className="about-block-title">Цифры</h2>
-                        <div className="about-stats">
-                            {achievements.map((a) => (
-                                <div className="about-stat" key={a.label}>
-                                    <div className="about-stat-value">{a.value}</div>
-                                    <div className="about-stat-label">{a.label}</div>
-                                    <div className="about-stat-note">{a.note}</div>
-                                </div>
-                            ))}
-                        </div>
                         <div className="about-top">
                             <div className="about-top-badge">#1</div>
                             <div>
@@ -282,16 +266,7 @@ function AboutPage() {
                 </div>
             </section>
 
-            <section className="about-block">
-                <div className="container">
-                    <Reveal animation="fade-in-bottom">
-                        <div className="about-geo">
-                            <h2 className="about-block-title">🌍 География</h2>
-                            <p>Работаем с продуктами на разных рынках мира онлайн — СНГ, Европа, Северная и Южная Америка: от первых покупок в новых гео до масштабирования на больших объёмах.</p>
-                        </div>
-                    </Reveal>
-                </div>
-            </section>
+            <GeoMarquee />
 
             <section className="about-block" id="services">
                 <div className="container">
@@ -405,40 +380,8 @@ export function CasesBlock() {
     );
 }
 
-export function StatsBlock() {
-    return (
-        <section className="about-block">
-            <div className="container">
-                <Reveal animation="fade-in-bottom">
-                    <h2 className="about-block-title">Цифры</h2>
-                    <div className="about-stats">
-                        {achievements.map((a) => (
-                            <div className="about-stat" key={a.label}>
-                                <div className="about-stat-value">{a.value}</div>
-                                <div className="about-stat-label">{a.label}</div>
-                                <div className="about-stat-note">{a.note}</div>
-                            </div>
-                        ))}
-                    </div>
-                </Reveal>
-            </div>
-        </section>
-    );
-}
-
 export function GeoBlock() {
-    return (
-        <section className="about-block">
-            <div className="container">
-                <Reveal animation="fade-in-bottom">
-                    <div className="about-geo">
-                        <h2 className="about-block-title">🌍 География</h2>
-                        <p>Работаем с продуктами на разных рынках мира онлайн — СНГ, Европа, Северная и Южная Америка: от первых покупок в новых гео до масштабирования на больших объёмах.</p>
-                    </div>
-                </Reveal>
-            </div>
-        </section>
-    );
+    return <GeoMarquee />;
 }
 
 export default AboutPage;

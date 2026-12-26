@@ -7,7 +7,6 @@ import {
     HeroBlock,
     ServicesBlock,
     CasesBlock,
-    StatsBlock,
     GeoBlock,
 } from './AboutPage';
 
@@ -1174,7 +1173,6 @@ const BLOCKS = {
     hero: HeroBlock,
     services: ServicesBlock,
     cases: CasesBlock,
-    stats: StatsBlock,
     geo: GeoBlock,
     marquee: MarqueeBlock,
     process: () => (

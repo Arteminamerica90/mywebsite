@@ -26,18 +26,6 @@
   white-space: nowrap;
 }
 
-.nav-contact-link {
-  margin-left: 1.5rem;
-  color: var(--muted-text);
-  font-size: 0.85rem;
-  line-height: 1.35;
-  white-space: nowrap;
-}
-
-.nav-contact-link:hover {
-  color: #fff;
-}
-
 .nav-links {
   display: flex;
   align-items: center;
@@ -461,23 +449,22 @@
   background: var(--secondary-color);
 }
 
-.contact-container {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 3rem;
-  align-items: start;
+.contact .section-title {
+  margin-bottom: 2rem;
 }
 
-.contact-info h3 {
-  font-size: 2.25rem;
-  margin-bottom: 1rem;
-  line-height: 1.15;
-}
-
-.contact-info p {
+.contact-lead {
+  max-width: 640px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
   color: var(--muted-text);
-  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
   line-height: 1.65;
+}
+
+.contact-form-wrap {
+  max-width: 680px;
+  margin: 0 auto;
 }
 
 .contact-form {
@@ -1312,12 +1299,6 @@
     gap: 0.6rem 1rem;
   }
 
-  .nav-contact-link {
-    margin-left: auto;
-    font-size: 0.78rem;
-    line-height: 1.2;
-  }
-
   .nav-links a {
     font-size: 0.88rem;
   }
@@ -1357,13 +1338,13 @@
     padding: 1.5rem;
   }
 
-  .contact-container {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+  .contact {
+    padding: 5.5rem 0;
   }
 
-  .contact-info h3 {
-    font-size: 1.9rem;
+  .contact-lead {
+    font-size: 1rem;
+    margin-bottom: 2rem;
   }
 
   .footer-container {
@@ -2001,42 +1982,6 @@
     font-size: 1.2rem;
 }
 
-.about-stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
-}
-
-.about-stat {
-    padding: 2rem 1.5rem;
-    border: 1px solid var(--glass-border);
-    border-radius: 24px;
-    background: var(--glass-bg);
-    text-align: center;
-}
-
-.about-stat-value {
-    font-size: 2.4rem;
-    font-weight: 800;
-    background: linear-gradient(135deg, #8b5cf6, #d946ef);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 0.5rem;
-}
-
-.about-stat-label {
-    color: #E2E8F0;
-    font-size: 0.95rem;
-    margin-bottom: 0.4rem;
-}
-
-.about-stat-note {
-    color: #64748B;
-    font-size: 0.8rem;
-    line-height: 1.5;
-}
-
 .about-directions {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -2278,36 +2223,65 @@
     margin: 0;
 }
 
-.about-geo {
-    max-width: 760px;
-    margin: 0 auto;
-    text-align: center;
+/* About: geography flags marquee */
+.geo-marquee-section {
+    padding: 1.25rem 0;
+    overflow: hidden;
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+    background: rgba(139, 92, 246, .04);
 }
 
-.about-geo h3 {
-    color: #fff;
-    font-size: 1.4rem;
-    margin: 0 0 0.8rem;
+.marquee .marquee-geo-track {
+    animation-duration: 50s;
 }
 
-.about-geo p {
-    color: var(--muted-text);
-    line-height: 1.7;
-    margin: 0;
+.geo-country {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .55rem 1rem .55rem .75rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: var(--glass-bg);
+    white-space: nowrap;
+}
+
+.geo-country-flag {
+    font-size: 1.55rem;
+    line-height: 1;
+}
+
+.geo-country-name {
+    color: #E2E8F0;
+    font-size: .95rem;
+    font-weight: 600;
 }
 
 @media (max-width: 900px) {
-    .about-stats,
     .about-projects {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 640px) {
-    .about-stats,
     .about-directions,
     .about-projects {
         grid-template-columns: 1fr;
+    }
+
+    .geo-country {
+        gap: .45rem;
+        padding: .45rem .8rem .45rem .65rem;
+    }
+
+    .geo-country-flag {
+        font-size: 1.35rem;
+    }
+
+    .geo-country-name {
+        font-size: .85rem;
     }
 }
 
@@ -2753,7 +2727,7 @@
     gap: 1.5rem;
     align-items: center;
     max-width: 760px;
-    margin: 2rem auto 0;
+    margin: 0 auto;
     padding: 1.75rem 2rem;
     border: 1px solid rgba(139, 92, 246, .35);
     border-radius: 24px;

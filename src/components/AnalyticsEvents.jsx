@@ -3,7 +3,7 @@ import { GOALS, trackGoal } from '../utils/analytics';
 
 const CTA_SELECTOR = '[data-track="cta"], a[href="#contact"]';
 
-// Клики по кнопкам «Обсудить задачу», «Свяжитесь с нами» и кликабельным
+// Клики по CTA-кнопкам «Обсудить задачу», «Контактам» в футере и кликабельным
 // карточкам услуг — первый шаг воронки к заявке. Страница и A/B-вариант
 // подставляются в trackGoal автоматически.
 function AnalyticsEvents() {
