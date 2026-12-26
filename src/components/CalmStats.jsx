@@ -8,7 +8,7 @@ const CalmStats = () => {
       {/* Card 1: Results */}
       <div className="stat-card">
         <div className="stat-header">
-          <h3 className="stat-title"><CountUp end={120000} suffix="+" /> Покупателей</h3>
+          <h3 className="stat-title"><CountUp end={60000} prefix="+" locale="ru-RU" /> покупателей</h3>
           <div className="badge">Ментальное здоровье</div>
         </div>
         <div className="stat-content">

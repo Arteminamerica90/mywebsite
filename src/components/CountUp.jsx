@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-export const CountUp = ({ end, duration = 2000, suffix = '', prefix = '', decimals = 0 }) => {
+export const CountUp = ({ end, duration = 2000, suffix = '', prefix = '', decimals = 0, locale }) => {
   const [count, setCount] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const countRef = useRef(null);
@@ -47,7 +47,7 @@ export const CountUp = ({ end, duration = 2000, suffix = '', prefix = '', decima
   }, [isVisible, end, duration]);
 
   const formatNumber = (num) => {
-    return num.toLocaleString(undefined, {
+    return num.toLocaleString(locale, {
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals,
     });

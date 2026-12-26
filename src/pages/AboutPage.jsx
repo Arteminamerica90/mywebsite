@@ -54,7 +54,8 @@ function ClientCard({ item, duplicate, onSelect, isActive }) {
             <span className="client-card-body">
                 <span className="client-card-cat">{item.category}</span>
                 <span className="client-card-title">{item.title}</span>
-                <span className="client-card-desc">{item.desc}</span>
+                {item.result && <span className="client-card-result">{item.result}</span>}
+                {item.desc && <span className="client-card-desc">{item.desc}</span>}
             </span>
         </a>
     );
@@ -76,6 +77,7 @@ function GameCard({ item, duplicate, onSelect, isActive }) {
             <span className="client-card-body">
                 <span className="client-card-cat">{item.category}</span>
                 <span className="client-card-title">{item.title}</span>
+                {item.result && <span className="client-card-result">{item.result}</span>}
                 {item.desc && <span className="client-card-desc">{item.desc}</span>}
             </span>
         </>
