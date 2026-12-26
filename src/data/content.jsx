@@ -9,10 +9,10 @@ export const cases = [
     { id: "joom", title: "Joom", desc: <><CountUp end={450000} suffix="+" /> первых покупок (CIS, Latam)</>, category: "E-commerce", img: "/joom-dark.png" },
     { id: "calm", title: "Calm", desc: "Привлечение осознанной аудитории", category: "Mental Health", img: "/calm.png" },
     { id: "delivery-club", title: "Delivery Club", desc: "Лидерство на рынке доставки еды", category: "Food Delivery", img: "/delivery.jpg" },
-    { id: "iq-option", title: "IQ Option", desc: "Web2App для бинарных опционов: квиз → приложение → первый депозит", category: "Бинарные опционы", img: "/cases/iq-option.svg" },
-    { id: "dating", title: "Дейтинг", desc: "Web2App для дейтинга: квиз совместимости → первое сообщение и подписка", category: "Дейтинг", img: "/cases/dating.svg" },
-    { id: "flo", title: "Flo", desc: "Web2App для женского здоровья: квиз → приложение → подписка", category: "Health & Fitness", img: "/cases/flo.svg" },
-    { id: "radish", title: "Radish", desc: "Web2Web для чтения: тизер истории → регистрация → подписка", category: "Чтение и подписки", img: "/cases/radish.svg" },
+    { id: "iq-option", title: "IQ Option", desc: "+10 000 покупателей с первым депозитом за 4 недели", category: "Бинарные опционы", img: "/cases/iq-option.svg" },
+    { id: "dating", title: "Дейтинг", desc: "+15 000 покупателей подписки за 4 недели", category: "Дейтинг", img: "/cases/dating.svg" },
+    { id: "flo", title: "Flo", desc: "+80 000 покупателей подписки за 4 недели", category: "Health & Fitness", img: "/cases/flo.svg" },
+    { id: "radish", title: "Radish", desc: "+20 000 покупателей подписки за 4 недели", category: "Чтение и подписки", img: "/cases/radish.svg" },
 ];
 
 // Игры во втором ряду бегущей строки. Карточки с hasCase открывают панель
@@ -22,7 +22,7 @@ export const games = [
     { id: "tacticool", title: "Tacticool", desc: "Командная тактика: UGC, playable ads и 100–150 креативов", category: "Games", img: "/tacticool.jpg", hasCase: true },
     { id: "war-robots", title: "War Robots", desc: "4 сценария креатива и 3 гипотезы для боёв роботов", category: "Games", img: "/war-robots.jpg", hasCase: true },
     { id: "space-arena", title: "Space Arena", desc: "ROAS 124% за 4 недели на бюджете $5 000", category: "Games", img: "/space-arena.jpg", hasCase: true },
-    { id: "idle-click", title: "Idle Click", desc: "Web2App для idle-игры: мини-кликер → установка → первая покупка", category: "Games", img: "/cases/idle-click.svg", hasCase: true },
-    { id: "age-of-magic", title: "Age of Magic", desc: "Web2App для фэнтези-RPG: сборка отряда → установка → стартовый набор", category: "Games", img: "/cases/age-of-magic.svg", hasCase: true },
-    { id: "shadow-fight-3", title: "Shadow Fight 3", desc: "Web2App для файтинга: выбор школы боя → мини-дуэль → первая покупка", category: "Games", img: "/cases/shadow-fight-3.svg", hasCase: true },
+    { id: "idle-click", title: "Idle Click", desc: "+15 000 покупателей за 4 недели", category: "Games", img: "/cases/idle-click.svg", hasCase: true },
+    { id: "age-of-magic", title: "Age of Magic", desc: "+15 000 покупателей за 4 недели", category: "Games", img: "/cases/age-of-magic.svg", hasCase: true },
+    { id: "shadow-fight-3", title: "Shadow Fight 3", desc: "+25 000 покупателей за 4 недели", category: "Games", img: "/cases/shadow-fight-3.svg", hasCase: true },
 ];
