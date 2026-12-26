@@ -1,6 +1,8 @@
-import React from 'react';
-import { useParams, Link } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import ContactSection from '../components/ContactSection';
+import { GOALS, trackGoal } from '../utils/analytics';
+import { caseRedirects } from '../data/seo';
 import CaseStats from '../components/CaseStats';
 import FitonStats from '../components/FitonStats';
 import DeliveryStats from '../components/DeliveryStats';
@@ -47,7 +49,7 @@ const cases = {
             }
         ]
     },
-    'fitness30': {
+    '30-day-fitness': {
         title: '30-Day Fitness',
         category: 'Фитнес-челлендж',
         tag: 'БОЛЕЕ $1 277 000 ПОКУПОК ПО CPA-МОДЕЛИ',
@@ -151,7 +153,7 @@ const cases = {
         intro: 'Calm — мировой лидер в категории Mental Health. Специфика продукта требовала особого подхода к коммуникации в рекламе.',
         sections: []
     },
-    'delivery': {
+    'delivery-club': {
         title: 'Delivery Club',
         category: 'Доставка еды',
         tag: 'Кейс: Market Leadership',
@@ -169,7 +171,7 @@ const cases = {
         intro: 'FitOn — фитнес-платформа с элементами социальной сети. Задача — вырастить активное сообщество вокруг приложения.',
         sections: []
     },
-    'hfwl': {
+    'home-fitness': {
         title: 'Home Fitness for Weight Loss',
         category: 'Здоровье и фитнес',
         tag: '12 500+ ПОДПИСОК',
@@ -303,20 +305,20 @@ const cases = {
             {
                 title: 'Что именно было предложено',
                 content: [
-                    'Основной подход в креативе: UGC-видео и playable ads с динамичными перестрелками и командным действием.',
+                    'Основной подход в креативе: видео и playable ads с динамичными перестрелками и командным действием.',
                     'Ключевая идея — продавать тактику, а не стрельбу. Четыре сценария, которые проверялись бы в первую очередь:',
-                    '1. «Один в поле не воин». Один игрок проигрывает, а слаженная команда выигрывает: прикрытие, общий фокус, использование способностей. Эмоция — «здесь важен мой ход».',
+                    '1. «Один в поле не воин». Один игрок проигрывает, а слаженная команда выигрывает: прикрытие, общий фокус, использование способностей. Эмоция — «мой ход и моя роль в команде решают исход боя».',
                     '2. «Тактика вместо толпы». Игрок использует укрытие или нестандартный приём и переворачивает бой против превосходящего противника. Это продаёт интеллектуальный вызов, а не только рефлексы.',
                     '3. «Реванш за 15 секунд». Короткая арка: команда проигрывает → меняет тактику → побеждает. Понятная драматургия без объяснения правил.',
                     '4. Playable-сцена: игрок выбирает укрытие или действие и сразу видит результат. Формат позволяет «потрогать» тактику до установки, но требует честного ожидания: после ролика игра должна давать тот же опыт.',
-                    'Форматы и каналы для теста: UGC-видео и playable ads, Meta (Facebook/Instagram), TikTok, Unity Ads, AppLovin и Google UAC — там, где можно быстро сравнить отклик и стоимость установки.'
+                    'Форматы и каналы для теста: видео и playable ads, Meta (Facebook/Instagram), TikTok, Unity Ads, AppLovin и Google UAC — там, где можно быстро сравнить отклик и стоимость установки.'
                 ]
             },
             {
                 title: 'Какие действия выполнялись',
                 content: [
                     'Подготовлено около 100–150 креативов с разными сценами боя.',
-                    'В тестах проверялись сцены боя и взаимодействия в команде в форматах UGC-видео и playable ads.',
+                    'В тестах проверялись сцены боя и взаимодействия в команде в форматах видео и playable ads.',
                     'CTR замеряли на боевых сценах в США и Европе.',
                     'Оптимизация: отключение слабых связок, ротация креативов внутри кампании и перераспределение бюджета в пользу сценариев с лучшим откликом.'
                 ]
@@ -463,13 +465,13 @@ const cases = {
 
 // Услуги из каталога, которые логично предложить после прочтения кейса.
 const caseServiceSlugs = {
-    'hfwl': ['app-sales', 'web-sales', 'web2app', 'analytics-standard', 'funnel-setup'],
+    'home-fitness': ['app-sales', 'web-sales', 'web2app', 'analytics-standard', 'funnel-setup'],
     'fiton': ['app-sales', 'appstore', 'aso-full', 'ugc-video', 'analytics-standard'],
     'betterme': ['app-sales', 'growth-strategy', 'ua-meta-advanced', 'aso-full', 'competitor-marketing'],
-    'fitness30': ['appstore', 'app-sales', 'aso-basic', 'ua-meta-standard', 'analytics-standard'],
+    '30-day-fitness': ['appstore', 'app-sales', 'aso-basic', 'ua-meta-standard', 'analytics-standard'],
     'joom': ['web-sales', 'web2web', 'funnel-setup', 'payment-search', 'competitor-marketing'],
     'calm': ['app-sales', 'web-sales', 'ugc-script', 'analytics-standard', 'ab-testing'],
-    'delivery': ['web-sales', 'funnel-setup', 'payment-search', 'sales-channels', 'banner-production'],
+    'delivery-club': ['web-sales', 'funnel-setup', 'payment-search', 'sales-channels', 'banner-production'],
     'hustle-castle': ['cinematic', 'ugc-video', 'video-script', 'paid-channel', 'app-sales'],
     'tacticool': ['cinematic', 'video-edit-15', 'competitor-marketing', 'paid-channel', 'app-sales'],
     'war-robots': ['cinematic', 'video-script', 'ai-model', 'ua-meta-standard', 'android', 'aso-basic'],
@@ -538,7 +540,7 @@ export function CaseDetail({ id, compact = false, onClose }) {
                 </div>
             </Reveal>
 
-            {id === 'hfwl' ? (
+            {id === 'home-fitness' ? (
                 <Reveal animation="fade-in-bottom" delay={0.3}>
                     <CaseStats />
                 </Reveal>
@@ -546,7 +548,7 @@ export function CaseDetail({ id, compact = false, onClose }) {
                 <Reveal animation="fade-in-bottom" delay={0.3}>
                     <FitonStats />
                 </Reveal>
-            ) : id === 'delivery' ? (
+            ) : id === 'delivery-club' ? (
                 <Reveal animation="fade-in-bottom" delay={0.3}>
                     <DeliveryStats />
                 </Reveal>
@@ -652,7 +654,23 @@ export function CaseDetail({ id, compact = false, onClose }) {
 
 function CasePage() {
     const { id } = useParams();
-    const caseData = cases[id];
+    const { search, hash } = useLocation();
+    const redirectTo = caseRedirects[id];
+    const caseId = redirectTo || id;
+    const caseData = cases[caseId];
+
+    // Открытие кейса по прямой ссылке или из раздела «Кейсы» — тот же шаг
+    // воронки, что и открытие кейса в панели на главной.
+    useEffect(() => {
+        if (!caseData || redirectTo) return;
+        trackGoal(GOALS.CASE_OPEN, { case: caseId, source: 'case_page' });
+    }, [caseId, caseData, redirectTo]);
+
+    // Для старых адресов (например, /cases/hfwl) клиентский редирект:
+    // на проде их дополнительно обрабатывает 301 в vercel.json.
+    if (redirectTo) {
+        return <Navigate to={{ pathname: `/cases/${redirectTo}`, search, hash }} replace />;
+    }
 
     if (!caseData) {
         return <NotFoundPage />;
@@ -661,7 +679,7 @@ function CasePage() {
     return (
         <div className="blog-post-page">
             <div className="container post-content">
-                <CaseDetail id={id} />
+                <CaseDetail id={caseId} />
             </div>
 
             <ContactSection

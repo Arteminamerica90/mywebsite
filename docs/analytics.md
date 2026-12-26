@@ -81,7 +81,7 @@
 | `CONTACT_FORM_START` | Первое попадание в текстовое поле формы заявки (один раз за монтирование формы) | `page`, `ab_variant` |
 | `CONTACT_SUBMIT` | Успешный ответ `/api/contact` | `page`, `ab_variant` |
 | `CAREER_SUBMIT` | Успешный ответ `/api/career` | `page` |
-| `CASE_OPEN` | Открытие кейса в панели на главной | `case`, `page` |
+| `CASE_OPEN` | Открытие кейса: страница `/cases/:id` или панель на главной (в `case` теперь читаемый slug, например `home-fitness`) | `case`, `source` (`case_page` / `home_panel`), `page` |
 | `STARTUP_START` | Отправка анкеты стартапа | `role`, `page` |
 
 Персональные данные (имя, email, телефон, текст сообщения) в Метрику не передаются.

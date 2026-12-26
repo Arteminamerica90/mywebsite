@@ -6,6 +6,21 @@
       "status": 308,
       "headers": { "Location": "https://adcparium.com/$1" }
     },
+    {
+      "src": "^/cases/hfwl/?$",
+      "status": 301,
+      "headers": { "Location": "https://adcparium.com/cases/home-fitness" }
+    },
+    {
+      "src": "^/cases/fitness30/?$",
+      "status": 301,
+      "headers": { "Location": "https://adcparium.com/cases/30-day-fitness" }
+    },
+    {
+      "src": "^/cases/delivery/?$",
+      "status": 301,
+      "headers": { "Location": "https://adcparium.com/cases/delivery-club" }
+    },
     { "handle": "filesystem" },
     { "src": "^/$", "dest": "/index.html" },
     { "src": "^/(work|career|startups|privacy|terms|cookies|requisites|about|login|admin|ab)/?$", "dest": "/index.html" },

@@ -19,8 +19,10 @@ function AnalyticsEvents() {
       }
     };
 
-    document.addEventListener('click', handleClick);
-    return () => document.removeEventListener('click', handleClick);
+    // Фаза перехвата: клик должен попасть в аналитику до того, как
+    // React Router обновит URL перехода, иначе page будет уже целевой.
+    document.addEventListener('click', handleClick, true);
+    return () => document.removeEventListener('click', handleClick, true);
   }, []);
 
   return null;

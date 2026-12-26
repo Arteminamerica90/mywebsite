@@ -51,7 +51,7 @@ export const pages = {
 };
 
 export const caseMeta = {
-  hfwl: [
+  'home-fitness': [
     'Home Fitness — кейс роста',
     'Кейс Home Fitness: 12 500+ подписок через iOS, Web2App и Web2Web. Что делали с воронкой, каналами и креативами.',
   ],
@@ -63,7 +63,7 @@ export const caseMeta = {
     'BetterMe — кейс роста',
     'Кейс BetterMe: масштабирование Health & Fitness приложения и работа с показателями IPM и CTR выше среднерыночных.',
   ],
-  fitness30: [
+  '30-day-fitness': [
     '30-Day Fitness — кейс роста',
     'Кейс 30-Day Fitness: более $1 277 000 покупок по CPA-модели на рынках мира, кроме Азии. Каналы, креативы и аналитика.',
   ],
@@ -75,7 +75,7 @@ export const caseMeta = {
     'Calm — кейс привлечения аудитории',
     'Кейс Calm: привлечение осознанной аудитории для продукта о ментальном здоровье через релевантные каналы и креативы.',
   ],
-  delivery: [
+  'delivery-club': [
     'Delivery Club — кейс роста',
     'Кейс Delivery Club: работа над лидерством на рынке доставки еды, привлечением пользователей и удержанием аудитории.',
   ],
@@ -85,7 +85,7 @@ export const caseMeta = {
   ],
   tacticool: [
     'Tacticool — кейс креативов',
-    'Кейс Tacticool: UGC-видео и playable ads для командного шутера в США и Европе. Около 100–150 креативов, CTR 0,5–4%, три месяца тестов.',
+    'Кейс Tacticool: видео и playable ads для командного шутера в США и Европе. Около 100–150 креативов, CTR 0,5–4%, три месяца тестов.',
   ],
   'war-robots': [
     'War Robots — кейс креативов',
@@ -132,6 +132,14 @@ export const serviceMeta = {
 export const redirectPaths = new Set([
   '/about', '/login', '/admin', '/course', '/course/login', '/course/dashboard',
 ]);
+
+// Старые адреса кейсов с техническими id. Перенаправляем на читаемые slug,
+// чтобы не терять закладки, внешние ссылки и индексацию.
+export const caseRedirects = {
+  hfwl: 'home-fitness',
+  fitness30: '30-day-fitness',
+  delivery: 'delivery-club',
+};
 
 export const caseIds = Object.keys(caseMeta);
 export const serviceIds = Object.keys(serviceMeta);

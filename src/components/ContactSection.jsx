@@ -19,16 +19,6 @@ function ContactSection({
                         <div>
                             <h3>{heading}</h3>
                             <p>{lead}</p>
-                            <div className="contact-details">
-                                <div className="detail-item">
-                                    <span className="detail-label">Email</span>
-                                    <p>arteminamerica@mail.ru</p>
-                                </div>
-                                <div className="detail-item">
-                                    <span className="detail-label">Контакт</span>
-                                    <p>+7 915 033 1967</p>
-                                </div>
-                            </div>
                         </div>
                     </Reveal>
                     <Reveal animation="fade-in-bottom" delay={0.2}>

@@ -53,10 +53,10 @@ const servicePages = {
 };
 
 const relatedCaseIds = {
-    'appstore': ['fitness30', 'hfwl', 'war-robots'],
-    'app-sales': ['hfwl', 'betterme', 'fitness30'],
-    'web-sales': ['joom', 'hfwl', 'delivery'],
-    'hr': ['betterme', 'fiton', 'delivery'],
+    'appstore': ['30-day-fitness', 'home-fitness', 'war-robots'],
+    'app-sales': ['home-fitness', 'betterme', '30-day-fitness'],
+    'web-sales': ['joom', 'home-fitness', 'delivery-club'],
+    'hr': ['betterme', 'fiton', 'delivery-club'],
 };
 
 function GeneralServicePage({ serviceId }) {

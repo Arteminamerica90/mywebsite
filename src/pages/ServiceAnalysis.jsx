@@ -59,7 +59,7 @@ function ServiceAnalysis() {
                     </Reveal>
                 </div>
 
-                <RelatedCases ids={['betterme', 'joom', 'fitness30']} />
+                <RelatedCases ids={['betterme', 'joom', '30-day-fitness']} />
             </div>
 
             <ContactSection
