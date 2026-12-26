@@ -215,6 +215,7 @@ function AboutPage() {
                         ))}
                     </div>
                 </div>
+                <GeoMarquee paused={!!activeCase} />
                 <div ref={panelRef} className={`about-marquee-panel ${activeCase ? 'about-marquee-panel-open' : ''}`}>
                     {activeCase && (
                         <div className="about-marquee-panel-inner">
@@ -265,8 +266,6 @@ function AboutPage() {
                     </Reveal>
                 </div>
             </section>
-
-            <GeoMarquee />
 
             <section className="about-block" id="services">
                 <div className="container">
@@ -381,7 +380,11 @@ export function CasesBlock() {
 }
 
 export function GeoBlock() {
-    return <GeoMarquee />;
+    return (
+        <section className="geo-marquee-section" aria-label="География работы">
+            <GeoMarquee />
+        </section>
+    );
 }
 
 export default AboutPage;

@@ -2232,6 +2232,14 @@
     background: rgba(139, 92, 246, .04);
 }
 
+.marquee-geo {
+    margin-top: 1rem;
+}
+
+.geo-marquee-section .marquee-geo {
+    margin-top: 0;
+}
+
 .marquee .marquee-geo-track {
     animation-duration: 50s;
 }

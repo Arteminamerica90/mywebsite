@@ -18,26 +18,24 @@ const GEO_FLAGS = [
     { flag: '🇦🇺', label: 'Австралия' },
 ];
 
-function GeoMarquee() {
+function GeoMarquee({ paused = false }) {
     const row = [...GEO_FLAGS, ...GEO_FLAGS];
 
     return (
-        <section className="geo-marquee-section" aria-label="География работы">
-            <div className="marquee marquee-geo">
-                <div className="marquee-track marquee-geo-track">
-                    {row.map((item, i) => (
-                        <span
-                            className="geo-country"
-                            key={`${item.label}-${i}`}
-                            aria-hidden={i >= GEO_FLAGS.length ? 'true' : undefined}
-                        >
-                            <span className="geo-country-flag" aria-hidden="true">{item.flag}</span>
-                            <span className="geo-country-name">{item.label}</span>
-                        </span>
-                    ))}
-                </div>
+        <div className="marquee marquee-geo" aria-label="География работы">
+            <div className={`marquee-track marquee-geo-track ${paused ? 'marquee-track-paused' : ''}`}>
+                {row.map((item, i) => (
+                    <span
+                        className="geo-country"
+                        key={`${item.label}-${i}`}
+                        aria-hidden={i >= GEO_FLAGS.length ? 'true' : undefined}
+                    >
+                        <span className="geo-country-flag" aria-hidden="true">{item.flag}</span>
+                        <span className="geo-country-name">{item.label}</span>
+                    </span>
+                ))}
             </div>
-        </section>
+        </div>
     );
 }
 
