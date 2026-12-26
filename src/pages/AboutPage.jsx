@@ -76,6 +76,7 @@ function GameCard({ item, duplicate, onSelect, isActive }) {
             <span className="client-card-body">
                 <span className="client-card-cat">{item.category}</span>
                 <span className="client-card-title">{item.title}</span>
+                {item.desc && <span className="client-card-desc">{item.desc}</span>}
             </span>
         </>
     );

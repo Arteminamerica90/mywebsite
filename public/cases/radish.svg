@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Radish — кейс Web2Web">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#160F1B"/>
+      <stop offset="1" stop-color="#2B1425"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.25" cy="0.2" r="0.7">
+      <stop offset="0" stop-color="#FB7185" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FCE7F3"/>
+      <stop offset="1" stop-color="#FBCFE8"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FB7185"/>
+      <stop offset="1" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" rx="44" fill="url(#bg)"/>
+  <rect width="320" height="320" rx="44" fill="url(#glow)"/>
+  <rect x="1" y="1" width="318" height="318" rx="43" fill="none" stroke="#FFFFFF" stroke-opacity="0.10"/>
+
+  <path d="M160 78c-24-14-54-16-78-12v96c24-4 54-2 78 12z" fill="url(#page)"/>
+  <path d="M160 78c24-14 54-16 78-12v96c-24-4-54-2-78 12z" fill="url(#page)" opacity="0.85"/>
+  <path d="M160 78v96" stroke="#9D174D" stroke-opacity="0.35" stroke-width="2.5"/>
+
+  <g stroke="#9D174D" stroke-opacity="0.42" stroke-width="3" stroke-linecap="round">
+    <path d="M104 96c12-2 26-1 38 4"/>
+    <path d="M104 114c12-2 26-1 38 4"/>
+    <path d="M104 132c10-2 20-1 30 2"/>
+    <path d="M178 100c12-5 26-6 38-4"/>
+    <path d="M178 118c12-5 26-6 38-4"/>
+    <path d="M178 136c10-4 20-5 30-3"/>
+  </g>
+  <path d="M186 72h22v42l-11-8-11 8z" fill="url(#accent)"/>
+
+  <g stroke="#FDE68A" stroke-width="3" stroke-linecap="round" opacity="0.75">
+    <path d="M76 66l6-8"/>
+    <path d="M244 66l-6-8"/>
+    <path d="M160 52v-10"/>
+  </g>
+
+  <rect x="32" y="30" width="112" height="28" rx="14" fill="#FB7185" fill-opacity="0.14" stroke="#FB7185" stroke-opacity="0.45"/>
+  <text x="88" y="49" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#FDA4AF">WEB2WEB</text>
+
+  <text x="32" y="250" font-family="Inter, Arial, Helvetica, sans-serif" font-size="40" font-weight="800" letter-spacing="-1.2" fill="#FFFFFF">Radish</text>
+  <text x="32" y="282" font-family="Inter, Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#FDA4AF">Чтение и подписки · web2web</text>
+</svg>

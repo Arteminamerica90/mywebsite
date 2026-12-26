@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Age of Magic — кейс Web2App">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F1024"/>
+      <stop offset="1" stop-color="#241545"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.32" r="0.65">
+      <stop offset="0" stop-color="#A78BFA" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" rx="44" fill="url(#bg)"/>
+  <rect width="320" height="320" rx="44" fill="url(#glow)"/>
+  <rect x="1" y="1" width="318" height="318" rx="43" fill="none" stroke="#FFFFFF" stroke-opacity="0.10"/>
+
+  <g opacity="0.9">
+    <path d="M74 110l16-8 16 8-16 8z" fill="#38BDF8" opacity="0.45"/>
+    <path d="M214 110l16-8 16 8-16 8z" fill="#C4B5FD" opacity="0.55"/>
+    <path d="M86 168l12-6 12 6-12 6z" fill="#C4B5FD" opacity="0.35"/>
+    <path d="M210 168l12-6 12 6-12 6z" fill="#38BDF8" opacity="0.4"/>
+  </g>
+
+  <path d="M160 64l66 24v52c0 36-27 62-66 78-39-16-66-42-66-78v-52z" fill="#17122E" stroke="url(#shield)" stroke-width="3"/>
+  <path d="M160 88l38 14v38c0 24-16 42-38 54-22-12-38-30-38-54v-38z" fill="url(#shield)" fill-opacity="0.12" stroke="#C4B5FD" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M160 106l9 20 22 2-17 14 5 22-19-12-19 12 5-22-17-14 22-2z" fill="url(#shield)"/>
+
+  <rect x="32" y="30" width="112" height="28" rx="14" fill="#A78BFA" fill-opacity="0.14" stroke="#A78BFA" stroke-opacity="0.45"/>
+  <text x="88" y="49" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#DDD6FE">WEB2APP</text>
+
+  <text x="32" y="250" font-family="Inter, Arial, Helvetica, sans-serif" font-size="35" font-weight="800" letter-spacing="-1.2" fill="#FFFFFF">Age of Magic</text>
+  <text x="32" y="282" font-family="Inter, Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#C4B5FD">Фэнтези-RPG · web2app</text>
+</svg>
