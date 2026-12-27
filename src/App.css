@@ -3699,6 +3699,70 @@
     min-height: 60vh;
 }
 
+/* Признание результата и скриншоты в кейсе */
+.case-testimonial {
+    margin: 1rem 0 3rem;
+    padding: 2rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    background: var(--glass-bg);
+}
+
+.case-testimonial h2 {
+    margin: 0 0 1rem;
+    font-size: 1.6rem;
+}
+
+.case-testimonial > p {
+    color: var(--muted-text);
+    line-height: 1.65;
+    margin: 0 0 1.25rem;
+}
+
+.case-testimonial blockquote {
+    margin: 0 0 0.75rem;
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--accent-color);
+    border-radius: 0 16px 16px 0;
+    background: rgba(139, 92, 246, .08);
+    color: #fff;
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.65;
+}
+
+.case-testimonial cite {
+    display: block;
+    color: var(--muted-text);
+    font-size: 0.88rem;
+    font-style: normal;
+}
+
+.case-proof-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: 760px;
+    margin: 2rem auto 0;
+    align-items: start;
+}
+
+.case-proof-grid .about-proof {
+    margin: 0;
+    max-width: none;
+}
+
+@media (max-width: 700px) {
+    .case-testimonial {
+        padding: 1.5rem;
+    }
+
+    .case-proof-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+    }
+}
+
 /* FAQ на странице кейса */
 .case-faq {
     margin: 1rem 0 3rem;
