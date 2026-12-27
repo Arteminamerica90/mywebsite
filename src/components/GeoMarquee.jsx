@@ -18,12 +18,14 @@ const GEO_FLAGS = [
     { flag: '🇦🇺', label: 'Австралия' },
 ];
 
-function GeoMarquee({ paused = false }) {
-    const row = [...GEO_FLAGS, ...GEO_FLAGS];
+const GEO_COPIES = 10;
+
+function GeoMarquee() {
+    const row = Array.from({ length: GEO_COPIES }, () => GEO_FLAGS).flat();
 
     return (
         <div className="marquee marquee-geo" aria-label="География работы">
-            <div className={`marquee-track marquee-geo-track ${paused ? 'marquee-track-paused' : ''}`}>
+            <div className="marquee-track marquee-geo-track">
                 {row.map((item, i) => (
                     <span
                         className="geo-country"

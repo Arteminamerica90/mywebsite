@@ -202,20 +202,20 @@ function AboutPage() {
 
             <section className="about-verticals" id="about-projects" aria-label="Проекты">
                 <div className="marquee" ref={marqueeRef}>
-                    <div className={`marquee-track ${activeCase ? 'marquee-track-paused' : ''}`}>
+                    <div className="marquee-track">
                         {clients.map((item, i) => (
                             <ClientCard item={item} duplicate={i >= cases.length} key={`a-${i}`} onSelect={handleSelect} isActive={activeCase?.id === item.id} />
                         ))}
                     </div>
                 </div>
                 <div className="marquee marquee-games" aria-label="Игры">
-                    <div className={`marquee-track marquee-track-reverse ${activeCase ? 'marquee-track-paused' : ''}`}>
+                    <div className="marquee-track marquee-track-reverse">
                         {gamesRow.map((item, i) => (
                             <GameCard item={item} duplicate={i >= games.length} key={`g-${i}`} onSelect={item.hasCase ? handleSelect : undefined} isActive={activeCase?.id === item.id} />
                         ))}
                     </div>
                 </div>
-                <GeoMarquee paused={!!activeCase} />
+                <GeoMarquee />
                 <div ref={panelRef} className={`about-marquee-panel ${activeCase ? 'about-marquee-panel-open' : ''}`}>
                     {activeCase && (
                         <div className="about-marquee-panel-inner">

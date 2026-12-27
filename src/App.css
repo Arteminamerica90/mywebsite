@@ -2251,7 +2251,7 @@
 }
 
 .marquee .marquee-geo-track {
-    animation-duration: 50s;
+    animation-duration: 250s;
 }
 
 .geo-country {
@@ -2319,10 +2319,6 @@
     will-change: transform;
     transform: translate3d(0, 0, 0);
     backface-visibility: hidden;
-}
-
-.marquee-track-paused {
-    animation-play-state: paused !important;
 }
 
 .client-card-active {

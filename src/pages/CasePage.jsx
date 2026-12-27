@@ -23,15 +23,13 @@ const cases = {
         title: 'BetterMe',
         category: 'Здоровье и фитнес',
         tag: 'Кейс: User Acquisition',
-        tagline: 'Walking for Weight Loss & Running for Weight Loss',
-        result: 'IPM и CTR выше рынка',
-        resultNote: 'Health & Fitness · стабильный рост объёмов установок',
-        image: '/betterme-dark.png',
-        intro: 'BetterMe — один из самых быстрорастущих Health & Fitness продуктов на глобальном рынке.\n\nНаша команда подключилась на этапе масштабирования и выстроила полноценную UA-машину с нуля.',
+        result: '+50 000 платящих',
+        resultLabel: false,
+        intro: 'Один из самых быстрорастущих Health & Fitness продуктов на глобальном рынке.\n\nНаша команда подключилась на этапе масштабирования и выстроила полноценную UA-машину с нуля.',
         sections: [
             {
                 title: '🎯 Задачи',
-                text: 'Масштабировать объёмы установок на iOS и Web-воронках по офферам "Walking for Weight Loss" и "Running for Weight Loss" с сохранением метрик выше рыночных — ROAS, IPM, CTR и Retention D1/D7.'
+                text: 'Масштабировать объёмы установок на iOS и Web-воронках по двум фитнес-офферам с сохранением метрик выше рыночных — ROAS, IPM, CTR и Retention D1/D7.'
             },
             {
                 title: '⚡ Что мы сделали',
@@ -44,10 +42,6 @@ const cases = {
             {
                 title: '📱 Воронки',
                 text: 'Тестировали и оптимизировали полный спектр воронок:\n• iOS-воронка (App Store)\n• Web-воронка (лендинг + онбординг + подписка)\n• Гибридная воронка (Web-to-App)\n\nНа каждом этапе фиксировали конверсии и итерировали креативы отдельно под каждый тип трафика.'
-            },
-            {
-                title: '📊 Результат',
-                text: 'Достигнуты показатели IPM и CTR выше среднерыночных на обоих офферах. Обеспечен стабильный рост объёмов при сохранении целевого ROAS. Выстроена масштабируемая система UA с чёткими процессами тестирования и аналитики.'
             },
             {
                 title: 'Время работы до выхода в плюс по профиту: 6 недель',
@@ -79,7 +73,7 @@ const cases = {
                     'Разработали и запустили около 250 рекламных креативов: UGC-контент, нативные видео без брендинга, прямые предложения с визуализацией результата и динамические баннеры.',
                     'Подготовили около 100 тестовых баннеров для A/B-тестирования гипотез в Facebook Ads, Google UAC и TikTok Ads.',
                     'Тестировали и оптимизировали iOS-, Web- и гибридную Web-to-App-воронки, фиксируя конверсии на каждом этапе и итерируя креативы под каждый тип трафика.',
-                    'Ежедневно отключали слабые связки, перераспределяли бюджет в пользу окупаемых и масштабировали объёмы на обоих офферах — Walking for Weight Loss и Running for Weight Loss.'
+                    'Ежедневно отключали слабые связки, перераспределяли бюджет в пользу окупаемых и масштабировали объёмы на обоих офферах.'
                 ]
             },
             {
@@ -94,7 +88,8 @@ const cases = {
             {
                 title: 'Итог',
                 content: [
-                    'Результат: показатели IPM и CTR выше среднерыночных на обоих офферах, стабильный рост объёмов установок при сохранении целевого ROAS.',
+                    'Результат: +50 000 платящих.',
+                    'Качество трафика: показатели IPM и CTR выше среднерыночных на обоих офферах, стабильный рост объёмов установок при сохранении целевого ROAS.',
                     'Креативы: около 250 рекламных креативов и около 100 тестовых баннеров для A/B-тестирования гипотез.',
                     'Воронки: iOS (App Store), Web (лендинг + онбординг + подписка) и гибридная Web-to-App.',
                     'Аналитика и оптимизация: фокус на конкретном CPA пользователя, целевом ROAS и удержании; итерации креативов под каждый тип трафика.',
@@ -1448,10 +1443,14 @@ export function CaseDetail({ id, compact = false, onClose }) {
                     </div>
                     
                     <Heading>{caseData.title}</Heading>
-                    <p style={{ fontSize: '1.3rem', color: 'var(--accent-color)', fontWeight: 600, marginTop: '0.5rem' }}>{caseData.tagline}</p>
+                    {caseData.tagline && (
+                        <p style={{ fontSize: '1.3rem', color: 'var(--accent-color)', fontWeight: 600, marginTop: '0.5rem' }}>{caseData.tagline}</p>
+                    )}
                     {caseData.result && (
                         <div className="case-result-highlight">
-                            <span className="case-result-label">{caseData.resultLabel || 'Результат'}</span>
+                            {caseData.resultLabel !== false && (
+                                <span className="case-result-label">{caseData.resultLabel || 'Результат'}</span>
+                            )}
                             <strong className="case-result-value">{caseData.result}</strong>
                             {caseData.resultNote && <span className="case-result-note">{caseData.resultNote}</span>}
                         </div>

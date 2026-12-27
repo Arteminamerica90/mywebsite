@@ -61,7 +61,7 @@ export const caseMeta = {
   ],
   betterme: [
     'BetterMe — кейс роста',
-    'Кейс BetterMe: масштабирование Health & Fitness приложения и работа с показателями IPM и CTR выше среднерыночных.',
+    'Кейс BetterMe: +50 000 платящих, масштабирование Health & Fitness приложения через UA, креативы, воронки и аналитику.',
   ],
   '30-day-fitness': [
     '30-Day Fitness — кейс роста',
