@@ -2248,23 +2248,17 @@
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    gap: .6rem;
-    padding: .55rem 1rem .55rem .75rem;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
     border: 1px solid var(--glass-border);
     border-radius: 999px;
     background: var(--glass-bg);
-    white-space: nowrap;
 }
 
 .geo-country-flag {
-    font-size: 1.55rem;
+    font-size: 1.9rem;
     line-height: 1;
-}
-
-.geo-country-name {
-    color: #E2E8F0;
-    font-size: .95rem;
-    font-weight: 600;
 }
 
 @media (max-width: 900px) {
@@ -2280,16 +2274,12 @@
     }
 
     .geo-country {
-        gap: .45rem;
-        padding: .45rem .8rem .45rem .65rem;
+        width: 2.75rem;
+        height: 2.75rem;
     }
 
     .geo-country-flag {
-        font-size: 1.35rem;
-    }
-
-    .geo-country-name {
-        font-size: .85rem;
+        font-size: 1.55rem;
     }
 }
 

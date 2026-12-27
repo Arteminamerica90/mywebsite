@@ -28,10 +28,12 @@ function GeoMarquee({ paused = false }) {
                     <span
                         className="geo-country"
                         key={`${item.label}-${i}`}
+                        role="img"
+                        aria-label={item.label}
                         aria-hidden={i >= GEO_FLAGS.length ? 'true' : undefined}
+                        title={item.label}
                     >
                         <span className="geo-country-flag" aria-hidden="true">{item.flag}</span>
-                        <span className="geo-country-name">{item.label}</span>
                     </span>
                 ))}
             </div>

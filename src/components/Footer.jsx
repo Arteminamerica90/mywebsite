@@ -25,6 +25,8 @@ function Footer() {
                     <a href="mailto:arteminamerica@mail.ru" data-placement="footer">arteminamerica@mail.ru</a>
                     <a href="tel:+79150331967" data-placement="footer">+7 915 033 1967</a>
                 </div>
+
+                <p style={{ color: '#64748B', fontSize: '0.9rem', margin: 0 }}>&copy; {new Date().getFullYear()} adcparium. Все права защищены.</p>
             </div>
         </footer>
     );
