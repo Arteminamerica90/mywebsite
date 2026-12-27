@@ -24,7 +24,7 @@ const cases = {
         category: 'Здоровье и фитнес',
         tag: 'Кейс: User Acquisition',
         result: '+50 000 платящих',
-        resultLabel: false,
+        image: '/betterme-dark.png',
         intro: 'Один из самых быстрорастущих Health & Fitness продуктов на глобальном рынке.\n\nНаша команда подключилась на этапе масштабирования и выстроила полноценную UA-машину с нуля.',
         sections: [
             {
@@ -256,10 +256,7 @@ const cases = {
     'calm': {
         title: 'Calm',
         category: 'Ментальное здоровье',
-        tag: 'Кейс: Niche Audience',
-        tagline: 'Привлечение осознанной аудитории',
         result: '+60 000 покупателей',
-        resultNote: 'Mental Health · iOS',
         image: '/calm.png',
         intro: 'Calm — мировой лидер в категории Mental Health. Специфика продукта требовала особого подхода к коммуникации в рекламе. Кампания принесла +60 000 покупателей.',
         sections: [
@@ -324,12 +321,10 @@ const cases = {
     'delivery-club': {
         title: 'Delivery Club',
         category: 'Доставка еды',
-        tag: 'Кейс: Market Leadership',
-        tagline: 'Лидерство на рынке доставки еды',
+        tag: 'Кейс: Доставка еды',
         result: '+50 000 покупателей',
-        resultNote: 'Доставка еды · iOS',
         image: '/delivery.jpg',
-        intro: 'Delivery Club — один из лидеров рынка доставки еды в России. Работали над укреплением позиций и привлечением новой аудитории. Кампания принесла +50 000 покупателей.',
+        intro: 'Один из лидеров рынка доставки еды в России. Работали над укреплением позиций и привлечением новой аудитории. Кампания принесла +50 000 покупателей.',
         sections: [
             {
                 title: 'Время работы до выхода в плюс по профиту: 7 недель',
@@ -976,7 +971,7 @@ const cases = {
     },
     'flo': {
         title: 'Flo',
-        category: 'Health & Fitness',
+        category: 'Здоровье и фитнес',
         tag: 'Кейс: Web2App',
         tagline: 'Образовательный квиз → персональный календарь → подписка за 4 недели',
         result: '+30 000 покупателей подписки',
@@ -1424,45 +1419,46 @@ export function CaseDetail({ id, compact = false, onClose }) {
             <Reveal animation="fade-in-right">
                 <div className="post-header">
                     <div className="case-header-badges" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
-                        <span className="case-badge-tag" style={{ fontWeight: 800, color: 'var(--accent-color)', textTransform: 'uppercase', letterSpacing: '2px', textAlign: 'center', lineHeight: 1.1 }}>
-                            {caseData.tag}
-                        </span>
-                        <span className="case-badge-category" style={{ 
-                            display: 'inline-block', 
-                            background: 'rgba(139,92,246,0.15)', 
-                            color: 'var(--accent-color)', 
-                            padding: '0.5rem 1.5rem', 
-                            borderRadius: '50px', 
-                            fontWeight: 800, 
-                            textTransform: 'uppercase', 
-                            letterSpacing: '2px',
-                            textAlign: 'center'
-                        }}>
-                            {caseData.category}
-                        </span>
+                        {caseData.tag && (
+                            <span className="case-badge-tag" style={{ fontWeight: 800, color: 'var(--accent-color)', textTransform: 'uppercase', letterSpacing: '2px', textAlign: 'center', lineHeight: 1.1 }}>
+                                {caseData.tag}
+                            </span>
+                        )}
+                        {caseData.category && (
+                            <span className="case-badge-category" style={{
+                                display: 'inline-block',
+                                background: 'rgba(139,92,246,0.15)',
+                                color: 'var(--accent-color)',
+                                padding: '0.5rem 1.5rem',
+                                borderRadius: '50px',
+                                fontWeight: 800,
+                                textTransform: 'uppercase',
+                                letterSpacing: '2px',
+                                textAlign: 'center'
+                            }}>
+                                {caseData.category}
+                            </span>
+                        )}
                     </div>
-                    
-                    <Heading>{caseData.title}</Heading>
+
+                    <div className="case-title-row">
+                        {caseData.image && (
+                            <img
+                                className="case-title-logo"
+                                src={caseData.image}
+                                alt=""
+                                loading="eager"
+                                decoding="async"
+                            />
+                        )}
+                        <Heading>{caseData.title}</Heading>
+                    </div>
                     {caseData.tagline && (
                         <p style={{ fontSize: '1.3rem', color: 'var(--accent-color)', fontWeight: 600, marginTop: '0.5rem' }}>{caseData.tagline}</p>
                     )}
                     {caseData.result && (
                         <div className="case-result-highlight">
-                            {caseData.resultLabel !== false && (
-                                <span className="case-result-label">{caseData.resultLabel || 'Результат'}</span>
-                            )}
                             <strong className="case-result-value">{caseData.result}</strong>
-                            {caseData.resultNote && <span className="case-result-note">{caseData.resultNote}</span>}
-                        </div>
-                    )}
-
-                    {caseData.image && (
-                        <div style={{ margin: '2rem auto 0', textAlign: 'center' }}>
-                            <img 
-                                src={caseData.image} 
-                                alt={caseData.title} 
-                                style={{ width: '100%', maxWidth: '260px', borderRadius: '24px' }}
-                            />
                         </div>
                     )}
                 </div>

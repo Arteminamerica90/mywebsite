@@ -689,6 +689,36 @@
   line-height: 1.2;
 }
 
+.case-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.case-title-row h1,
+.case-title-row h2 {
+  margin: 0;
+}
+
+.case-title-logo {
+  width: auto;
+  height: 3.5rem;
+  max-width: 10rem;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+@media (max-width: 640px) {
+  .case-title-logo {
+    height: 2.75rem;
+    max-width: 7rem;
+    border-radius: 12px;
+  }
+}
+
 /* Главный результат кейса — отдельный акцентный блок под заголовком */
 .case-result-highlight {
   display: flex;
@@ -2546,8 +2576,14 @@
     margin: 0.75rem auto !important;
 }
 
-.about-marquee-panel-box .post-header img {
-    max-width: 150px !important;
+.about-marquee-panel-box .case-title-row {
+    gap: 0.6rem;
+}
+
+.about-marquee-panel-box .case-title-logo {
+    height: 2.25rem;
+    max-width: 6.5rem;
+    border-radius: 10px;
 }
 
 .about-marquee-panel-box .case-header-badges {

@@ -9,7 +9,7 @@ const CaseStats = () => {
       <div className="stat-card">
         <div className="stat-header">
           <h3 className="stat-title"><CountUp end={12500} suffix="+" /> Подписок</h3>
-          <div className="badge">Health & Fitness</div>
+          <div className="badge">Здоровье и фитнес</div>
         </div>
         <div className="stat-content">
           <ul className="stat-list">

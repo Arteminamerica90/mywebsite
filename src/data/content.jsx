@@ -2,16 +2,16 @@
 // строках и на /cases — поэтому это обычные строки, а не анимированные счётчики:
 // результат должен читаться сразу, в том числе у карточек за пределами экрана.
 export const cases = [
-    { id: "home-fitness", title: "Home Fitness", result: "12 500+ подписок", desc: "iOS, Web2App, Web2Web", category: "Health & Fitness", img: "/hfwl-dark.png" },
+    { id: "home-fitness", title: "Home Fitness", result: "12 500+ подписок", desc: "iOS, Web2App, Web2Web", category: "Здоровье и фитнес", img: "/hfwl-dark.png" },
     { id: "fiton", title: "FitOn", result: "150 000+ покупателей", desc: "Взрывной рост фитнес-сообщества", category: "Fitness platform", img: "/fiton-dark.png" },
-    { id: "betterme", title: "BetterMe", result: "+50 000 платящих", desc: "Масштабирование Health & Fitness приложения", category: "Health & Fitness", img: "/betterme-dark.png" },
+    { id: "betterme", title: "BetterMe", result: "+50 000 платящих", desc: "Масштабирование Health & Fitness приложения", category: "Здоровье и фитнес", img: "/betterme-dark.png" },
     { id: "30-day-fitness", title: "30-Day Fitness", result: "Более $1 277 000 покупок", desc: "Worldwide except Asia · CPA-модель", category: "Fitness Challenge", img: "/fitness30-dark.png" },
     { id: "joom", title: "Joom", result: "Более $450 000 первых покупок", desc: "CIS и LatAm · электронная коммерция", category: "E-commerce", img: "/joom-dark.png" },
     { id: "calm", title: "Calm", result: "+60 000 покупателей", desc: "Привлечение осознанной аудитории", category: "Mental Health", img: "/calm.png" },
     { id: "delivery-club", title: "Delivery Club", result: "+50 000 покупателей", desc: "Лидерство на рынке доставки еды", category: "Food Delivery", img: "/delivery.jpg" },
     { id: "iq-option", title: "IQ Option", result: "+60 000 покупателей", desc: "За 4 недели · Web2App: квиз → демо-счёт → первый депозит", category: "Бинарные опционы", img: "/cases/iq-option.svg" },
     { id: "dating", title: "Дейтинг", result: "+15 000 покупателей подписки", desc: "За 4 недели · Web2App: квиз совместимости → первое сообщение", category: "Дейтинг", img: "/cases/dating.svg" },
-    { id: "flo", title: "Flo", result: "+30 000 покупателей подписки", desc: "За 4 недели · Web2App: образовательный квиз → календарь", category: "Health & Fitness", img: "/cases/flo.svg" },
+    { id: "flo", title: "Flo", result: "+30 000 покупателей подписки", desc: "За 4 недели · Web2App: образовательный квиз → календарь", category: "Здоровье и фитнес", img: "/cases/flo.svg" },
     { id: "radish", title: "Radish", result: "+20 000 покупателей подписки", desc: "За 4 недели · Web2Web: тизер истории → первая глава → подписка", category: "Чтение и подписки", img: "/cases/radish.svg" },
 ];
 
