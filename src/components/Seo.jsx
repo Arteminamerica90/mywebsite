@@ -27,9 +27,9 @@ const IMAGE_DIMS = {
     '/cases/iq-option.svg': [320, 320],
     '/cases/dating.svg': [320, 320],
     '/cases/flo.svg': [320, 320],
-    '/cases/idle-click.svg': [320, 320],
-    '/cases/age-of-magic.svg': [320, 320],
-    '/cases/shadow-fight-3.svg': [320, 320],
+    '/cases/evil-clicker.png': [225, 225],
+    '/cases/age-of-magic.png': [480, 340],
+    '/cases/shadow-fight-3.png': [395, 187],
     '/cases/radish.svg': [320, 320],
 };
 
