@@ -10,7 +10,7 @@ function WorkPage() {
     const allCases = [...cases, ...games.filter((g) => g.hasCase)];
 
     return (
-        <div className="home">
+        <div className="home cases-page">
             <section id="work" className="portfolio">
                 <div className="container">
                     <Reveal animation="fade-in-right">

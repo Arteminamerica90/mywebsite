@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart TD
-    Home["/ — Главная<br/>Артём Меньшиков"] --> Work["/work — Кейсы"]
+    Home["/ — Главная<br/>Артём Меньшиков"] --> Work["/cases — Кейсы"]
     Work --> Case["/cases/:id — 18 кейсов"]
     Home --> Services["Услуги"]
     Services --> Audit["/services/audit — Аудит"]
@@ -23,6 +23,7 @@ flowchart TD
     Legal --> Requisites["/requisites"]
 
     About["/about"] -. 301/redirect .-> Home
+    WorkOld["/work"] -. 301 .-> Work
     Login["/login, /admin, /course/*"] -. redirect .-> Home
     AB["/ab, /ab/1…20"] -. noindex, nofollow .-> Home
     E404["404 / неизвестный URL"] -. noindex, follow .-> Home
@@ -33,10 +34,10 @@ flowchart TD
 | Уровень | Страницы | Индексация | Sitemap |
 |---|---|---|---|
 | 1 | `/` | index, follow | да |
-| 2 | `/work`, `/services/*`, `/career`, `/startups` | index, follow | да |
+| 2 | `/cases`, `/services/*`, `/career`, `/startups` | index, follow | да |
 | 3 | `/cases/:id` | index, follow | да |
 | 4 | `/privacy`, `/terms`, `/cookies`, `/requisites` | index, follow | да |
-| — | `/about`, `/login`, `/admin`, `/course/*` | redirect | нет |
+| — | `/about`, `/work`, `/login`, `/admin`, `/course/*` | redirect | нет |
 | — | `/ab`, `/ab/1…20` | noindex, nofollow | нет |
 | — | 404 / неизвестный URL | noindex, follow | нет |
 

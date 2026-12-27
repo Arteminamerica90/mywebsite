@@ -12,7 +12,7 @@ export const pages = {
     'adcparium — агентство роста цифровых продуктов',
     'Стратегия, user acquisition, аналитика и креативы для приложений и онлайн-сервисов. Агентство разбирается, где продукт теряет деньги и пользователей.',
   ],
-  '/work': [
+  '/cases': [
     'Кейсы роста приложений и сайтов',
     'Практические кейсы: подписки, покупки, масштабирование user acquisition и тесты креативов для цифровых продуктов.',
   ],
@@ -158,7 +158,7 @@ export const serviceMeta = {
 
 // Эти адреса перенаправляют на другие страницы — им не нужен собственный canonical.
 export const redirectPaths = new Set([
-  '/about', '/login', '/admin', '/course', '/course/login', '/course/dashboard',
+  '/about', '/work', '/login', '/admin', '/course', '/course/login', '/course/dashboard',
 ]);
 
 // Старые адреса кейсов с техническими id. Перенаправляем на читаемые slug,
@@ -176,7 +176,7 @@ export const legalPaths = ['/requisites', '/privacy', '/terms', '/cookies'];
 
 export const sitemapEntries = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
-  { path: '/work', changefreq: 'weekly', priority: '0.9' },
+  { path: '/cases', changefreq: 'weekly', priority: '0.9' },
   { path: '/services', changefreq: 'weekly', priority: '0.9' },
   ...caseIds.map((id) => ({ path: `/cases/${id}`, changefreq: 'monthly', priority: '0.7' })),
   ...serviceIds.map((id) => ({ path: id, changefreq: 'monthly', priority: '0.7' })),

@@ -49,7 +49,7 @@ function Navbar() {
                             </ul>
                         )}
                     </li>
-                    <li><Link to="/work">Кейсы</Link></li>
+                    <li><Link to="/cases">Кейсы</Link></li>
                     <li><Link to="/career">Карьера</Link></li>
                 </ul>
             </div>

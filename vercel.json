@@ -7,6 +7,11 @@
       "headers": { "Location": "https://adcparium.com/$1" }
     },
     {
+      "src": "^/work/?$",
+      "status": 301,
+      "headers": { "Location": "https://adcparium.com/cases" }
+    },
+    {
       "src": "^/cases/hfwl/?$",
       "status": 301,
       "headers": { "Location": "https://adcparium.com/cases/home-fitness" }
@@ -23,7 +28,7 @@
     },
     { "handle": "filesystem" },
     { "src": "^/$", "dest": "/index.html" },
-    { "src": "^/(work|career|startups|privacy|terms|cookies|requisites|about|login|admin|ab)/?$", "dest": "/index.html" },
+    { "src": "^/(cases|career|startups|privacy|terms|cookies|requisites|about|login|admin|ab)/?$", "dest": "/index.html" },
     { "src": "^/services(?:/.*)?$", "dest": "/index.html" },
     { "src": "^/cases/[^/]+/?$", "dest": "/index.html" },
     { "src": "^/ab/[0-9]+/?$", "dest": "/index.html" },

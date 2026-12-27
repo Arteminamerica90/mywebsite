@@ -83,7 +83,8 @@ function SiteChrome() {
         <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
           <Routes>
             <Route path="/" element={<AboutPage />} />
-            <Route path="/work" element={<WorkPage />} />
+            <Route path="/cases" element={<WorkPage />} />
+            <Route path="/work" element={<Navigate to="/cases" replace />} />
             <Route path="/login" element={<Navigate to="/" replace />} />
             <Route path="/services" element={<ServicesIndexPage />} />
             <Route path="/services/audit" element={<ServiceAudit />} />

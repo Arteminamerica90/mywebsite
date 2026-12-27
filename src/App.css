@@ -428,6 +428,16 @@
   opacity: 0.9;
 }
 
+.cases-page .portfolio-content {
+  align-items: center;
+  text-align: center;
+}
+
+.cases-page .portfolio-category,
+.cases-page .portfolio-result {
+  align-self: center;
+}
+
 .portfolio-card:hover {
   transform: translateY(-3px);
   border-color: rgba(139, 92, 246, 0.5);

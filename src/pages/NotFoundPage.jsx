@@ -16,7 +16,7 @@ function NotFoundPage() {
                         <strong>Главная</strong>
                         <span>Обо мне, услуги и контакты.</span>
                     </Link>
-                    <Link className="ab-card ab-link-card" to="/work">
+                    <Link className="ab-card ab-link-card" to="/cases">
                         <strong>Кейсы</strong>
                         <span>Примеры практической работы с продуктами.</span>
                     </Link>

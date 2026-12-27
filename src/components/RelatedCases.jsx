@@ -17,7 +17,7 @@ function RelatedCases({ ids = [], title = 'Примеры из практики'
         <section className="service-related">
             <div className="related-section-head">
                 <h2>{title}</h2>
-                <Link to="/work" className="related-section-link">Все кейсы →</Link>
+                <Link to="/cases" className="related-section-link">Все кейсы →</Link>
             </div>
             <div className="related-cases-grid">
                 {items.map((item) => (

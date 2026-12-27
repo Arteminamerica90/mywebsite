@@ -15,7 +15,7 @@ const serviceTitles = {
 };
 
 const pageTitles = {
-    '/work': 'Кейсы',
+    '/cases': 'Кейсы',
     '/career': 'Карьера',
     '/startups': 'Стартапы',
     '/privacy': 'Политика конфиденциальности',
@@ -31,7 +31,7 @@ function getItems(pathname) {
     if (caseMatch) {
         const caseId = decodeURIComponent(caseMatch[1]);
         const caseTitle = [...cases, ...games].find((item) => item.id === caseId)?.title || 'Кейс';
-        items.push({ label: 'Кейсы', to: '/work' }, { label: caseTitle });
+        items.push({ label: 'Кейсы', to: '/cases' }, { label: caseTitle });
         return items;
     }
 
