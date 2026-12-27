@@ -194,20 +194,55 @@ const cases = {
         intro: 'Кейс по глобальному привлечению пользователей. Период: ноябрь 2021 г. — апрель 2022 г.',
         sections: [
             {
-                title: '📊 Результаты в цифрах',
-                text: '• 12 500+ новых подписок (iOS, Web2App, Web2Web)\n• 100+ уникальных креативов протестировано'
+                title: 'Время работы до выхода в плюс по профиту: 7 недель',
+                content: [
+                    'Кампания вышла в плюс по профиту за 7 недель работы: этот срок включал запуск, тесты креативов и воронок и первые решения по оптимизации.'
+                ]
             },
             {
-                title: '🎯 Задачи',
-                text: '• Кратно увеличить количество новых пользователей.\n• Обеспечить стабильный рост платных подписок.'
+                title: 'Время работы до выхода в плюс по профиту: 2 месяца',
+                content: [
+                    'Второй ориентир по сроку — 2 месяца работы до выхода в плюс по профиту: на этом горизонте оценивали устойчивость экономики и готовность связок к масштабированию.'
+                ]
             },
             {
-                title: '🌍 География',
-                text: 'ГЕО: весь мир (Worldwide).\nПлатформа: iOS (Web2App).\n\nТоп-5 ГЕО:\n🇺🇸 США (14,22%), 🇫🇷 Франция (6%), 🇩🇪 Германия (4,6%), 🇮🇹 Италия (4,2%), 🇨🇦 Канада (4,1%).'
+                title: 'Что именно было предложено',
+                content: [
+                    'Выстроить две воронки привлечения подписчиков: Web2App (знакомство с продуктом через веб, онбординг и переход в iOS-приложение) и Web2Web (веб-воронка с оформлением подписки на сайте). Дополнительно — кампании на прямую установку iOS-приложения.',
+                    'Сфокусироваться на женской аудитории 21–54 лет и говорить с ней на языке результата: снижение веса, привычка и самочувствие вместо абстрактного «фитнес-приложения».',
+                    'Сделать ставку на собственную генерацию контента: 100+ уникальных креативов — видео и статичные форматы, разные сценарии, подачи и призывы к действию.',
+                    'Построить аналитику от клика до подписки и оценивать эффективность по окупаемости на уровне профита, а не только по стоимости установки.',
+                    'Работать с мировой географией с приоритетом на топ-5 рынков: США, Франция, Германия, Италия и Канада.'
+                ]
             },
             {
-                title: '👥 Аудитория',
-                text: 'Основной сегмент: женщины, 21–54 года.\nПроцентное распределение вовлеченности:\n• Мужчины — 92%\n• Женщины — 8%'
+                title: 'Какие действия выполнялись',
+                content: [
+                    'Запустили кампании на iOS и через Web2App- и Web2Web-воронки; тестировали офферы, посадочные страницы и онбординг.',
+                    'Подготовили и протестировали 100+ уникальных креативов, сравнивая между собой сценарии, форматы и связки «креатив — гео».',
+                    'Ежедневно отключали слабые связки и перераспределяли бюджет в пользу подходов, которые выходят в плюс по профиту.',
+                    'Настроили сквозную аналитику этапов воронки: от показа и клика до подписки.',
+                    'Масштабировали лучшие связки на топ-5 гео (США, Франция, Германия, Италия, Канада) и другие рынки. За период ноябрь 2021 — апрель 2022 привлекли 12 500+ новых подписок.'
+                ]
+            },
+            {
+                title: 'Гипотезы, тесты, креативы, оптимизация',
+                content: [
+                    'Гипотеза 1: для женской аудитории 21–54 лет конкретная коммуникация про снижение веса, привычку и самочувствие конвертирует лучше общей рекламы о фитнесе. Проверяли разные сценарии и подачи в креативах и сравнивали, какие из них чаще приводят к подписке.',
+                    'Гипотеза 2: Web2App- и Web2Web-воронки с предварительным знакомством с продуктом — через веб-лендинг и онбординг — приводят более осознанных подписчиков, чем прямая установка без прогрева. Сравнивали воронки между собой по конверсии в подписку и окупаемости.',
+                    'Гипотеза 3: собственные креативы, сделанные под разные сегменты и форматы, снижают выгорание аудитории и дают более стабильный поток подписок, чем ограниченный набор шаблонов. Поэтому подготовили и протестировали 100+ уникальных креативов — видео и статичные форматы.',
+                    'Оптимизация: ежедневно отключали слабые связки и креативы, перераспределяли бюджет в пользу подходов, которые выходят в плюс по профиту, тестировали офферы, посадочные страницы и онбординг, ротировали креативы и масштабировали рабочие связки на топ-5 гео и другие рынки. Ключевой метрикой оптимизации был конкретный CPA пользователя — стоимость подписки, а не промежуточные показатели вроде кликов или установок.'
+                ]
+            },
+            {
+                title: 'Итог',
+                content: [
+                    'Результат: за период ноябрь 2021 — апрель 2022 Home Fitness for Weight Loss привлёк 12 500+ новых подписок через iOS, Web2App и Web2Web.',
+                    'Креативы: более 100 уникальных креативов — видео и статичные форматы собственного производства, протестированные на разных сегментах и гео.',
+                    'Воронки: две воронки привлечения — Web2App (веб → онбординг → iOS-приложение → подписка) и Web2Web (веб-воронка с оформлением подписки на сайте), а также кампании на прямую установку iOS-приложения.',
+                    'География: весь мир с приоритетом на топ-5 рынков — США, Франция, Германия, Италия и Канада.',
+                    'Итог: связка собственных креативов, двух воронок и сквозной аналитики с фокусом на конкретный CPA пользователя и окупаемость по профиту позволила выйти в плюс по профиту и масштабировать кампании.'
+                ]
             }
         ]
     },
@@ -1056,6 +1091,46 @@ const caseServiceSlugs = {
 
 const defaultCaseServiceSlugs = ['app-sales', 'growth-strategy', 'analytics-standard'];
 
+function CaseSections({ sections, headingTag }) {
+    const SectionHeading = headingTag;
+    return (
+        <div className="service-grid-detailed" style={{ marginBottom: '4rem' }}>
+            {sections.map((section, i) => (
+                <div key={i} className="audit-item">
+                    <Reveal animation="fade-in-right" delay={i * 0.1}>
+                        <SectionHeading>{section.title}</SectionHeading>
+                    </Reveal>
+                    <div>
+                        {section.content ? (
+                            section.content.map((item, j) => (
+                                <Reveal animation="fade-in-bottom" delay={(i * 0.2) + (j * 0.1)} key={j}>
+                                    <p style={{ color: 'var(--muted-text)', marginBottom: '1rem' }}>{item}</p>
+                                </Reveal>
+                            ))
+                        ) : (
+                            section.text.split('\n').map((block, j) => {
+                                if (!block.trim()) return null;
+                                const sentences = block.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/);
+                                return sentences.map((sentence, k) => (
+                                    <Reveal animation="fade-in-bottom" delay={(i * 0.2) + (k * 0.1)} key={`${j}-${k}`}>
+                                        <p style={{
+                                            color: sentence.trim().startsWith('•') ? '#fff' : 'var(--muted-text)',
+                                            marginBottom: '1rem',
+                                            paddingLeft: sentence.trim().startsWith('•') ? '0.5rem' : 0
+                                        }}>
+                                            {sentence.trim()}
+                                        </p>
+                                    </Reveal>
+                                ));
+                            })
+                        )}
+                    </div>
+                </div>
+            ))}
+        </div>
+    );
+}
+
 export function CaseDetail({ id, compact = false, onClose }) {
     const caseData = cases[id];
 
@@ -1124,9 +1199,12 @@ export function CaseDetail({ id, compact = false, onClose }) {
             </Reveal>
 
             {id === 'home-fitness' ? (
-                <Reveal animation="fade-in-bottom" delay={0.3}>
-                    <CaseStats />
-                </Reveal>
+                <>
+                    <Reveal animation="fade-in-bottom" delay={0.3}>
+                        <CaseStats />
+                    </Reveal>
+                    <CaseSections sections={caseData.sections} headingTag={SectionHeading} />
+                </>
             ) : id === 'fiton' ? (
                 <Reveal animation="fade-in-bottom" delay={0.3}>
                     <FitonStats />
@@ -1140,40 +1218,7 @@ export function CaseDetail({ id, compact = false, onClose }) {
                     <CalmStats />
                 </Reveal>
             ) : (
-                <div className="service-grid-detailed" style={{ marginBottom: '4rem' }}>
-                    {caseData.sections.map((section, i) => (
-                        <div key={i} className="audit-item">
-                            <Reveal animation="fade-in-right" delay={i * 0.1}>
-                                <SectionHeading>{section.title}</SectionHeading>
-                            </Reveal>
-                            <div>
-                                {section.content ? (
-                                    section.content.map((item, j) => (
-                                        <Reveal animation="fade-in-bottom" delay={(i * 0.2) + (j * 0.1)} key={j}>
-                                            <p style={{ color: 'var(--muted-text)', marginBottom: '1rem' }}>{item}</p>
-                                        </Reveal>
-                                    ))
-                                ) : (
-                                    section.text.split('\n').map((block, j) => {
-                                        if (!block.trim()) return null;
-                                        const sentences = block.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/);
-                                        return sentences.map((sentence, k) => (
-                                            <Reveal animation="fade-in-bottom" delay={(i * 0.2) + (k * 0.1)} key={`${j}-${k}`}>
-                                                <p style={{ 
-                                                    color: sentence.trim().startsWith('•') ? '#fff' : 'var(--muted-text)', 
-                                                    marginBottom: '1rem', 
-                                                    paddingLeft: sentence.trim().startsWith('•') ? '0.5rem' : 0 
-                                                }}>
-                                                    {sentence.trim()}
-                                                </p>
-                                            </Reveal>
-                                        ));
-                                    })
-                                )}
-                            </div>
-                        </div>
-                    ))}
-                </div>
+                <CaseSections sections={caseData.sections} headingTag={SectionHeading} />
             )}
 
             {!compact && caseFaq[id]?.length > 0 && (
@@ -1210,7 +1255,7 @@ export function CaseDetail({ id, compact = false, onClose }) {
                             ))}
                         </div>
                         <div className="related-actions">
-                            <Link to="/work" className="related-section-link">Все кейсы →</Link>
+                            <Link to="/cases" className="related-section-link">Все кейсы →</Link>
                         </div>
                     </div>
                 </Reveal>
