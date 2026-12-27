@@ -22,7 +22,7 @@ export const games = [
     { id: "tacticool", title: "Tacticool", result: "+50 000 покупателей", desc: "100–150 креативов · UGC и playable ads", category: "Games", img: "/tacticool.jpg", hasCase: true },
     { id: "war-robots", title: "War Robots", result: "+70 000 покупателей", desc: "4 сценария · 3 гипотезы · PvP-бои роботов", category: "Games", img: "/war-robots.jpg", hasCase: true },
     { id: "space-arena", title: "Space Arena", result: "ROAS 124% за 4 недели", desc: "$5 000 на тест · возврат игроков", category: "Games", img: "/space-arena.jpg", hasCase: true },
-    { id: "idle-click", title: "Idle Click", result: "+15 000 покупателей", desc: "За 4 недели · мини-кликер в браузере", category: "Games", img: "/cases/evil-clicker.png", hasCase: true },
+    { id: "evil-clicker", title: "Evil Clicker", result: "+15 000 покупателей", desc: "За 4 недели · мини-кликер в браузере", category: "Games", img: "/cases/evil-clicker.png", hasCase: true },
     { id: "age-of-magic", title: "Age of Magic", result: "+15 000 покупателей", desc: "За 4 недели · сборка отряда на вебе", category: "Games", img: "/cases/age-of-magic.png", hasCase: true },
     { id: "shadow-fight-3", title: "Shadow Fight 3", result: "+25 000 покупателей", desc: "За 4 недели · выбор школы и мини-дуэль", category: "Games", img: "/cases/shadow-fight-3.png", hasCase: true },
 ];

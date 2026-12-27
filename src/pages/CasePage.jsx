@@ -1042,20 +1042,20 @@ const cases = {
             }
         ]
     },
-    'idle-click': {
-        title: 'Idle Click',
+    'evil-clicker': {
+        title: 'Evil Clicker',
         category: 'Games',
         tag: 'Кейс: Web2App',
         tagline: 'Мини-кликер в браузере → установка → первая покупка за 4 недели',
         result: '+15 000 покупателей',
         resultNote: 'за 4 недели · США и Европа · Web2App',
         image: '/cases/evil-clicker.png',
-        intro: 'Idle Click — мобильная idle-игра, где ценность раскрывается в накоплении ресурса и прокачке. Чтобы отсечь случайные установки, выстроили web2app-воронку с мини-кликером прямо в браузере, которая ведёт игрока до первой покупки. За 4 недели воронка привела +15 000 покупателей и вышла в плюс по профиту.',
+        intro: 'Evil Clicker — мобильная idle-игра, где ценность раскрывается в накоплении ресурса и прокачке. Чтобы отсечь случайные установки, выстроили web2app-воронку с мини-кликером прямо в браузере, которая ведёт игрока до первой покупки. За 4 недели воронка привела +15 000 покупателей и вышла в плюс по профиту.',
         sections: [
             {
                 title: 'Клиент и отрасль',
                 content: [
-                    'Клиент — Idle Click, мобильная idle-игра про накопление ресурсов и автоматизацию дохода. Отрасль: mobile games. Гео тестирования — США и Европа.',
+                    'Клиент — Evil Clicker, мобильная idle-игра про накопление ресурсов и автоматизацию дохода. Отрасль: mobile games. Гео тестирования — США и Европа.',
                     'Игра продаёт ощущение быстрого прогресса: клик → апгрейд → доход растёт. Задача рекламы — показать этот цикл до установки, чтобы игрок понимал, зачем ему возвращаться в приложение.'
                 ]
             },
@@ -1352,7 +1352,7 @@ const caseServiceSlugs = {
     'iq-option': ['web2app', 'ua-meta-advanced', 'funnel-setup', 'analytics-standard', 'ugc-video'],
     'dating': ['web2app', 'ugc-video', 'ugc-script', 'analytics-standard', 'growth-strategy'],
     'flo': ['web2app', 'web-sources', 'analytics-standard', 'ugc-video', 'ab-testing'],
-    'idle-click': ['web2app', 'ugc-video', 'video-edit-15', 'mobile-ads', 'analytics-standard'],
+    'evil-clicker': ['web2app', 'ugc-video', 'video-edit-15', 'mobile-ads', 'analytics-standard'],
     'age-of-magic': ['web2app', 'ugc-video', 'video-script', 'ua-meta-standard', 'funnel-setup'],
     'shadow-fight-3': ['web2app', 'video-edit-15', 'ugc-video', 'ua-meta-advanced', 'analytics-standard'],
     'radish': ['web2web', 'ugc-script', 'web-sales', 'funnel-setup', 'analytics-standard'],

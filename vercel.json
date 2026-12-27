@@ -26,6 +26,11 @@
       "status": 301,
       "headers": { "Location": "https://adcparium.com/cases/delivery-club" }
     },
+    {
+      "src": "^/cases/idle-click/?$",
+      "status": 301,
+      "headers": { "Location": "https://adcparium.com/cases/evil-clicker" }
+    },
     { "handle": "filesystem" },
     { "src": "^/$", "dest": "/index.html" },
     { "src": "^/(cases|career|startups|privacy|terms|cookies|requisites|about|login|admin|ab)/?$", "dest": "/index.html" },

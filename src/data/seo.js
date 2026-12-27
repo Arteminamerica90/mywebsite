@@ -107,9 +107,9 @@ export const caseMeta = {
     'Flo — кейс Web2App для женского здоровья',
     'Кейс Flo: Web2App-воронка для женского здоровья — квиз, календарь и подписка. За 4 недели +30 000 покупателей подписки.',
   ],
-  'idle-click': [
-    'Idle Click — кейс Web2App',
-    'Кейс Idle Click: Web2App-воронка с мини-кликером в браузере для idle-игры. За 4 недели воронка привела +15 000 покупателей.',
+  'evil-clicker': [
+    'Evil Clicker — кейс Web2App',
+    'Кейс Evil Clicker: Web2App-воронка с мини-кликером в браузере для idle-игры. За 4 недели воронка привела +15 000 покупателей.',
   ],
   'age-of-magic': [
     'Age of Magic — кейс Web2App',
@@ -167,6 +167,7 @@ export const caseRedirects = {
   hfwl: 'home-fitness',
   fitness30: '30-day-fitness',
   delivery: 'delivery-club',
+  'idle-click': 'evil-clicker',
 };
 
 export const caseIds = Object.keys(caseMeta);
