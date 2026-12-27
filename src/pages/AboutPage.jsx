@@ -258,7 +258,7 @@ function AboutPage() {
                             <figcaption>Пост в LinkedIn: 30 Day Fitness — #1 по загрузкам в США и #5 в мире. Ниже — Top Charts Free Apps, где приложение занимает первое место.</figcaption>
                         </figure>
                         <figure className="about-proof" onClick={() => setZoomedImage('topcharts')} style={{ cursor: 'zoom-in' }}>
-                            <Link to="/cases/30-day-fitness" className="about-proof-link" aria-label="Открыть кейс 30-Day Fitness">
+                            <Link to="/cases/30-day-fitness" className="about-proof-link" aria-label="Открыть кейс 30-Day Fitness Challenge">
                                 <img src="/top-charts-30day.jpg" srcSet="/top-charts-30day-400.jpg 400w, /top-charts-30day.jpg 800w" sizes="(max-width: 460px) 92vw, 408px" alt="30 Day Fitness Challenge — первое место в Top Charts Free Apps" loading="lazy" decoding="async" width="800" height="1732" />
                             </Link>
                             <figcaption>Скриншот Top Charts: 30 Day Fitness Challenge на первом месте в категории Health &amp; Fitness</figcaption>

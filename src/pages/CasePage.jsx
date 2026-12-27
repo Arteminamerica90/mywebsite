@@ -104,7 +104,7 @@ const cases = {
         }
     },
     '30-day-fitness': {
-        title: '30-Day Fitness',
+        title: '30-Day Fitness Challenge',
         category: 'Фитнес-челлендж',
         tag: 'Кейс: CPA-модель',
         tagline: 'Оптимизация CPA и взрывной рост установок',
@@ -198,7 +198,7 @@ const cases = {
                     'Креативы: более 1050 уникальных креативов и $40 000 инвестиций в производство рекламных материалов.',
                     'Воронки и модель: работа по CPA-модели с оптимизацией на конкретный CPA пользователя и целевую окупаемость; фокус на связке «поиск креативов → аудитория».',
                     'География: весь мир, кроме стран Азии.',
-                    'Итог: 30-Day Fitness — кейс о том, как большой объём креативных тестов и дисциплина по CPA позволяют масштабировать закупку трафика и вывести проект на плановую окупаемость.'
+                    'Итог: 30-Day Fitness Challenge — кейс о том, как большой объём креативных тестов и дисциплина по CPA позволяют масштабировать закупку трафика и вывести проект на плановую окупаемость.'
                 ]
             }
         ]
@@ -1519,7 +1519,7 @@ export function CaseDetail({ id, compact = false, onClose }) {
                     <section className="case-testimonial" aria-labelledby="case-testimonial-title">
                         <h2 id="case-testimonial-title">Признание результата</h2>
                         <p>
-                            После того как 30 Day Fitness возглавил топ загрузок в США и вошёл в топ-5 в мире,
+                            После того как 30-Day Fitness Challenge возглавил топ загрузок в США и вошёл в топ-5 в мире,
                             результат публично отметил Federico Simonato, Product at Bending Spoons.
                         </p>
                         <blockquote>
@@ -1543,7 +1543,7 @@ export function CaseDetail({ id, compact = false, onClose }) {
                                         height="1316"
                                     />
                                 </a>
-                                <figcaption>Пост в LinkedIn: 30 Day Fitness — #1 по загрузкам в США и #5 в мире. Ниже — Top Charts Free Apps, где приложение занимает первое место.</figcaption>
+                                <figcaption>Пост в LinkedIn: 30-Day Fitness Challenge — #1 по загрузкам в США и #5 в мире. Ниже — Top Charts Free Apps, где приложение занимает первое место.</figcaption>
                             </figure>
                             <figure className="about-proof">
                                 <a href="/top-charts-30day.jpg" target="_blank" rel="noopener noreferrer" className="about-proof-link">

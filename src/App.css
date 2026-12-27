@@ -708,14 +708,14 @@
   max-width: 10rem;
   flex-shrink: 0;
   object-fit: contain;
-  border-radius: 16px;
+  border-radius: 999px;
 }
 
 @media (max-width: 640px) {
   .case-title-logo {
     height: 2.75rem;
     max-width: 7rem;
-    border-radius: 12px;
+    border-radius: 999px;
   }
 }
 

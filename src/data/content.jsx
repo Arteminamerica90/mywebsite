@@ -5,7 +5,7 @@ export const cases = [
     { id: "home-fitness", title: "Home Fitness", result: "12 500+ подписок", desc: "iOS, Web2App, Web2Web", category: "Здоровье и фитнес", img: "/hfwl-dark.png" },
     { id: "fiton", title: "FitOn", result: "150 000+ покупателей", desc: "Взрывной рост фитнес-сообщества", category: "Fitness platform", img: "/fiton-dark.png" },
     { id: "betterme", title: "BetterMe", result: "+50 000 платящих", desc: "Масштабирование Health & Fitness приложения", category: "Здоровье и фитнес", img: "/betterme-dark.png" },
-    { id: "30-day-fitness", title: "30-Day Fitness", result: "Более $1 277 000 покупок", desc: "Worldwide except Asia · CPA-модель", category: "Fitness Challenge", img: "/fitness30-dark.png" },
+    { id: "30-day-fitness", title: "30-Day Fitness Challenge", result: "Более $1 277 000 покупок", desc: "$40 000 на креативы, 8 недель до плюса: 1050+ креативов", category: "Fitness Challenge", img: "/fitness30-dark.png" },
     { id: "joom", title: "Joom", result: "Более $450 000 первых покупок", desc: "CIS и LatAm · электронная коммерция", category: "E-commerce", img: "/joom-dark.png" },
     { id: "calm", title: "Calm", result: "+60 000 покупателей", desc: "Привлечение осознанной аудитории", category: "Mental Health", img: "/calm.png" },
     { id: "delivery-club", title: "Delivery Club", result: "+50 000 покупателей", desc: "Лидерство на рынке доставки еды", category: "Food Delivery", img: "/delivery.jpg" },
