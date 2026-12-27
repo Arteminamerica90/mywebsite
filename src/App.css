@@ -691,10 +691,10 @@
 
 .case-title-row {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
+  gap: 0.9rem;
 }
 
 .case-title-row h1,
