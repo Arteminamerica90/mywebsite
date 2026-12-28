@@ -101,7 +101,7 @@ function CourseDashboard() {
 
                 {/* Progress */}
                 <Reveal animation="fade-in-right" delay={0.2}>
-                    <div style={{ background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', borderRadius: '20px', padding: '1.5rem 2rem', marginBottom: '3rem', display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
+                    <div style={{ background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', borderRadius: '28px', padding: '1.5rem 2rem', marginBottom: '3rem', display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
                         <div>
                             <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--accent-color)' }}>2/6</div>
                             <div style={{ color: 'var(--muted-text)', fontSize: '0.85rem' }}>Модулей доступно</div>
@@ -125,7 +125,7 @@ function CourseDashboard() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                     {courseModules.map((mod, i) => (
                         <Reveal animation="fade-in-bottom" delay={0.1 * i} key={i}>
-                            <div style={{ background: 'var(--glass-bg)', border: `1px solid ${mod.locked ? 'var(--glass-border)' : 'var(--accent-color)'}`, borderRadius: '20px', overflow: 'hidden', opacity: mod.locked ? 0.6 : 1 }}>
+                            <div style={{ background: 'var(--glass-bg)', border: `1px solid ${mod.locked ? 'var(--glass-border)' : 'var(--accent-color)'}`, borderRadius: '28px', overflow: 'hidden', opacity: mod.locked ? 0.6 : 1 }}>
                                 <div style={{ padding: '1.5rem 2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                     <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
                                         <div style={{ fontSize: '1.8rem', fontWeight: 800, color: 'rgba(139,92,246,0.3)' }}>{mod.num}</div>
@@ -156,7 +156,7 @@ function CourseDashboard() {
 
 
                 <Reveal animation="fade-in-bottom" delay={0.6}>
-                    <div style={{ marginTop: '3rem', padding: '2rem', background: 'rgba(139,92,246,0.08)', border: '1px solid var(--glass-border)', borderRadius: '20px', textAlign: 'center' }}>
+                    <div style={{ marginTop: '3rem', padding: '2rem', background: 'rgba(139,92,246,0.08)', border: '1px solid var(--glass-border)', borderRadius: '28px', textAlign: 'center' }}>
                         <p style={{ color: 'var(--muted-text)', marginBottom: '1rem' }}>Остальные модули откроются после получения оплаты. Если вы уже оплатили — напишите нам.</p>
                         <Link to="/#contact" className="btn-primary" data-track="cta" data-placement="course-dashboard" style={{ fontSize: '0.9rem' }}>Написать в поддержку</Link>
                     </div>

@@ -40,7 +40,7 @@ function CourseLogin() {
                             required
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            style={{ width: '100%', padding: '1.2rem', background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', borderRadius: '16px', color: '#fff', fontSize: '1rem', fontFamily: 'inherit', boxSizing: 'border-box' }}
+                            style={{ width: '100%', padding: '1.2rem', background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', borderRadius: '24px', color: '#fff', fontSize: '1rem', fontFamily: 'inherit', boxSizing: 'border-box' }}
                         />
                         {error && <p style={{ color: '#ef4444', fontSize: '0.85rem', margin: 0 }}>{error}</p>}
                         <button type="submit" className="btn-primary">Войти</button>

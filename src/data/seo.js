@@ -99,9 +99,9 @@ export const caseMeta = {
     'IQ Option — кейс Web2App',
     'Кейс IQ Option: Web2App-воронка для бинарных опционов — квиз, демо-счёт и первый депозит. За 4 недели +60 000 покупателей.',
   ],
-  dating: [
-    'Дейтинг — кейс Web2App',
-    'Кейс дейтинга: Web2App-воронка с квизом совместимости, первым сообщением и подпиской. За 4 недели воронка привела +15 000 покупателей подписки.',
+  twinby: [
+    'Twinby — кейс Web2App',
+    'Кейс Twinby: Web2App-воронка с квизом психологической совместимости, первым сообщением и подпиской. За 4 недели +15 000 покупателей подписки.',
   ],
   flo: [
     'Flo — кейс Web2App для женского здоровья',
@@ -168,6 +168,7 @@ export const caseRedirects = {
   fitness30: '30-day-fitness',
   delivery: 'delivery-club',
   'idle-click': 'evil-clicker',
+  dating: 'twinby',
 };
 
 export const caseIds = Object.keys(caseMeta);

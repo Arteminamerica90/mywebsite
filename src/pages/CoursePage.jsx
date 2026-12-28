@@ -47,7 +47,7 @@ function CoursePage() {
             });
 
             setStatus('success');
-        } catch (err) {
+        } catch {
             setStatus('success'); // save locally at minimum
         }
     };
@@ -73,9 +73,9 @@ function CoursePage() {
                             Курс для маркетологов, которым недостаточно классических инструментов. Для тех, кто хочет думать и действовать на уровне Chief Marketing Officer.
                         </p>
                         <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-                            <div style={{ background: 'rgba(139,92,246,0.15)', border: '1px solid var(--accent-color)', borderRadius: '12px', padding: '0.6rem 1.2rem', fontSize: '0.9rem', fontWeight: 600 }}>🕐 6 модулей</div>
-                            <div style={{ background: 'rgba(139,92,246,0.15)', border: '1px solid var(--accent-color)', borderRadius: '12px', padding: '0.6rem 1.2rem', fontSize: '0.9rem', fontWeight: 600 }}>👥 Закрытое сообщество</div>
-                            <div style={{ background: 'rgba(139,92,246,0.15)', border: '1px solid var(--accent-color)', borderRadius: '12px', padding: '0.6rem 1.2rem', fontSize: '0.9rem', fontWeight: 600 }}>🔁 Доступ навсегда</div>
+                            <div style={{ background: 'rgba(139,92,246,0.15)', border: '1px solid var(--accent-color)', borderRadius: '999px', padding: '0.6rem 1.2rem', fontSize: '0.9rem', fontWeight: 600 }}>🕐 6 модулей</div>
+                            <div style={{ background: 'rgba(139,92,246,0.15)', border: '1px solid var(--accent-color)', borderRadius: '999px', padding: '0.6rem 1.2rem', fontSize: '0.9rem', fontWeight: 600 }}>👥 Закрытое сообщество</div>
+                            <div style={{ background: 'rgba(139,92,246,0.15)', border: '1px solid var(--accent-color)', borderRadius: '999px', padding: '0.6rem 1.2rem', fontSize: '0.9rem', fontWeight: 600 }}>🔁 Доступ навсегда</div>
                         </div>
                     </div>
                 </Reveal>
@@ -115,7 +115,7 @@ function CoursePage() {
                             ['🌍', 'Вы работаете с продуктами, которые нацелены на глобальные рынки'],
                         ].map(([icon, text], i) => (
                             <Reveal animation="fade-in-bottom" delay={0.1 * i} key={i}>
-                                <div style={{ background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', borderRadius: '16px', padding: '1.5rem', display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
+                                <div style={{ background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', borderRadius: '28px', padding: '1.5rem', display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
                                     <span style={{ fontSize: '1.5rem' }}>{icon}</span>
                                     <p style={{ color: 'var(--muted-text)', margin: 0, fontSize: '0.95rem' }}>{text}</p>
                                 </div>
@@ -128,12 +128,12 @@ function CoursePage() {
 
             {/* Price + Form */}
             <div className="container" style={{ padding: '5rem 0', maxWidth: '700px', margin: '0 auto' }}>
-                <div style={{ background: 'linear-gradient(135deg, rgba(139,92,246,0.1) 0%, rgba(10,10,12,0.5) 100%)', border: '1px solid var(--glass-border)', borderRadius: '32px', padding: '3rem', textAlign: 'center' }}>
+                <div style={{ background: 'linear-gradient(135deg, rgba(139,92,246,0.1) 0%, rgba(10,10,12,0.5) 100%)', border: '1px solid var(--glass-border)', borderRadius: '36px', padding: '3rem', textAlign: 'center' }}>
                     <div style={{ fontSize: '3rem', fontWeight: 800, marginBottom: '0.5rem' }}>99 000 <span style={{ fontSize: '1.5rem', color: 'var(--muted-text)' }}>руб.</span></div>
                     <p style={{ color: 'var(--muted-text)', marginBottom: '2rem' }}>Единовременная оплата — доступ к материалам навсегда, включая все обновления курса.</p>
 
                     {status === 'success' ? (
-                        <div style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid #10b981', borderRadius: '16px', padding: '2rem' }}>
+                        <div style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid #10b981', borderRadius: '24px', padding: '2rem' }}>
                             <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>✅</div>
                             <p style={{ color: '#10b981', fontWeight: 600, marginBottom: '0.5rem' }}>Заявка принята!</p>
                             <p style={{ color: 'var(--muted-text)', fontSize: '0.9rem' }}>Мы свяжемся с вами в ближайшее время для оплаты и получения доступа.</p>
@@ -146,7 +146,7 @@ function CoursePage() {
                                 required
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
-                                style={{ width: '100%', padding: '1.2rem', background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', borderRadius: '16px', color: '#fff', fontSize: '1rem', fontFamily: 'inherit', boxSizing: 'border-box' }}
+                                style={{ width: '100%', padding: '1.2rem', background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', borderRadius: '24px', color: '#fff', fontSize: '1rem', fontFamily: 'inherit', boxSizing: 'border-box' }}
                             />
                             <input
                                 type="text"
@@ -157,7 +157,7 @@ function CoursePage() {
                                     const value = e.target.value.replace(/[^\d+() ]/g, '');
                                     setPhone(value);
                                 }}
-                                style={{ width: '100%', padding: '1.2rem', background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', borderRadius: '16px', color: '#fff', fontSize: '1rem', fontFamily: 'inherit', boxSizing: 'border-box' }}
+                                style={{ width: '100%', padding: '1.2rem', background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', borderRadius: '24px', color: '#fff', fontSize: '1rem', fontFamily: 'inherit', boxSizing: 'border-box' }}
                             />
                             <input
                                 type="email"
@@ -165,7 +165,7 @@ function CoursePage() {
                                 required
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                style={{ width: '100%', padding: '1.2rem', background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', borderRadius: '16px', color: '#fff', fontSize: '1rem', fontFamily: 'inherit', boxSizing: 'border-box' }}
+                                style={{ width: '100%', padding: '1.2rem', background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', borderRadius: '24px', color: '#fff', fontSize: '1rem', fontFamily: 'inherit', boxSizing: 'border-box' }}
                             />
                             <button type="submit" className="btn-primary" disabled={status === 'sending'} style={{ fontSize: '1.1rem', padding: '1rem 2rem' }}>
                                 {status === 'sending' ? 'Отправка...' : '🎓 Записаться на курс — 99 000 руб.'}

@@ -31,6 +31,11 @@
       "status": 301,
       "headers": { "Location": "https://adcparium.com/cases/evil-clicker" }
     },
+    {
+      "src": "^/cases/dating/?$",
+      "status": 301,
+      "headers": { "Location": "https://adcparium.com/cases/twinby" }
+    },
     { "handle": "filesystem" },
     { "src": "^/$", "dest": "/index.html" },
     { "src": "^/(cases|career|startups|privacy|terms|cookies|requisites|about|login|admin|ab)/?$", "dest": "/index.html" },

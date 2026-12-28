@@ -1186,7 +1186,7 @@ const BLOCKS = {
                             { title: 'Гипотезы', text: 'Отбираем идеи, которые можно проверить на данных.' },
                             { title: 'Тест', text: 'Проверяем и оставляем то, что работает.' },
                         ].map((step) => (
-                            <div key={step.title} style={{ padding: '1rem', border: '1px solid var(--glass-border)', borderRadius: '16px', background: 'rgba(255,255,255,.02)' }}>
+                            <div key={step.title} style={{ padding: '1rem', border: '1px solid var(--glass-border)', borderRadius: '24px', background: 'rgba(255,255,255,.02)' }}>
                                 <strong>{step.title}</strong>
                                 <span>{step.text}</span>
                             </div>

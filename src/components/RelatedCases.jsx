@@ -35,7 +35,7 @@ function RelatedCases({ ids = [], title = 'Примеры из практики'
                             </div>
                         )}
                         <div className="related-case-body">
-                            <span className="related-case-category">{item.category}</span>
+                            {item.category && <span className="related-case-category">{item.category}</span>}
                             <strong className="related-case-title">{item.title}</strong>
                             <p className="related-case-desc">{item.desc}</p>
                             <span className="related-case-more">Смотреть кейс <span aria-hidden="true">→</span></span>

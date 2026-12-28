@@ -45,7 +45,7 @@ function ClientCard({ item, duplicate, onSelect, isActive }) {
                 </span>
             )}
             <span className="client-card-body">
-                <span className="client-card-cat">{item.category}</span>
+                {item.category && <span className="client-card-cat">{item.category}</span>}
                 <span className="client-card-title">{item.title}</span>
                 {item.result && <span className="client-card-result">{item.result}</span>}
                 {item.desc && <span className="client-card-desc">{item.desc}</span>}
@@ -68,7 +68,7 @@ function GameCard({ item, duplicate, onSelect, isActive }) {
                 )}
             </span>
             <span className="client-card-body">
-                <span className="client-card-cat">{item.category}</span>
+                {item.category && <span className="client-card-cat">{item.category}</span>}
                 <span className="client-card-title">{item.title}</span>
                 {item.result && <span className="client-card-result">{item.result}</span>}
                 {item.desc && <span className="client-card-desc">{item.desc}</span>}
@@ -245,7 +245,7 @@ function AboutPage() {
             <section className="about-block">
                 <div className="container">
                     <Reveal animation="fade-in-bottom">
-                        <h2 className="about-block-title">Цифры</h2>
+                        <h2 className="about-block-title">Факты о нас</h2>
                         <div className="about-top">
                             <div className="about-top-badge">#1</div>
                             <div>
@@ -367,7 +367,7 @@ export function CasesBlock() {
                     <h2 className="about-block-title">Кейсы</h2>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1rem' }}>
                         {cases.map((item) => (
-                            <Link className="about-card" to={`/cases/${item.id}`} key={item.id} style={{ textDecoration: 'none', color: 'inherit', display: 'block', padding: '1rem', border: '1px solid var(--glass-border)', borderRadius: '16px', background: 'rgba(255,255,255,.02)' }}>
+                            <Link className="about-card" to={`/cases/${item.id}`} key={item.id} style={{ textDecoration: 'none', color: 'inherit', display: 'block', padding: '1rem', border: '1px solid var(--glass-border)', borderRadius: '28px', background: 'rgba(255,255,255,.02)' }}>
                                 <strong>{item.title}</strong>
                                 <span>{item.desc}</span>
                             </Link>

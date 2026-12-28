@@ -24,13 +24,13 @@ const IMAGE_DIMS = {
     '/tacticool.jpg': [512, 512],
     '/war-robots.jpg': [225, 225],
     '/space-arena.jpg': [246, 185],
-    '/cases/iq-option.svg': [320, 320],
-    '/cases/dating.svg': [320, 320],
-    '/cases/flo.svg': [320, 320],
+    '/cases/iq-option.png': [225, 225],
+    '/cases/twinby.png': [320, 320],
+    '/cases/flo.png': [447, 447],
     '/cases/evil-clicker.png': [225, 225],
     '/cases/age-of-magic.png': [480, 340],
     '/cases/shadow-fight-3.png': [395, 187],
-    '/cases/radish.svg': [320, 320],
+    '/cases/radish.png': [225, 225],
 };
 
 const allCards = [...cases, ...games];

@@ -37,7 +37,7 @@ function WorkPage() {
                                         )}
                                     </div>
                                     <div className="portfolio-content">
-                                        <span className="portfolio-category">{item.category}</span>
+                                        {item.category && <span className="portfolio-category">{item.category}</span>}
                                         <h2>{item.title}</h2>
                                         {item.result && <div className="portfolio-result">{item.result}</div>}
                                         <p>{item.desc}</p>

@@ -13,7 +13,6 @@ const CalmStats = () => {
         </div>
         <div className="stat-content">
           <ul className="stat-list">
-            <li>iOS</li>
             <li><CountUp end={180} suffix="+" /> уникальных креативов протестировано</li>
           </ul>
         </div>
@@ -27,7 +26,7 @@ const CalmStats = () => {
         </div>
         <div className="stat-content">
           <ul className="stat-list">
-            <li>Привлечение платных пользователей.</li>
+            <li>Привлечение платящих iOS пользователей.</li>
           </ul>
         </div>
       </div>

@@ -5,14 +5,14 @@ export const cases = [
     { id: "home-fitness", title: "Home Fitness", result: "12 500+ подписок", desc: "iOS, Web2App, Web2Web", category: "Здоровье и фитнес", img: "/hfwl-dark.png" },
     { id: "fiton", title: "FitOn", result: "150 000+ покупателей", desc: "Взрывной рост фитнес-сообщества", category: "Fitness platform", img: "/fiton-dark.png" },
     { id: "betterme", title: "BetterMe", result: "+50 000 платящих", desc: "Масштабирование Health & Fitness приложения", category: "Здоровье и фитнес", img: "/betterme-dark.png" },
-    { id: "30-day-fitness", title: "30-Day Fitness Challenge", result: "Более $1 277 000 покупок", desc: "$40 000 на креативы, 8 недель до плюса: 1050+ креативов", category: "Fitness Challenge", img: "/fitness30-dark.png" },
+    { id: "30-day-fitness", title: "30-Day Fitness Challenge", result: "Более $1 277 000 покупок", desc: "$40 000 на креативы, 8 недель до плюса: 1050+ креативов", category: "", img: "/fitness30-dark.png" },
     { id: "joom", title: "Joom", result: "Более $450 000 первых покупок", desc: "CIS и LatAm · электронная коммерция", category: "E-commerce", img: "/joom-dark.png" },
-    { id: "calm", title: "Calm", result: "+60 000 покупателей", desc: "Привлечение осознанной аудитории", category: "Mental Health", img: "/calm.png" },
-    { id: "delivery-club", title: "Delivery Club", result: "+50 000 покупателей", desc: "Лидерство на рынке доставки еды", category: "Food Delivery", img: "/delivery.jpg" },
-    { id: "iq-option", title: "IQ Option", result: "+60 000 покупателей", desc: "За 4 недели · Web2App: квиз → демо-счёт → первый депозит", category: "Бинарные опционы", img: "/cases/iq-option.svg" },
-    { id: "dating", title: "Дейтинг", result: "+15 000 покупателей подписки", desc: "За 4 недели · Web2App: квиз совместимости → первое сообщение", category: "Дейтинг", img: "/cases/dating.svg" },
-    { id: "flo", title: "Flo", result: "+30 000 покупателей подписки", desc: "За 4 недели · Web2App: образовательный квиз → календарь", category: "Здоровье и фитнес", img: "/cases/flo.svg" },
-    { id: "radish", title: "Radish", result: "+20 000 покупателей подписки", desc: "За 4 недели · Web2Web: тизер истории → первая глава → подписка", category: "Чтение и подписки", img: "/cases/radish.svg" },
+    { id: "calm", title: "Calm", result: "+60 000 покупателей", desc: "За 3 месяца", category: "Mental Health", img: "/calm.png" },
+    { id: "delivery-club", title: "Delivery Club", result: "+50 000 покупателей", desc: "За 3 месяца", category: "Food Delivery", img: "/delivery.jpg" },
+    { id: "iq-option", title: "IQ Option", result: "+60 000 покупателей", desc: "За 4 недели · Web2App: квиз → демо-счёт → первый депозит", category: "Бинарные опционы", img: "/cases/iq-option.png" },
+    { id: "twinby", title: "Twinby", result: "+15 000 покупателей подписки", desc: "За 4 недели · Web2App: квиз совместимости → первое сообщение", category: "Дейтинг", img: "/cases/twinby.png" },
+    { id: "flo", title: "Flo", result: "+30 000 покупателей подписки", desc: "За 4 недели · Web2App: образовательный квиз → календарь", category: "Здоровье и фитнес", img: "/cases/flo.png" },
+    { id: "radish", title: "Radish", result: "+20 000 покупателей подписки", desc: "За 4 недели · Web2Web: тизер истории → первая глава → подписка", category: "Чтение и подписки", img: "/cases/radish.png" },
 ];
 
 // Игры во втором ряду бегущей строки. Карточки с hasCase открывают панель
