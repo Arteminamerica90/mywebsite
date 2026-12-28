@@ -1430,7 +1430,7 @@ export function CaseDetail({ id, compact = false, onClose }) {
                                 background: 'rgba(139,92,246,0.15)',
                                 color: 'var(--accent-color)',
                                 padding: '0.5rem 1.5rem',
-                                borderRadius: '50px',
+                                borderRadius: '999px',
                                 fontWeight: 800,
                                 textTransform: 'uppercase',
                                 letterSpacing: '2px',
