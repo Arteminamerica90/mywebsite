@@ -1,11 +1,11 @@
 # Структура сайта adcparium
 
-Канонический домен: `https://adcparium.com`. В sitemap попадают только индексируемые страницы — 77 URL.
+Канонический домен: `https://adcparium.com`. В sitemap попадают только индексируемые страницы — 85 URL.
 
 ```mermaid
 flowchart TD
     Home["/ — Главная<br/>Артём Меньшиков"] --> Work["/cases — Кейсы"]
-    Work --> Case["/cases/:id — 18 кейсов"]
+    Work --> Case["/cases/:id — 25 кейсов"]
     Home --> Services["Услуги"]
     Services --> Audit["/services/audit — Аудит"]
     Services --> Dev["/services/dev — Разработка"]
@@ -48,6 +48,7 @@ flowchart TD
 - Хлебные крошки: `Главная → раздел → страница`, с `BreadcrumbList` JSON-LD.
 - Кейсы связаны с услугами через блок `RelatedCases`.
 - A/B-страницы не ссылаются из основного меню и не попадают в sitemap.
+- На всех страницах подключён встроенный чат связи (телефон, почта, Zoom / Google Meet через форму заявки, сообщение). Это собственный компонент без сторонних виджетов; клики по действиям, ведущим к форме, дают `CTA_CLICK` с `placement` `chat-video` / `chat-message`.
 
 ## Правила для новых страниц
 

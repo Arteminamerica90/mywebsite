@@ -6,6 +6,7 @@ import { Reveal } from '../components/Reveal';
 import { cases, games } from '../data/content';
 import { CaseDetail } from './CasePage';
 import { GOALS, trackGoal } from '../utils/analytics';
+import { isRectLogo } from '../utils/logos';
 import { directions } from '../data/services';
 
 const heroTags = [
@@ -40,7 +41,7 @@ function ClientCard({ item, duplicate, onSelect, isActive }) {
     return (
         <a href={`/cases/${item.id}`} onClick={handleClick} className={`client-card ${isActive ? 'client-card-active' : ''}`} tabIndex={duplicate ? -1 : 0} aria-hidden={duplicate} aria-pressed={isActive ? 'true' : 'false'}>
             {item.img && (
-                <span className="client-card-logo">
+                <span className={`client-card-logo ${isRectLogo(item.img) ? 'logo-rect' : ''}`}>
                     <img src={item.img} alt="" />
                 </span>
             )}
@@ -57,7 +58,7 @@ function ClientCard({ item, duplicate, onSelect, isActive }) {
 function GameCard({ item, duplicate, onSelect, isActive }) {
     const body = (
         <>
-            <span className={`client-card-logo ${item.img ? '' : 'client-card-game-icon'}`} aria-hidden="true">
+            <span className={`client-card-logo ${item.img ? (isRectLogo(item.img) ? 'logo-rect' : '') : 'client-card-game-icon'}`} aria-hidden="true">
                 {item.img ? (
                     <img src={item.img} alt="" />
                 ) : (

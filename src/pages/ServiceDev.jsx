@@ -62,7 +62,7 @@ function ServiceDev() {
                     </Reveal>
                 </div>
 
-                <RelatedCases ids={['joom', 'delivery-club']} />
+                <RelatedCases ids={['avito', 'revolut', 'joom', 'delivery-club']} />
             </div>
 
             <ContactSection

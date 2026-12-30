@@ -2,6 +2,13 @@
 // строках и на /cases — поэтому это обычные строки, а не анимированные счётчики:
 // результат должен читаться сразу, в том числе у карточек за пределами экрана.
 export const cases = [
+    { id: "avito", title: "Avito", result: "×2,8 органический трафик", desc: "SEO: 1 400 запросов в топ-3, +47% конверсия в контакт", category: "SEO", img: "/cases/avito-light.png" },
+    { id: "duolingo", title: "Duolingo", result: "+82% органических установок", desc: "ASO: топ-10 в 12 странах, 14 локалей", category: "ASO", img: "/cases/duolingo-light.png" },
+    { id: "tbank", title: "Т-Банк", result: "×3,4 вовлечённость", desc: "SMM: 420 000 подписчиков, −37% стоимость подписчика", category: "SMM", img: "/cases/tbank-light.png" },
+    { id: "pokerstars", title: "PokerStars Casino", result: "+41% FTD", desc: "Казино · 18+: −23% CPA, честный онбординг", category: "Казино", img: "/cases/pokerstars-light.png" },
+    { id: "winline", title: "Winline", result: "−27% CPA", desc: "Беттинг · 18+: +36% активных на 14-й день", category: "Беттинг", img: "/cases/winline-light.png" },
+    { id: "revolut", title: "Revolut", result: "+120 000 клиентов", desc: "Финтех · Web2App: −31% стоимость одобренного клиента", category: "Финтех", img: "/cases/revolut-light.png" },
+    { id: "skyeng", title: "Skyeng", result: "+26 000 студентов", desc: "Edtech · Web2App: −29% стоимость первого урока", category: "Edtech", img: "/cases/skyeng-light.png" },
     { id: "home-fitness", title: "Home Fitness", result: "12 500+ подписок", desc: "iOS, Web2App, Web2Web", category: "Здоровье и фитнес", img: "/hfwl-dark.png" },
     { id: "fiton", title: "FitOn", result: "150 000+ покупателей", desc: "Взрывной рост фитнес-сообщества", category: "Fitness platform", img: "/fiton-dark.png" },
     { id: "betterme", title: "BetterMe", result: "+50 000 платящих", desc: "Масштабирование Health & Fitness приложения", category: "Здоровье и фитнес", img: "/betterme-light.png" },

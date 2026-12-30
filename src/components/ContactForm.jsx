@@ -1,7 +1,8 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 import { acceptDataConsent, hasDataConsent } from '../utils/consent';
 import { GOALS, trackGoal } from '../utils/analytics';
+import { consumeContactDraft, subscribeContactDraft } from '../utils/contactDraft';
 
 function ContactForm() {
     // Если согласие уже дано ранее, больше не показываем отметку.
@@ -9,6 +10,33 @@ function ContactForm() {
     const [formData, setFormData] = useState({ name: '', email: '', contact: '', message: '', consent: hasDataConsent() });
     const [status, setStatus] = useState('');
     const formStartedRef = useRef(false);
+    const nameRef = useRef(null);
+    const messageRef = useRef(null);
+
+    // Сообщение из чата связи: подставляем текст и переводим фокус
+    // в нужное поле, чтобы посетитель сразу продолжил заполнение формы.
+    useEffect(() => {
+        const applyDraft = (draft) => {
+            if (!draft?.message) return;
+            setFormData((prev) => ({ ...prev, message: draft.message }));
+            if (!formStartedRef.current) {
+                formStartedRef.current = true;
+                trackGoal(GOALS.CONTACT_FORM_START);
+            }
+            requestAnimationFrame(() => {
+                const target = draft.focus === 'message' ? messageRef.current : nameRef.current;
+                target?.focus({ preventScroll: true });
+                if (draft.focus === 'message' && messageRef.current) {
+                    const end = messageRef.current.value.length;
+                    messageRef.current.setSelectionRange(end, end);
+                }
+            });
+        };
+
+        const pending = consumeContactDraft();
+        if (pending) applyDraft(pending);
+        return subscribeContactDraft(applyDraft);
+    }, []);
 
     // Второй шаг воронки: посетитель начал заполнять форму заявки.
     // Отправляем один раз за монтирование формы, чтобы не считать каждый клик по полю.
@@ -48,6 +76,7 @@ function ContactForm() {
         <form className="contact-form" onSubmit={handleSubmit} onFocusCapture={handleFormFocus}>
             <div className="form-group">
                 <input
+                    ref={nameRef}
                     type="text"
                     placeholder="Ваше имя"
                     required
@@ -96,6 +125,7 @@ function ContactForm() {
             </div>
             <div className="form-group">
                 <textarea
+                    ref={messageRef}
                     placeholder="Ваш вопрос"
                     required
                     value={formData.message}

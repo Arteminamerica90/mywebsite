@@ -53,9 +53,9 @@ const servicePages = {
 };
 
 const relatedCaseIds = {
-    'appstore': ['30-day-fitness', 'home-fitness', 'war-robots'],
-    'app-sales': ['home-fitness', 'betterme', '30-day-fitness'],
-    'web-sales': ['joom', 'home-fitness', 'delivery-club'],
+    'appstore': ['duolingo', '30-day-fitness', 'home-fitness', 'war-robots'],
+    'app-sales': ['revolut', 'skyeng', 'home-fitness', 'betterme'],
+    'web-sales': ['avito', 'revolut', 'skyeng', 'joom'],
     'hr': ['betterme', 'fiton', 'delivery-club'],
 };
 

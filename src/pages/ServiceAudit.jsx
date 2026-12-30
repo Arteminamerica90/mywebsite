@@ -59,7 +59,7 @@ function ServiceAudit() {
                     </Reveal>
                 </div>
 
-                <RelatedCases ids={['home-fitness', 'fiton', 'calm']} />
+                <RelatedCases ids={['avito', 'revolut', 'home-fitness', 'calm']} />
             </div>
 
             <ContactSection

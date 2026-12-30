@@ -31,6 +31,13 @@ const IMAGE_DIMS = {
     '/cases/age-of-magic.png': [480, 340],
     '/cases/shadow-fight-3.png': [395, 187],
     '/cases/radish.png': [225, 225],
+    '/cases/avito-light.png': [720, 288],
+    '/cases/duolingo-light.png': [720, 288],
+    '/cases/tbank-light.png': [720, 288],
+    '/cases/pokerstars-light.png': [720, 288],
+    '/cases/winline-light.png': [720, 288],
+    '/cases/revolut-light.png': [720, 288],
+    '/cases/skyeng-light.png': [720, 288],
 };
 
 const allCards = [...cases, ...games];
