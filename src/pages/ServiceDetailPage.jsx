@@ -34,7 +34,6 @@ function ServiceDetailPage() {
                         <p className="lead">{service.lead}</p>
                         <div className="about-hero-actions">
                             <a href="#contact" className="about-btn about-btn-primary" data-track="cta" data-placement="service-hero">Обсудить задачу</a>
-                            <Link to="/services" className="about-btn">Все услуги</Link>
                         </div>
                     </header>
                 </Reveal>
@@ -63,7 +62,7 @@ function ServiceDetailPage() {
 
                         <Reveal animation="fade-in-bottom">
                             <section className="service-detail-section">
-                                <h2>Что я делаю</h2>
+                                <h2>Что делаем</h2>
                                 <ol className="service-detail-steps">
                                     {service.work.map((item, index) => (
                                         <li key={item}>
@@ -95,7 +94,7 @@ function ServiceDetailPage() {
 
                         <Reveal animation="fade-in-bottom">
                             <section className="service-detail-section service-detail-easy">
-                                <h2>Как с нами проще</h2>
+                                <h2>Как упрощаем работу</h2>
                                 <ul className="service-detail-list service-detail-list-check">
                                     {service.ease.map((item) => <li key={item}>{item}</li>)}
                                 </ul>
@@ -148,7 +147,7 @@ function ServiceDetailPage() {
             <ContactSection
                 title="Обсудим"
                 accent="вашу задачу?"
-                lead="Опишите продукт, гео и что уже пробовали. Предложу следующий шаг и скажу, какие данные нужны для старта."
+                lead="Опишите продукт, гео и что уже пробовали. Предложим следующий шаг и скажем, какие данные нужны для старта."
             />
         </div>
     );

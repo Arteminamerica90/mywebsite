@@ -19,7 +19,7 @@ function ServiceDev() {
                 <Reveal animation="fade-in-right">
                     <div className="service-header">
                         <h1>Разработка сайтов и приложений</h1>
-                        <p className="lead">Создаем технологичные продукты, которые работают на ваш бизнес 24/7.</p>
+                        <p className="lead">Создаём технологичные продукты, которые работают на ваш бизнес 24/7.</p>
                     </div>
                 </Reveal>
 
@@ -56,7 +56,7 @@ function ServiceDev() {
                         <div className="audit-item clickable-card" data-track="cta" data-placement="dev-card" onClick={scrollToContact}>
                             <h2>Поддержка</h2>
                             <div>
-                                {`Не просто сдаем проект, а сопровождаем его, внедряем обновления и следим за стабильностью.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
+                                {`Не просто сдаём проект, а сопровождаем его, внедряем обновления и следим за стабильностью.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
                             </div>
                         </div>
                     </Reveal>
@@ -68,7 +68,7 @@ function ServiceDev() {
             <ContactSection
                 title="Нужен"
                 accent="новый продукт?"
-                lead="Расскажите о задаче, сроках и текущем состоянии продукта. Предложу реалистичный следующий шаг."
+                lead="Расскажите о задаче, сроках и текущем состоянии продукта. Предложим реалистичный следующий шаг."
             />
         </div>
     );

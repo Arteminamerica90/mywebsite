@@ -19,7 +19,7 @@ function ServiceAnalysis() {
                 <Reveal animation="fade-in-right">
                     <div className="service-header">
                         <h1>Конкурентный анализ</h1>
-                        <p className="lead">Узнайте, что делают ваши конкуренты, и сделайте это лучше.</p>
+                        <p className="lead">Показываем, что делают ваши конкуренты, и помогаем сделать это лучше.</p>
                     </div>
                 </Reveal>
 
@@ -37,7 +37,7 @@ function ServiceAnalysis() {
                         <div className="audit-item clickable-card" data-track="cta" data-placement="analysis-card" onClick={scrollToContact}>
                             <h2>Анализ воронок</h2>
                             <div>
-                                {`Разберем путь пользователя конкурента: от рекламного клика до финальной покупки или подписки.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
+                                {`Разберём путь пользователя конкурента: от рекламного клика до финальной покупки или подписки.`.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/).map((s, j) => <p key={j} style={{marginBottom: '0.8rem'}}>{s}</p>)}
                             </div>
                         </div>
                     </Reveal>
@@ -65,7 +65,7 @@ function ServiceAnalysis() {
             <ContactSection
                 title="Сравним"
                 accent="с конкурентами?"
-                lead="Расскажите о продукте и рынке. Покажу, какие стратегии и креативы конкурентов стоит изучить."
+                lead="Расскажите о продукте и рынке. Покажем, какие стратегии и креативы конкурентов стоит изучить."
             />
         </div>
     );

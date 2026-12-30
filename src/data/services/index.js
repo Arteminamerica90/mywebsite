@@ -5,6 +5,7 @@ import { creativeGroup } from './creative.js';
 import { publishingGroup } from './publishing.js';
 import { partnersGroup } from './partners.js';
 import { offlineGroup } from './offline.js';
+import { aiGroup } from './ai.js';
 import { hrGroup } from './hr.js';
 
 export const serviceGroups = [
@@ -15,6 +16,7 @@ export const serviceGroups = [
   publishingGroup,
   partnersGroup,
   offlineGroup,
+  aiGroup,
   hrGroup
 ];
 

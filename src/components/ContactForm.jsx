@@ -105,8 +105,8 @@ function ContactForm() {
             <button type="submit" className="btn-primary" disabled={status === 'sending'}>
                 {status === 'sending' ? 'Отправка...' : 'Отправить заявку'}
             </button>
-            {status === 'success' && <p className="success-msg">Спасибо! Мы скоро свяжемся с вами.</p>}
-            {status === 'error' && <p className="error-msg">Не удалось отправить заявку. Напишите нам напрямую: arteminamerica@mail.ru.</p>}
+            {status === 'success' && <p className="success-msg">Спасибо! Скоро свяжемся с вами.</p>}
+            {status === 'error' && <p className="error-msg">Не удалось отправить заявку. Напишите напрямую: arteminamerica@mail.ru.</p>}
         </form>
     );
 }
