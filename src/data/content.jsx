@@ -4,9 +4,9 @@
 export const cases = [
     { id: "home-fitness", title: "Home Fitness", result: "12 500+ подписок", desc: "iOS, Web2App, Web2Web", category: "Здоровье и фитнес", img: "/hfwl-dark.png" },
     { id: "fiton", title: "FitOn", result: "150 000+ покупателей", desc: "Взрывной рост фитнес-сообщества", category: "Fitness platform", img: "/fiton-dark.png" },
-    { id: "betterme", title: "BetterMe", result: "+50 000 платящих", desc: "Масштабирование Health & Fitness приложения", category: "Здоровье и фитнес", img: "/betterme-dark.png" },
-    { id: "30-day-fitness", title: "30-Day Fitness Challenge", result: "Более $1 277 000 покупок", desc: "$40 000 на креативы, 8 недель до плюса: 1050+ креативов", category: "", img: "/fitness30-dark.png" },
-    { id: "joom", title: "Joom", result: "Более $450 000 первых покупок", desc: "CIS и LatAm · электронная коммерция", category: "E-commerce", img: "/joom-dark.png" },
+    { id: "betterme", title: "BetterMe", result: "+50 000 платящих", desc: "Масштабирование Health & Fitness приложения", category: "Здоровье и фитнес", img: "/betterme-light.png" },
+    { id: "30-day-fitness", title: "30-Day Fitness Challenge", result: "Более $1 277 000 покупок", desc: "$40 000 на креативы, 8 недель до плюса: 1050+ креативов", category: "", img: "/fitness30-light.png" },
+    { id: "joom", title: "Joom", result: "Более $450 000 первых покупок", desc: "CIS и LatAm · электронная коммерция", category: "E-commerce", img: "/joom-light.png" },
     { id: "calm", title: "Calm", result: "+60 000 покупателей", desc: "За 3 месяца", category: "Mental Health", img: "/calm.png" },
     { id: "delivery-club", title: "Delivery Club", result: "+50 000 покупателей", desc: "За 3 месяца", category: "Food Delivery", img: "/delivery.jpg" },
     { id: "iq-option", title: "IQ Option", result: "+60 000 покупателей", desc: "За 4 недели · Web2App: квиз → демо-счёт → первый депозит", category: "Бинарные опционы", img: "/cases/iq-option.png" },

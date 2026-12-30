@@ -15,9 +15,9 @@ function Home() {
 
         { id: "home-fitness", title: "Home Fitness", desc: <><CountUp end={12500} suffix="+" /> подписок (iOS, Web2App, Web2Web)</>, category: "Здоровье и фитнес", img: "/hfwl-dark.png" },
         { id: "fiton", title: "FitOn", desc: "Взрывной рост фитнес-сообщества", category: "Fitness platform", img: "/fiton-dark.png" },
-        { id: "betterme", title: "BetterMe", desc: "Масштабирование Health & Fitness приложения", category: "Здоровье и фитнес", img: "/betterme-dark.png" },
-        { id: "30-day-fitness", title: "30-Day Fitness Challenge", desc: <><CountUp end={1277000} prefix="$" /> покупок (Worldwide except Asia)</>, category: "", img: "/fitness30-dark.png" },
-        { id: "joom", title: "Joom", desc: <><CountUp end={450000} suffix="+" /> первых покупок (CIS, Latam)</>, category: "E-commerce", img: "/joom-dark.png" },
+        { id: "betterme", title: "BetterMe", desc: "Масштабирование Health & Fitness приложения", category: "Здоровье и фитнес", img: "/betterme-light.png" },
+        { id: "30-day-fitness", title: "30-Day Fitness Challenge", desc: <><CountUp end={1277000} prefix="$" /> покупок (Worldwide except Asia)</>, category: "", img: "/fitness30-light.png" },
+        { id: "joom", title: "Joom", desc: <><CountUp end={450000} suffix="+" /> первых покупок (CIS, Latam)</>, category: "E-commerce", img: "/joom-light.png" },
         { id: "calm", title: "Calm", desc: "За 3 месяца", category: "Mental Health", img: "/calm.png" },
         { id: "delivery-club", title: "Delivery Club", desc: "За 3 месяца", category: "Food Delivery", img: "/delivery.jpg" },
     ];
